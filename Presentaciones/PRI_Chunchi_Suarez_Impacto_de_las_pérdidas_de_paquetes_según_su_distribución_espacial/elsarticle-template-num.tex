@@ -1,0 +1,111 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 249 2024-04-06 10:51:24Z rishi $
+%%
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,pdfpages}
+\usepackage[hidelinks]{hyperref}
+
+% Archivo principal para reemplazar en Overleaf.
+% Archivos de apoyo: Figuras/Gantt_Chart_English.pdf y las tres capturas prototipo_1_1_*.png
+% El prototipo se describe a partir de la implementación local de la actividad 1.1;
+% sus pesos iniciales no constituyen un modelo entrenado.
+\begin{document}
+\begin{frontmatter}
+\title{Impacto de las pérdidas de paquetes según su distribución espacial en la calidad de reconstrucción y conservación semántica de imágenes}
+\author[ucuenca]{Sebastian Patricio Chunchi Castillo}
+\ead{patricio.chunchic@ucuenca.edu.ec}
+\author[ucuenca]{Edgar Joel Suárez Jaigua}
+\ead{joel.suarez@ucuenca.edu.ec}
+\affiliation[ucuenca]{organization={Universidad de Cuenca, Facultad de Ingeniería, Carrera de Ingeniería en Telecomunicaciones},
+city={Cuenca},country={Ecuador}}
+\end{frontmatter}
+
+\section{\textbf{Objetivos}}
+
+\subsection{\textbf{Objetivo general}}
+Evaluar el efecto de la distribución espacial de las pérdidas de paquetes sobre la calidad de reconstrucción y la detección de objetos en imágenes, mediante simulación a tasa de pérdida constante. \\
+
+\subsection{\textbf{Objetivos específicos}}
+\begin{enumerate}
+\item Implementar un sistema CNN-JSCC de transmisión y reconstrucción de imágenes con un canal de borrado de paquetes simulado, que preserve la correspondencia entre los paquetes y sus regiones de origen. \\
+\item Diseñar escenarios reproducibles de pérdidas aleatorias sobre regiones de objeto, fondo y toda la imagen, con igual número de paquetes perdidos de igual tamaño entre los escenarios comparados. \\
+\item Cuantificar las variaciones en la calidad de reconstrucción y el desempeño de detección de objetos mediante PSNR, SSIM, mAP y Recall, considerando imágenes originales, reconstrucciones sin pérdidas y reconstrucciones bajo los escenarios propuestos. \\
+\item Determinar la relación estadística entre la calidad de reconstrucción y el desempeño de detección de objetos ante distintas distribuciones espaciales de pérdida de paquetes, considerando las mediciones repetidas por imagen. \\
+\end{enumerate}
+
+\section{\textbf{Prototipo 1.1: funcionamiento inicial}}
+
+El prototipo correspondiente a la actividad 1.1 implementa el recorrido completo de transmisión y reconstrucción de una imagen mediante una arquitectura CNN-JSCC con paquetización espacial y un canal de borrado de paquetes simulado; así pues, su funcionamiento inicial permite inspeccionar la procedencia de cada paquete y la recepción de información incompleta, aunque los pesos del codificador y del decodificador todavía no han sido entrenados, por lo que sus salidas no constituyen evidencia del desempeño visual o semántico definitivo. \\
+
+El procesamiento comienza con una imagen propia o un patrón geométrico de prueba, que se convierte a RGB, se redimensiona a \(256\times256\) píxeles y se normaliza al intervalo de cero a uno; posteriormente, la entrada se divide en 256 parches independientes de \(16\times16\) píxeles, organizados por filas, de manera que el codificador procesa cada parche sin mezclar previamente la información de otras regiones y conserva una procedencia espacial identificable. \\
+
+La CNN codificadora aplica dos capas convolucionales con activación ReLU, seguidas de una proyección a un vector latente de 64 valores de precisión simple por parche; a continuación, cada vector se normaliza y se incorpora a un paquete lógico con identificador, fila y columna, cuya carga útil ocupa 256 bytes, mientras que la cabecera lógica contiene tres enteros de 32 bits, equivalentes a 12 bytes adicionales por paquete; estos tamaños describen la configuración inicial implementada y deberán distinguirse del tamaño del contenedor de almacenamiento y de cualquier afirmación posterior sobre compresión. \\
+
+El canal PEC selecciona uniformemente y sin reemplazo una cantidad exacta de paquetes a partir de la tasa solicitada y una semilla registrada, utilizando redondeo al entero más próximo con empates hacia arriba; después elimina los paquetes seleccionados y conserva intactas las cargas útiles recibidas, de modo que, por ejemplo, una tasa solicitada del 25\,\% sobre 256 paquetes corresponde a 64 descartes, sin representar ruido sobre los paquetes supervivientes ni propagación física de una señal. \\
+
+En el receptor, los paquetes disponibles se ubican mediante su identificador, independientemente del orden de llegada, mientras que las posiciones ausentes se completan con ceros y se acompañan de una máscara binaria de recepción; esta cuadrícula latente y la máscara ingresan al decodificador convolucional, que combina información entre posiciones y aplica sobremuestreo hasta producir una imagen RGB del tamaño de entrada, sin utilizar la imagen original como información de reconstrucción; además, se obtiene una referencia sin pérdidas con los mismos pesos y vectores latentes para observar el funcionamiento de ambas rutas. \\
+
+La interfaz permite cargar una imagen, ajustar la tasa de pérdida y la semilla, ejecutar el proceso y consultar la entrada, las reconstrucciones y el mapa de recepción; asimismo, presenta los identificadores, las coordenadas, los tamaños y el estado de los paquetes, mientras que cada ejecución conserva los archivos de trazabilidad, la configuración, los índices descartados y el registro de versiones, lo que facilita la inspección del flujo y la repetición de sus condiciones. \\
+
+El alcance actual corresponde a una demostración de ingeniería con borrados generales sobre la cuadrícula, pues todavía no incorpora entrenamiento, clasificación semántica de paquetes en objeto y fondo ni evaluación mediante PSNR, SSIM, mAP y Recall; por ello, el entrenamiento se mantiene asociado a la actividad 1.2 y los escenarios semánticos y las evaluaciones definitivas se reservan para las etapas posteriores, sin atribuir a las reconstrucciones iniciales una calidad o conservación semántica que aún no se ha demostrado. \\
+
+\subsection{\textbf{Evidencias del funcionamiento inicial}}
+
+Las capturas de las Figuras~\ref{fig:prototipo-interfaz} y~\ref{fig:prototipo-paquetes} documentan una ejecución del prototipo desde la interfaz, con 256 paquetes emitidos, 192 recibidos y 64 perdidos, correspondientes a una pérdida efectiva del 25\,\%; así pues, la primera vista permite reconocer los controles y las salidas del procesamiento, mientras que la segunda muestra la identificación espacial, la carga útil y el estado de recepción de cada paquete, sin atribuir a estas comprobaciones un desempeño de reconstrucción todavía no evaluado con modelos entrenados. \\
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{Figuras/prototipo_1_1_interfaz.png}
+\caption{Captura de la interfaz del prototipo 1.1 después de una simulación con pérdidas del 25\,\%; se muestran la entrada, las dos reconstrucciones y el mapa de recepción, con la advertencia de pesos iniciales sin entrenar.}
+\label{fig:prototipo-interfaz}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{Figuras/prototipo_1_1_paquetes.png}
+\caption{Vista de trazabilidad de paquetes en la interfaz; cada fila presenta su identificador, coordenadas espaciales, tamaño de carga útil y estado recibido o perdido, lo que facilita inspeccionar la correspondencia entre la cuadrícula y los paquetes.}
+\label{fig:prototipo-paquetes}
+\end{figure}
+
+La Figura~\ref{fig:prototipo-flujo} reúne las salidas guardadas de la demostración con patrón sintético y semilla 2026, cuyo registro confirma el descarte de 64 paquetes y la conservación de los 192 restantes sin modificación de su carga útil; además, registra la correspondencia entre borrados y máscara, el relleno con ceros de las posiciones ausentes y una salida RGB con dimensiones válidas, por lo que esta evidencia respalda el recorrido funcional de la información; sin embargo, las reconstrucciones de escaso detalle corresponden a una CNN sin entrenar y no permiten establecer conclusiones sobre PSNR, SSIM, mAP o Recall. \\
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figuras/prototipo_1_1_flujo.png}
+\caption{Salidas de la demostración guardada: de izquierda a derecha, entrada sintética procesada, reconstrucción sin pérdidas, reconstrucción con pérdidas y máscara de recepción, donde blanco indica recibido y negro indica perdido; ambas reconstrucciones se obtuvieron con pesos iniciales sin entrenar.}
+\label{fig:prototipo-flujo}
+\end{figure}
+
+\clearpage
+\appendix
+% Se incorpora la traducción del Gantt original sin alterar fechas ni dependencias.
+\includepdf[
+  pages=-,
+  fitpaper=true,
+  pagecommand={\thispagestyle{empty}},
+  addtotoc={1,section,1,{Anexos: diagrama de Gantt en inglés},anexo:gantt}
+]{Figuras/Gantt_Chart_English.pdf}
+
+\end{document}

@@ -1,0 +1,1744 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.20)  16 NOV 2026 11:25
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./bare_jrnl.tex
+(bare_jrnl.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+\@IEEEtrantmpdimenA=\dimen148
+\@IEEEtrantmpdimenB=\dimen149
+\@IEEEtrantmpdimenC=\dimen150
+\@IEEEtrantmpcountA=\count275
+\@IEEEtrantmpcountB=\count276
+\@IEEEtrantmpcountC=\count277
+\@IEEEtrantmptoksA=\toks17
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
+03.
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+-- Using 210mm x 297mm (a4) paper.
+-- Using PDF output.
+\@IEEEnormalsizeunitybaselineskip=\dimen151
+-- This is a 10 point document.
+LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) o
+n input line 937.
+\CLASSINFOnormalsizebaselineskip=\dimen152
+\CLASSINFOnormalsizeunitybaselineskip=\dimen153
+\IEEEnormaljot=\dimen154
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+\IEEEquantizedlength=\dimen155
+\IEEEquantizedlengthdiff=\dimen156
+\IEEEquantizedtextheightdiff=\dimen157
+\IEEEilabelindentA=\dimen158
+\IEEEilabelindentB=\dimen159
+\IEEEilabelindent=\dimen160
+\IEEEelabelindent=\dimen161
+\IEEEdlabelindent=\dimen162
+\IEEElabelindent=\dimen163
+\IEEEiednormlabelsep=\dimen164
+\IEEEiedmathlabelsep=\dimen165
+\IEEEiedtopsep=\skip49
+\c@section=\count278
+\c@subsection=\count279
+\c@subsubsection=\count280
+\c@paragraph=\count281
+\c@IEEEsubequation=\count282
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\c@figure=\count283
+\c@table=\count284
+\@IEEEeqnnumcols=\count285
+\@IEEEeqncolcnt=\count286
+\@IEEEsubeqnnumrollback=\count287
+\@IEEEquantizeheightA=\dimen166
+\@IEEEquantizeheightB=\dimen167
+\@IEEEquantizeheightC=\dimen168
+\@IEEEquantizeprevdepth=\dimen169
+\@IEEEquantizemultiple=\count288
+\@IEEEquantizeboxA=\box53
+\@IEEEtmpitemindent=\dimen170
+\IEEEPARstartletwidth=\dimen171
+\c@IEEEbiography=\count289
+\@IEEEtranrubishbin=\box54
+) (C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 11
+6.
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+))
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks18
+\inpenc@posthook=\toks19
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLa
+TeX and XeLaTeX
+\babel@savecnt=\count290
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2068.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2070.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2072.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2073.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2074.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2076.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2101.
+\U@D=\dimen172
+\l@unhyphenated=\language79
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count291
+Package babel Info: Configuration files are deprecated, as
+(babel)             they can break document portability.
+(babel)             Reported on input line 4196.
+
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
+ babel
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/es\babel
+-spanish.tex)
+Package babel Info: Importing font and identification data for spanish
+(babel)             from babel-es.ini. Reported on input line 4320.
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/babel-spanish\spanish.l
+df
+Language: spanish.ldf 2021/05/27 v5.0q Spanish support from the babel system
+\es@quottoks=\toks20
+\es@quotdepth=\count292
+Package babel Info: Making " an active character on input line 570.
+Package babel Info: Making < an active character on input line 722.
+Package babel Info: Making > an active character on input line 722.
+))
+LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding OT1) 
+on input line 6.
+LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding OT1)
+ on input line 6.
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks21
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count293
+\Gm@cntv=\count294
+\c@Gm@tempcnt=\count295
+\Gm@bindingoffset=\dimen173
+\Gm@wd@mp=\dimen174
+\Gm@odd@mp=\dimen175
+\Gm@even@mp=\dimen176
+\Gm@layoutwidth=\dimen177
+\Gm@layoutheight=\dimen178
+\Gm@layouthoffset=\dimen179
+\Gm@layoutvoffset=\dimen180
+\Gm@dimlist=\toks22
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip52
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks23
+\ex@=\dimen181
+))
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen182
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count296
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count297
+\leftroot@=\count298
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count299
+\DOTSCASE@=\count300
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box55
+\strutbox@=\box56
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen183
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count301
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count302
+\dotsspace@=\muskip17
+\c@parentequation=\count303
+\dspbrk@lvl=\count304
+\tag@help=\toks24
+\row@=\count305
+\column@=\count306
+\maxfields@=\count307
+\andhelp@=\toks25
+\eqnshift@=\dimen184
+\alignsep@=\dimen185
+\tagshift@=\dimen186
+\tagwidth@=\dimen187
+\totwidth@=\dimen188
+\lineht@=\dimen189
+\@envbody=\toks26
+\multlinegap=\skip53
+\multlinetaggap=\skip54
+\mathdisplay@stack=\toks27
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen190
+\Gin@req@width=\dimen191
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen192
+\lightrulewidth=\dimen193
+\cmidrulewidth=\dimen194
+\belowrulesep=\dimen195
+\belowbottomsep=\dimen196
+\aboverulesep=\dimen197
+\abovetopsep=\dimen198
+\cmidrulesep=\dimen199
+\cmidrulekern=\dimen256
+\defaultaddspace=\dimen257
+\@cmidla=\count308
+\@cmidlb=\count309
+\@aboverulesep=\dimen258
+\@belowrulesep=\dimen259
+\@thisruleclass=\count310
+\@lastruleclass=\count311
+\@thisrulewidth=\dimen260
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/pdfpages\pdfpages.sty
+Package: pdfpages 2026/03/30 v0.6h Insert pages of external PDF documents (AM)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count312
+\calc@Bcount=\count313
+\calc@Adimen=\dimen261
+\calc@Bdimen=\dimen262
+\calc@Askip=\skip55
+\calc@Bskip=\skip56
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count314
+\calc@Cskip=\skip57
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/eso-pic\eso-pic.sty
+Package: eso-pic 2026/05/31 v3.0e eso-pic (RN)
+\ESO@tempdima=\dimen263
+\ESO@tempdimb=\dimen264
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+))
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count315
+)
+\AM@pagewidth=\dimen265
+\AM@pageheight=\dimen266
+\AM@fboxrule=\dimen267
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/pdfpages\pppdftex.def
+File: pppdftex.def 2026/03/30 v0.6h Pdfpages driver for pdfTeX (AM)
+)
+\pdfpages@includegraphics@status=\count316
+\AM@pagebox=\box57
+\AM@global@opts=\toks28
+\AM@pagecnt=\count317
+\AM@toc@title=\toks29
+\AM@lof@heading=\toks30
+\c@AM@survey=\count318
+\AM@templatesizebox=\box58
+) (C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip58
+\LTright=\skip59
+\LTpre=\skip60
+\LTpost=\skip61
+\LTchunksize=\count319
+\LTcapwidth=\dimen268
+\LT@head=\box59
+\LT@firsthead=\box60
+\LT@foot=\box61
+\LT@lastfoot=\box62
+\LT@gbox=\box63
+\LT@cols=\count320
+\LT@rows=\count321
+\c@LT@tables=\count322
+\c@LT@chunks=\count323
+\LT@p@ftn=\toks31
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen269
+\ar@mcellbox=\box64
+\extrarowheight=\dimen270
+\NC@list=\toks32
+\extratabsurround=\skip62
+\backup@length=\skip63
+\ar@cellbox=\box65
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count324
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen271
+\Hy@linkcounter=\count325
+\Hy@pagecounter=\count326
+ (C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count327
+ (C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count328
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen272
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count329
+\Field@Width=\dimen273
+\Fld@charsize=\dimen274
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count330
+\c@Item=\count331
+\c@Hfootnote=\count332
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count333
+\c@bookmark@seq@number=\count334
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip64
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count335
+) (bare_jrnl.aux
+LaTeX Info: Redefining \. on input line 15.
+LaTeX Info: Redefining \% on input line 15.
+Package babel Info: 'spanish' activates 'spanish' shorthands.
+(babel)             Reported on input line 15.
+)
+\openout1 = `bare_jrnl.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+
+-- Lines per column: 59 (approximate, difference = 9.00948pt).
+LaTeX Info: Redefining \. on input line 13.
+LaTeX Info: Redefining \% on input line 13.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: includefoot 
+* h-part:(L,W,R)=(51.21495pt, 495.07797pt, 51.21495pt)
+* v-part:(T,H,B)=(51.21495pt, 742.61694pt, 51.21495pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=495.07797pt
+* \textheight=717.00948pt
+* \oddsidemargin=-21.05504pt
+* \evensidemargin=-21.05504pt
+* \topmargin=-54.39703pt
+* \headheight=12.0pt
+* \headsep=21.342pt
+* \topskip=12.0pt
+* \footskip=25.60747pt
+* \marginparwidth=20.0pt
+* \marginparsep=10.0pt
+* \columnsep=12.0pt
+* \skip\footins=10.79993pt plus 4.79993pt minus 2.39996pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumntrue
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count336
+\scratchdimen=\dimen275
+\scratchbox=\box66
+\nofMPsegments=\count337
+\nofMParguments=\count338
+\everyMPshowfont=\toks33
+\MPscratchCnt=\count339
+\MPscratchDim=\dimen276
+\MPnumerator=\count340
+\makeMPintoPDFobject=\count341
+\everyMPtoPDFconversion=\toks34
+)
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape-nom
+etadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+
+(C:\Users\joels\AppData\Local\Programs\MiKTeX\tex/latex/graphics\lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
+Package hyperref Info: Link coloring OFF on input line 13.
+
+(bare_jrnl.out) (bare_jrnl.out)
+\@outlinefile=\write3
+\openout3 = `bare_jrnl.out'.
+
+<Escudo.png, id=79, 180.675pt x 301.125pt>
+File: Escudo.png Graphic file (type png)
+<use Escudo.png>
+Package pdftex.def Info: Escudo.png  used on input line 31.
+(pdftex.def)             Requested size: 23.89934pt x 39.83385pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 38--39
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 40--41
+
+ []
+
+
+Underfull \hbox (badness 5203) in paragraph at lines 44--45
+[]\T1/ptm/m/n/10 Bourtsoulatze et al. [[]] de-sa-rro-lla-ron un sis-te-ma
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--45
+\T1/ptm/m/it/10 Channel Co-ding \T1/ptm/m/n/10 (DeepJSCC), pa-ra la trans-mi-si
+ón
+ []
+
+
+Underfull \hbox (badness 2772) in paragraph at lines 44--45
+\T1/ptm/m/n/10 in-alám-bri-ca de imá-ge-nes, uti-li-zan-do re-des neu-ro-na-les
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--45
+\T1/ptm/m/n/10 con-vo-lu-cio-na-les co-mo co-di-fi-ca-dor y de-co-di-fi-ca-dor,
+
+ []
+
+
+Underfull \hbox (badness 1910) in paragraph at lines 44--45
+\T1/ptm/m/n/10 así co-mo una de-gra-da-ción gra-dual de la ca-li-dad de
+ []
+
+
+Underfull \hbox (badness 2600) in paragraph at lines 44--45
+\T1/ptm/m/n/10 el di-se-ño de ar-qui-tec-tu-ras neu-ro-na-les de trans-mi-sión
+ []
+
+
+Underfull \hbox (badness 4242) in paragraph at lines 44--45
+\T1/ptm/m/n/10 de imá-ge-nes, aun-que su en-fo-que ori-gi-nal con-si-de-ra
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--45
+
+ []
+
+
+Underfull \hbox (badness 1762) in paragraph at lines 46--47
+\T1/ptm/m/n/10 de re-cons-truc-ción de imá-ge-nes y la con-ser-va-ción de
+ []
+
+
+Underfull \hbox (badness 2443) in paragraph at lines 46--47
+\T1/ptm/m/n/10 y la dis-tor-sión se-mán-ti-ca; me-dian-te una for-mu-la-ción
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--47
+
+ []
+
+
+Underfull \hbox (badness 1708) in paragraph at lines 48--49
+\T1/ptm/m/n/10 evi-den-cia la po-si-bi-li-dad de trans-mi-tir re-pre-sen-ta-cio
+-nes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--49
+
+ []
+
+
+Underfull \hbox (badness 5490) in paragraph at lines 50--51
+[]\T1/ptm/m/n/10 La im-por-tan-cia de se-lec-cio-nar in-for-ma-ción vi-sual
+ []
+
+
+Underfull \hbox (badness 2828) in paragraph at lines 50--51
+\T1/ptm/m/n/10 re-le-van-te tam-bién ha si-do es-tu-dia-da en sis-te-mas de
+ []
+
+
+Underfull \hbox (badness 2103) in paragraph at lines 50--51
+\T1/ptm/m/n/10 et al. [[]] pro-pu-sie-ron un me-ca-nis-mo de trans-mi-sión
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 50--51
+\T1/ptm/m/n/10 con-tri-bu-yen al de-sem-pe-ño del cla-si-fi-ca-dor re-mo-to,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 50--51
+
+ []
+
+
+Underfull \vbox (badness 4556) has occurred while \output is active []
+
+ [1{C:/Users/joels/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/j
+oels/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
+
+
+ <./Escudo.png>]
+Underfull \hbox (badness 2884) in paragraph at lines 52--53
+\T1/ptm/m/n/10 que per-mi-ten se-pa-rar y mo-di-fi-car es-tas re-gio-nes en
+ []
+
+
+Underfull \hbox (badness 2285) in paragraph at lines 52--53
+\T1/ptm/m/n/10 al re-co-no-ci-mien-to y que de-ter-mi-na-das mo-di-fi-ca-cio-ne
+s
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 52--53
+
+ []
+
+
+Underfull \hbox (badness 2111) in paragraph at lines 54--55
+\T1/ptm/m/n/10 vi-sual cuan-do de-ter-mi-na-das por-cio-nes de in-for-ma-ción
+ []
+
+
+Underfull \hbox (badness 1502) in paragraph at lines 54--55
+\T1/ptm/m/n/10 de vi-sión compu-tacio-nal y no mo-de-la la trans-mi-sión
+ []
+
+
+Underfull \hbox (badness 1515) in paragraph at lines 54--55
+\T1/ptm/m/n/10 de la au-sen-cia es-pa-cial de in-for-ma-ción en ta-reas de
+ []
+
+
+Underfull \hbox (badness 1681) in paragraph at lines 54--55
+\T1/ptm/m/n/10 re-co-no-ci-mien-to, sin que ello im-pli-que in-cor-po-rar una
+ []
+
+
+Underfull \hbox (badness 3250) in paragraph at lines 54--55
+\T1/ptm/m/n/10 com-pa-ra-ción en-tre CNN y Trans-for-mers al pre-sen-te
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 54--55
+
+ []
+
+
+Underfull \hbox (badness 2698) in paragraph at lines 56--57
+[]\T1/ptm/m/n/10 Choi y Seo [[]] de-sa-rro-lla-ron una ar-qui-tec-tu-ra de
+ []
+
+
+Underfull \hbox (badness 3158) in paragraph at lines 56--57
+\T1/ptm/m/n/10 co-di-fi-ca-ción con-jun-ta de fuen-te y ca-nal guia-da por
+ []
+
+
+Underfull \hbox (badness 3078) in paragraph at lines 56--57
+\T1/ptm/m/n/10 el pro-ce-sa-mien-to de ca-rac-te-rís-ti-cas, el di-se-ño de la
+ []
+
+
+Underfull \hbox (badness 2781) in paragraph at lines 56--57
+\T1/ptm/m/n/10 fun-ción de pér-di-da y la asig-na-ción de re-cur-sos de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 56--57
+\T1/ptm/m/n/10 man-te-nien-do un de-sem-pe-ño glo-bal com-pe-ti-ti-vo, lo
+ []
+
+
+Underfull \hbox (badness 1742) in paragraph at lines 56--57
+\T1/ptm/m/n/10 sis-te-mas de co-mu-ni-ca-ción ba-sa-dos en DeepJSCC; no
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 56--57
+
+ []
+
+
+Underfull \vbox (badness 3713) has occurred while \output is active []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 58--59
+\T1/ptm/m/n/10 du-ran-te la trans-mi-sión, Es-faha-ni-za-deh et al. [[]]
+ []
+
+
+Underfull \hbox (badness 1688) in paragraph at lines 58--59
+\T1/ptm/m/n/10 pro-pu-sie-ron, en un pre-print de 2026, un sis-te-ma de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 58--59
+
+ []
+
+
+Underfull \hbox (badness 1789) in paragraph at lines 60--61
+[]\T1/ptm/m/n/10 En con-jun-to, las in-ves-ti-ga-cio-nes re-vi-sa-das mues-tran
+
+ []
+
+
+Underfull \hbox (badness 2418) in paragraph at lines 60--61
+\T1/ptm/m/n/10 avan-ces en tres di-rec-cio-nes prin-ci-pa-les: el de-sa-rro-llo
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--61
+\T1/ptm/m/n/10 de ar-qui-tec-tu-ras neu-ro-na-les pa-ra la trans-mi-sión y
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--61
+
+ []
+
+
+Underfull \hbox (badness 3492) in paragraph at lines 64--65
+[]\T1/ptm/m/n/10 La in-ves-ti-ga-ción se jus-ti-fi-ca por la ne-ce-si-dad de
+ []
+
+
+Underfull \hbox (badness 1708) in paragraph at lines 64--65
+\T1/ptm/m/n/10 dis-tin-guir la ca-li-dad de re-cons-truc-ción de la uti-li-dad
+ []
+
+
+Underfull \hbox (badness 1400) in paragraph at lines 64--65
+\T1/ptm/m/n/10 an-te-ce-den-tes so-bre co-mu-ni-ca-ción orien-ta-da a ta-reas y
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 64--65
+
+ []
+
+
+Underfull \hbox (badness 2005) in paragraph at lines 66--67
+\T1/ptm/m/n/10 apor-te es-pe-ra-do se-rá una ca-rac-te-ri-za-ción ex-pe-ri-men-
+tal
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 66--67
+
+ []
+
+
+Underfull \hbox (badness 5696) in paragraph at lines 70--71
+[]\T1/ptm/m/n/10 Una mis-ma ta-sa de pér-di-da de pa-que-tes pue-de
+ []
+
+
+Underfull \hbox (badness 1701) in paragraph at lines 70--71
+\T1/ptm/m/n/10 co-rres-pon-der a dis-tri-bu-cio-nes es-pa-cia-les di-fe-ren-tes
+; en
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 70--71
+
+ []
+
+[2]
+Underfull \hbox (badness 3568) in paragraph at lines 72--73
+\T1/ptm/m/n/10 bús-que-da bi-blio-grá-fi-ca más am-plia an-tes de atri-buir
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--73
+
+ []
+
+
+Underfull \hbox (badness 1708) in paragraph at lines 76--77
+\T1/ptm/m/n/10 jun-to con ano-ta-cio-nes de de-tec-ción de CO-CO 2017;
+ []
+
+
+Underfull \hbox (badness 1648) in paragraph at lines 76--77
+\T1/ptm/m/n/10 la com-pa-ra-ción com-pren-de-rá pér-di-das alea-to-rias so-bre
+ []
+
+
+Underfull \hbox (badness 4832) in paragraph at lines 76--77
+\T1/ptm/m/n/10 re-gio-nes de ob-je-to, fon-do y to-da la ima-gen, con
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 76--77
+\T1/ptm/m/n/10 co-rres-pon-den-cia es-pa-cial ve-ri-fi-ca-ble y pa-que-tes de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 76--77
+
+ []
+
+
+Underfull \hbox (badness 2772) in paragraph at lines 78--79
+\T1/ptm/m/n/10 [[]]. Mien-tras el pri-me-ro es-tu-dia la trans-mi-sión de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 78--79
+
+ []
+
+
+Underfull \hbox (badness 1924) in paragraph at lines 80--81
+\T1/ptm/m/n/10 me-dian-te PSNR y SSIM, y la de-tec-ción de ob-je-tos
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--81
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 84--85
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 89--90
+
+ []
+
+
+Underfull \hbox (badness 1629) in paragraph at lines 93--94
+\T1/ptm/m/n/10 y re-cons-truc-ción de imá-ge-nes con un ca-nal de
+ []
+
+
+Underfull \hbox (badness 2443) in paragraph at lines 93--94
+\T1/ptm/m/n/10 bo-rra-do de pa-que-tes si-mu-la-do, que pre-ser-ve la
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 93--94
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--95
+[]\T1/ptm/m/n/10 Diseñar es-ce-na-rios re-pro-du-ci-bles de pér-di-das
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--95
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 95--96
+[]\T1/ptm/m/n/10 Cuantificar las va-ria-cio-nes en la ca-li-dad de
+ []
+
+
+Underfull \hbox (badness 1648) in paragraph at lines 95--96
+\T1/ptm/m/n/10 re-cons-truc-ción y el de-sem-pe-ño de de-tec-ción de
+ []
+
+
+Underfull \hbox (badness 1824) in paragraph at lines 95--96
+\T1/ptm/m/n/10 ob-je-tos me-dian-te PSNR, SSIM, mAP y Re-call,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 95--96
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 96--97
+
+ []
+
+
+Underfull \hbox (badness 1715) in paragraph at lines 100--101
+\T1/ptm/m/n/10 en co-di-fi-ca-ción con-jun-ta de fuen-te y ca-nal me-dian-te
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 100--101
+\T1/ptm/m/n/10 re-des neu-ro-na-les con-vo-lu-cio-na-les (CNN-JSCC), con
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 100--101
+
+ []
+
+
+Underfull \hbox (badness 1577) in paragraph at lines 102--103
+\T1/ptm/m/n/10 alea-to-rias so-bre re-gio-nes de ob-je-to, fon-do y to-da la
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 102--103
+
+ []
+
+[3]
+Underfull \hbox (badness 10000) in paragraph at lines 104--105
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 106--107
+
+ []
+
+
+Underfull \hbox (badness 4608) in paragraph at lines 109--110
+[]\T1/ptm/m/n/10 La in-ves-ti-ga-ción se de-sa-rro-lla-rá ba-jo un en-fo-que
+ []
+
+
+Underfull \hbox (badness 1997) in paragraph at lines 109--110
+\T1/ptm/m/n/10 sis-te-ma si-mu-la-do de trans-mi-sión y re-cons-truc-ción de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 109--110
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 112--113
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 114--115
+
+ []
+
+<Figuras/Metodologia_Propuesta.png, id=134, 385.44pt x 248.127pt>
+File: Figuras/Metodologia_Propuesta.png Graphic file (type png)
+<use Figuras/Metodologia_Propuesta.png>
+Package pdftex.def Info: Figuras/Metodologia_Propuesta.png  used on input line 
+118.
+(pdftex.def)             Requested size: 495.07797pt x 318.70699pt.
+
+Underfull \hbox (badness 2050) in paragraph at lines 123--124
+\T1/ptm/m/n/10 de de-tec-ción de CO-CO 2017 co-rres-pon-dien-tes a las
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
+
+ []
+
+
+Underfull \hbox (badness 1603) in paragraph at lines 125--126
+\T1/ptm/m/n/10 se-gun-do, pa-ra se-lec-cio-nar pa-rá-me-tros y com-pro-bar la
+ []
+
+
+Underfull \hbox (badness 3219) in paragraph at lines 125--126
+\T1/ptm/m/n/10 pa-ra la eva-lua-ción fi-nal; ade-más, se com-pro-ba-rá la
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 125--126
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 127--128
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 129--130
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--133
+\T1/ptm/m/n/10 la pro-ce-den-cia es-pa-cial, la adap-ta-ción in-cor-po-ra-rá
+ []
+
+
+Underfull \hbox (badness 6173) in paragraph at lines 132--133
+\T1/ptm/m/n/10 pro-ce-sa-mien-to in-de-pen-dien-te de par-ches y pa-que-tes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--133
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 134--135
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 136--137
+
+ []
+
+[4]
+Underfull \hbox (badness 2173) in paragraph at lines 138--139
+[]\T1/ptm/m/n/10 El ca-nal de bo-rra-do de pa-que-tes (PEC) eli-mi-na-rá
+ []
+
+
+Underfull \hbox (badness 2556) in paragraph at lines 138--139
+\T1/ptm/m/n/10 en su po-si-ción ori-gi-nal y com-ple-ta-rá las po-si-cio-nes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 138--139
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 140--141
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--143
+
+ []
+
+
+Underfull \hbox (badness 5036) in paragraph at lines 144--145
+\T1/ptm/m/n/10 alea-to-ria-men-te en-tre los cla-si-fi-ca-dos en esa re-gión,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 144--145
+
+ []
+
+
+Underfull \vbox (badness 1253) has occurred while \output is active []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--151
+
+ []
+
+
+Underfull \hbox (badness 1454) in paragraph at lines 152--153
+\T1/ptm/m/n/10 con-di-ción se ex-clui-rán de los tres es-ce-na-rios de esa
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 152--153
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--156
+[]\T1/ptm/m/n/10 La eva-lua-ción com-pren-de-rá imá-ge-nes ori-gi-na-les,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--156
+\T1/ptm/m/n/10 re-cons-truc-cio-nes sin pér-di-das y re-cons-truc-cio-nes
+ []
+
+
+Underfull \hbox (badness 4205) in paragraph at lines 155--156
+\T1/ptm/m/n/10 con pér-di-das; el de-sem-pe-ño del de-tec-tor so-bre las
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--156
+\T1/ptm/m/n/10 ori-gi-na-les cons-ti-tui-rá la re-fe-ren-cia ini-cial, mien-tra
+s
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--156
+\T1/ptm/m/n/10 que las re-cons-truc-cio-nes sin pér-di-das per-mi-ti-rán
+ []
+
+
+Underfull \hbox (badness 2486) in paragraph at lines 155--156
+\T1/ptm/m/n/10 me-dir la de-gra-da-ción in-tro-du-ci-da por la co-di-fi-ca-ción
+
+ []
+
+
+Underfull \hbox (badness 4479) in paragraph at lines 155--156
+\T1/ptm/m/n/10 y re-cons-truc-ción, mien-tras que las con-di-cio-nes con
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--156
+
+ []
+
+[5 <./Figuras/Metodologia_Propuesta.png (PNG copy)>]
+Underfull \hbox (badness 1616) in paragraph at lines 157--158
+\T1/ptm/m/n/10 la-ten-te en los es-ce-na-rios com-pa-ra-dos y se ge-ne-ra-rán
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 157--158
+
+ []
+
+
+Underfull \hbox (badness 1997) in paragraph at lines 159--160
+[]\T1/ptm/m/n/10 La ca-li-dad de re-cons-truc-ción se eva-lua-rá me-dian-te
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--160
+
+ []
+
+
+Underfull \hbox (badness 5817) in paragraph at lines 161--162
+\T1/ptm/m/n/10 me-dian-te de-tec-ción de ob-je-tos con Fas-ter R-CNN,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 161--162
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 163--164
+
+ []
+
+
+Underfull \hbox (badness 6625) in paragraph at lines 165--166
+[]\T1/ptm/m/n/10 El Re-call se cal-cu-la-rá a par-tir de los ob-je-tos
+ []
+
+
+Underfull \hbox (badness 2150) in paragraph at lines 165--166
+\T1/ptm/m/n/10 co-rrec-ta-men-te de-tec-ta-dos res-pec-to al to-tal de ob-je-to
+s
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--166
+
+ []
+
+
+Underfull \hbox (badness 1990) in paragraph at lines 167--168
+[]\T1/ptm/m/n/10 Se pre-sen-ta-rán es-ta-dís-ti-cos des-crip-ti-vos e in-ter-va
+-los
+ []
+
+
+Underfull \hbox (badness 2119) in paragraph at lines 167--168
+\T1/ptm/m/n/10 es-ti-ma-rán me-dian-te com-pa-ra-cio-nes pa-rea-das so-bre las
+ []
+
+
+Underfull \hbox (badness 1565) in paragraph at lines 167--168
+\T1/ptm/m/n/10 mis-mas imá-ge-nes; ade-más, se ana-li-za-rán los cam-bios
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 167--168
+
+ []
+
+
+Underfull \hbox (badness 4132) in paragraph at lines 169--170
+[]\T1/ptm/m/n/10 Se pro-po-ne un re-mues-treo boots-trap pa-rea-do por
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 169--170
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 171--172
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 173--174
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 176--177
+[]\T1/ptm/m/n/10 Se ve-ri-fi-ca-rán me-dian-te prue-bas au-to-má-ti-cas la
+ []
+
+
+Underfull \hbox (badness 3009) in paragraph at lines 176--177
+\T1/ptm/m/n/10 sin re-em-pla-zo, el nú-me-ro exac-to de bo-rra-dos y la
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 176--177
+
+ []
+
+
+Underfull \hbox (badness 2846) in paragraph at lines 178--179
+\T1/ptm/m/n/10 las se-mi-llas, las más-ca-ras de re-cep-ción, los ín-di-ces
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 178--179
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--181
+
+ []
+
+
+Underfull \hbox (badness 2285) in paragraph at lines 182--183
+\T1/ptm/m/n/10 no pre-su-po-ne en-tre-na-mien-tos eje-cu-ta-dos ni re-sul-ta-do
+s
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 182--183
+
+ []
+
+
+Underfull \hbox (badness 4647) in paragraph at lines 188--189
+[]\T1/ptm/m/n/10 Implementar la ar-qui-tec-tu-ra CNN-JSCC con
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 188--189
+
+ []
+
+[6]
+Underfull \hbox (badness 10000) in paragraph at lines 189--190
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 190--191
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 191--192
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--193
+[]\T1/ptm/m/n/10 Validar el fun-cio-na-mien-to del sis-te-ma en
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--193
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 193--194
+
+ []
+
+
+Underfull \hbox (badness 6032) in paragraph at lines 198--199
+[]\T1/ptm/m/n/10 Preparar las imá-ge-nes, más-ca-ras se-mán-ti-cas
+ []
+
+
+Underfull \hbox (badness 2035) in paragraph at lines 198--199
+\T1/ptm/m/n/10 y ano-ta-cio-nes de de-tec-ción en con-jun-tos de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 198--199
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 199--200
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 200--201
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 201--202
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 202--203
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 203--204
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 208--209
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 209--210
+
+ []
+
+
+Underfull \hbox (badness 1983) in paragraph at lines 210--211
+[]\T1/ptm/m/n/10 Medir la ca-li-dad de re-cons-truc-ción me-dian-te
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 210--211
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 211--212
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 212--213
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 213--214
+
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 218--219
+[]\T1/ptm/m/n/10 Comparar las mé-tri-cas de re-cons-truc-ción y
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--219
+\T1/ptm/m/n/10 de-tec-ción en-tre es-ce-na-rios con igual ta-sa
+ []
+
+
+Underfull \hbox (badness 4378) in paragraph at lines 218--219
+\T1/ptm/m/n/10 de pér-di-da me-dian-te di-fe-ren-cias pa-rea-das e
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--219
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 219--220
+
+ []
+
+
+Underfull \hbox (badness 2680) in paragraph at lines 220--221
+\T1/ptm/m/n/10 re-cons-truc-ción sin pér-di-das, con-si-de-ran-do las
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 220--221
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 221--222
+[]\T1/ptm/b/n/10 Entregable. \T1/ptm/m/n/10 Co-efi-cien-tes de aso-cia-ción e
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 221--222
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 222--223
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 223--224
+
+ []
+
+
+Underfull \hbox (badness 3919) in paragraph at lines 227--228
+\T1/ptm/m/n/10 que pue-dan com-pro-me-ter la va-li-dez cien-tí-fi-ca o la
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 227--228
+
+ []
+
+
+Underfull \hbox (badness 2671) in paragraph at lines 229--230
+\OML/cmm/m/it/10 P$ \T1/ptm/m/n/10 re-pre-sen-ta la pro-ba-bi-li-dad de ocu-rre
+n-cia e $\OML/cmm/m/it/10 I$\T1/ptm/m/n/10 , el
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 229--230
+
+ []
+
+
+Underfull \hbox (badness 1418) in paragraph at lines 231--232
+[]\T1/ptm/m/n/10 Los ni-ve-les pro-pues-tos se-rán ba-jo (1--4), mo-de-ra-do
+ []
+
+
+Underfull \hbox (badness 5578) in paragraph at lines 231--232
+\T1/ptm/m/n/10 per-mi-ti-rá con-ti-nuar con se-gui-mien-to; uno mo-de-ra-do
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 231--232
+
+ []
+
+[7]
+Underfull \hbox (badness 10000) in paragraph at lines 233--234
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 295--296
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+
+ []
+
+
+Underfull \hbox (badness 2762) in paragraph at lines 299--300
+[]\T1/ptm/m/n/10 La va-lo-ra-ción ini-cial no jus-ti-fi-ca im-pe-dir to-do el
+ []
+
+
+Underfull \hbox (badness 1708) in paragraph at lines 299--300
+\T1/ptm/m/n/10 y las prue-bas pi-lo-to, con-di-cio-nan-do los ex-pe-ri-men-tos
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--300
+
+ []
+
+[8] [9
+
+]
+<Cronograma_OpenProject.pdf, id=184, 845.0471pt x 597.51233pt>
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf>
+Package pdftex.def Info: Cronograma_OpenProject.pdf  used on input line 334.
+(pdftex.def)             Requested size: 845.04504pt x 597.51086pt.
+<Cronograma_OpenProject.pdf, id=186, page=1, 845.0471pt x 597.51233pt>
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 1>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page1 used on input line 
+334.
+(pdftex.def)             Requested size: 845.04504pt x 597.51086pt.
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 1>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page1 used on input line 
+334.
+(pdftex.def)             Requested size: 777.43988pt x 549.7089pt.
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 1>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page1 used on input line 
+334.
+(pdftex.def)             Requested size: 777.43988pt x 549.7089pt.
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 1>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page1 used on input line 
+334.
+(pdftex.def)             Requested size: 777.43988pt x 549.7089pt.
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 1>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page1 used on input line 
+334.
+(pdftex.def)             Requested size: 777.43988pt x 549.7089pt.
+ [10
+
+
+
+ <./Cronograma_OpenProject.pdf>]
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf>
+Package pdftex.def Info: Cronograma_OpenProject.pdf  used on input line 339.
+(pdftex.def)             Requested size: 845.04504pt x 597.51086pt.
+<Cronograma_OpenProject.pdf, id=206, page=2, 845.0471pt x 597.51233pt>
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 2>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page2 used on input line 
+339.
+(pdftex.def)             Requested size: 845.04504pt x 597.51086pt.
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 2>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page2 used on input line 
+339.
+(pdftex.def)             Requested size: 845.08372pt x 597.53821pt.
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 2>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page2 used on input line 
+339.
+(pdftex.def)             Requested size: 845.08372pt x 597.53821pt.
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 2>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page2 used on input line 
+339.
+(pdftex.def)             Requested size: 845.08372pt x 597.53821pt.
+File: Cronograma_OpenProject.pdf Graphic file (type pdf)
+<use Cronograma_OpenProject.pdf, page 2>
+Package pdftex.def Info: Cronograma_OpenProject.pdf , page2 used on input line 
+339.
+(pdftex.def)             Requested size: 845.08372pt x 597.53821pt.
+ [11
+
+ <./Cronograma_OpenProject.pdf>] (bare_jrnl.aux
+LaTeX Info: Redefining \. on input line 15.
+LaTeX Info: Redefining \% on input line 15.
+)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+Package rerunfilecheck Info: File `bare_jrnl.out' has not changed.
+(rerunfilecheck)             Checksum: EF34F50A8245E47113C9703A6AF6D56A;2992.
+ ) 
+Here is how much of TeX's memory you used:
+ 13914 strings out of 467871
+ 222875 string characters out of 5418375
+ 689863 words of memory out of 5000000
+ 42556 multiletter control sequences out of 15000+600000
+ 755230 words of font info for 154 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 75i,18n,90p,1064b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/joels/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmmi10.pfb><C:/Users/joels/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmr10.pfb><C:/Users/joels/AppData/Local/Programs/MiKTeX/fonts/type1/pu
+blic/amsfonts/cm/cmsy10.pfb><C:/Users/joels/AppData/Local/Programs/MiKTeX/fonts
+/type1/urw/times/utmb8a.pfb><C:/Users/joels/AppData/Local/Programs/MiKTeX/fonts
+/type1/urw/times/utmbi8a.pfb><C:/Users/joels/AppData/Local/Programs/MiKTeX/font
+s/type1/urw/times/utmr8a.pfb><C:/Users/joels/AppData/Local/Programs/MiKTeX/font
+s/type1/urw/times/utmri8a.pfb>
+Output written on bare_jrnl.pdf (11 pages, 350500 bytes).
+PDF statistics:
+ 256 PDF objects out of 1000 (max. 8388607)
+ 49 named destinations out of 1000 (max. 500000)
+ 188 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,0 +1,28 @@
+test_cancelling_does_not_report_partial_output_as_success (tests.test_gui.GuiTests.test_cancelling_does_not_report_partial_output_as_success) ... ok
+test_end_to_end_synthetic_run_keeps_interface_responsive (tests.test_gui.GuiTests.test_end_to_end_synthetic_run_keeps_interface_responsive) ... ok
+test_image_file_run_and_rounding_are_reflected_in_saved_results (tests.test_gui.GuiTests.test_image_file_run_and_rounding_are_reflected_in_saved_results) ... ok
+test_initial_state_and_exact_loss_estimate (tests.test_gui.GuiTests.test_initial_state_and_exact_loss_estimate) ... ok
+test_seed_validation_rejects_invalid_values (tests.test_gui.GuiTests.test_seed_validation_rejects_invalid_values) ... ok
+test_selection_checks_image_and_can_restore_pattern (tests.test_gui.GuiTests.test_selection_checks_image_and_can_restore_pattern) ... ok
+test_changing_one_patch_does_not_change_other_encoded_packets (tests.test_prototype.PrototypeTests.test_changing_one_patch_does_not_change_other_encoded_packets) ... ok
+test_duplicate_or_inconsistent_spatial_headers_are_rejected (tests.test_prototype.PrototypeTests.test_duplicate_or_inconsistent_spatial_headers_are_rejected) ... ok
+test_half_up_rounding_and_effective_rate (tests.test_prototype.PrototypeTests.test_half_up_rounding_and_effective_rate) ... ok
+test_invalid_channel_parameters_are_rejected (tests.test_prototype.PrototypeTests.test_invalid_channel_parameters_are_rejected) ... ok
+test_invalid_configuration_and_mismatched_receiver_are_rejected (tests.test_prototype.PrototypeTests.test_invalid_configuration_and_mismatched_receiver_are_rejected) ... ok
+test_invalid_payloads_are_rejected (tests.test_prototype.PrototypeTests.test_invalid_payloads_are_rejected) ... ok
+test_masked_values_never_reach_decoder (tests.test_prototype.PrototypeTests.test_masked_values_never_reach_decoder) ... ok
+test_neural_path_supports_joint_encoder_decoder_training (tests.test_prototype.PrototypeTests.test_neural_path_supports_joint_encoder_decoder_training) ... ok
+test_no_loss_matches_direct_neural_forward (tests.test_prototype.PrototypeTests.test_no_loss_matches_direct_neural_forward) ... ok
+test_npz_roundtrip_preserves_partial_and_empty_bundles (tests.test_prototype.PrototypeTests.test_npz_roundtrip_preserves_partial_and_empty_bundles) ... ok
+test_packets_have_fixed_float32_payloads (tests.test_prototype.PrototypeTests.test_packets_have_fixed_float32_payloads) ... ok
+test_patch_coordinates_follow_row_major_order (tests.test_prototype.PrototypeTests.test_patch_coordinates_follow_row_major_order) ... ok
+test_pec_loses_exact_k_and_does_not_modify_survivors (tests.test_prototype.PrototypeTests.test_pec_loses_exact_k_and_does_not_modify_survivors) ... ok
+test_received_order_does_not_change_reassembled_grid (tests.test_prototype.PrototypeTests.test_received_order_does_not_change_reassembled_grid) ... ok
+test_seed_is_reproducible_and_independent_of_packet_order (tests.test_prototype.PrototypeTests.test_seed_is_reproducible_and_independent_of_packet_order) ... ok
+test_total_loss_is_supported_without_original_image (tests.test_prototype.PrototypeTests.test_total_loss_is_supported_without_original_image) ... ok
+test_zero_payload_is_distinguished_from_missing_packet (tests.test_prototype.PrototypeTests.test_zero_payload_is_distinguished_from_missing_packet) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 43.022s
+
+OK

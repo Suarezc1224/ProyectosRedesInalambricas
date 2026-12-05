@@ -1,0 +1,59 @@
+{
+  "general": "Evaluar el efecto de la distribución espacial de las pérdidas de paquetes sobre la calidad de reconstrucción y la detección de objetos en imágenes, mediante simulación a tasa de pérdida constante.",
+  "objectives": [
+    "Implementar un sistema CNN-JSCC de transmisión y reconstrucción de imágenes con un canal de borrado de paquetes simulado, que preserve la correspondencia entre los paquetes y sus regiones de origen.",
+    "Diseñar escenarios reproducibles de pérdidas aleatorias sobre regiones de objeto, fondo y toda la imagen, con igual número de paquetes perdidos de igual tamaño entre los escenarios comparados.",
+    "Cuantificar las variaciones en la calidad de reconstrucción y el desempeño de detección de objetos mediante PSNR, SSIM, mAP y Recall, considerando imágenes originales, reconstrucciones sin pérdidas y reconstrucciones bajo los escenarios propuestos.",
+    "Determinar la relación estadística entre la calidad de reconstrucción y el desempeño de detección de objetos ante distintas distribuciones espaciales de pérdida de paquetes, considerando las mediciones repetidas por imagen."
+  ],
+  "activities": [
+    {
+      "id": "1.1",
+      "text": "Implementar la arquitectura CNN-JSCC con codificación por parches, paquetización espacial, canal PEC y decodificación."
+    },
+    {
+      "id": "1.2",
+      "text": "Entrenar el codificador y el decodificador con imágenes sin pérdidas y con borrados aleatorios de paquetes."
+    },
+    {
+      "id": "1.3",
+      "text": "Validar el funcionamiento del sistema en condiciones con y sin pérdidas de paquetes."
+    },
+    {
+      "id": "2.1",
+      "text": "Preparar las imágenes, máscaras semánticas y anotaciones de detección en conjuntos de entrenamiento, validación y prueba."
+    },
+    {
+      "id": "2.2",
+      "text": "Clasificar los paquetes según su correspondencia con regiones de objeto, fondo y contenido mixto."
+    },
+    {
+      "id": "2.3",
+      "text": "Configurar escenarios reproducibles de pérdidas aleatorias sobre objeto, fondo y toda la imagen, con igual número de paquetes perdidos de igual tamaño."
+    },
+    {
+      "id": "3.1",
+      "text": "Establecer los valores de referencia de detección sobre imágenes originales y de reconstrucción y detección en condiciones sin pérdidas."
+    },
+    {
+      "id": "3.2",
+      "text": "Medir la calidad de reconstrucción mediante PSNR y SSIM para cada escenario, tasa de pérdida y repetición."
+    },
+    {
+      "id": "3.3",
+      "text": "Medir el desempeño de detección mediante mAP y Recall sobre las imágenes reconstruidas en los escenarios de pérdida."
+    },
+    {
+      "id": "4.1",
+      "text": "Comparar las métricas de reconstrucción y detección entre escenarios con igual tasa de pérdida mediante diferencias pareadas e intervalos de confianza."
+    },
+    {
+      "id": "4.2",
+      "text": "Estimar la asociación entre los cambios de PSNR o SSIM y los cambios de Recall respecto a la reconstrucción sin pérdidas, considerando las mediciones repetidas por imagen."
+    },
+    {
+      "id": "4.3",
+      "text": "Examinar casos de concordancia y discrepancia entre calidad visual y detección de objetos."
+    }
+  ]
+}

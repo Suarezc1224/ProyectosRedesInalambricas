@@ -1,0 +1,11 @@
+test_cancelling_does_not_report_partial_output_as_success (tests.test_gui.GuiTests.test_cancelling_does_not_report_partial_output_as_success) ... ok
+test_end_to_end_synthetic_run_keeps_interface_responsive (tests.test_gui.GuiTests.test_end_to_end_synthetic_run_keeps_interface_responsive) ... ok
+test_image_file_run_and_rounding_are_reflected_in_saved_results (tests.test_gui.GuiTests.test_image_file_run_and_rounding_are_reflected_in_saved_results) ... ok
+test_initial_state_and_exact_loss_estimate (tests.test_gui.GuiTests.test_initial_state_and_exact_loss_estimate) ... ok
+test_seed_validation_rejects_invalid_values (tests.test_gui.GuiTests.test_seed_validation_rejects_invalid_values) ... ok
+test_selection_checks_image_and_can_restore_pattern (tests.test_gui.GuiTests.test_selection_checks_image_and_can_restore_pattern) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 26.073s
+
+OK

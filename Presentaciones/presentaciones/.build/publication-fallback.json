@@ -1,0 +1,4 @@
+{
+  "note": "Finalizer passed validation and first-party import, but atomic hardlink publication failed on Windows. Candidate copied unchanged.",
+  "sha256": "82bd5b01b04e4c64567be08287ef1e71ecc449ec6070e06f22471752968bb286"
+}
