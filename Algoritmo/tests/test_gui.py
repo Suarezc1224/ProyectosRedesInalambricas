@@ -28,7 +28,7 @@ class GuiTests(unittest.TestCase):
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.window = MainWindow(output_root=Path(self.temp.name) / "resultados")
+        self.window = MainWindow(output_root=Path(self.temp.name) / "resultados", auto_load_model=False)
         self.window.show()
         self.app.processEvents()
 
@@ -144,6 +144,58 @@ class GuiTests(unittest.TestCase):
         self.assertIn("detenida", self.window.status.text())
         self.assertTrue(self.window.run_button.isEnabled())
         self.assertFalse(self.window.folder_button.isEnabled())
+
+    def test_trained_checkpoint_is_used_by_simulation_and_can_be_removed(self):
+        import contextlib
+        import io
+        from cnn_jscc.config import ModelConfig
+        from cnn_jscc.training import train
+        from tests.training_fixture import create_manifest
+        root = Path(self.temp.name)
+        manifest = create_manifest(root / "datos")
+        with contextlib.redirect_stdout(io.StringIO()):
+            train(manifest, root / "pesos", ModelConfig(32, 32, 8, 8),
+                  warmup_epochs=1, loss_epochs=1, batch_size=2, threads=1, scope="prueba de interfaz")
+        self.window.set_checkpoint(root / "pesos/modelo_entrenado.pt")
+        self.assertFalse(self.window.config_button.isEnabled())
+        self.assertIn("entrenado", self.window.notice.text())
+        self.window.run_button.click()
+        self.wait_for_run()
+        self.assertIsNotNone(self.window.report, self.window.log.toPlainText())
+        self.assertTrue(self.window.report["entrenamiento_realizado"])
+        self.assertEqual(self.window.report["configuracion"]["image_height"], 32)
+        self.assertEqual(self.window.report["total_paquetes"], 16)
+        self.window.initial_button.click()
+        self.assertIsNone(self.window.checkpoint_path)
+        self.assertTrue(self.window.config_button.isEnabled())
+        self.assertEqual(self.window.config.image_height, 256)
+
+    def test_training_dialog_runs_both_stages_and_loads_completed_model(self):
+        from cnn_jscc.training_gui import TrainingDialog
+        from tests.training_fixture import create_manifest
+        root = Path(self.temp.name)
+        manifest = create_manifest(root / "datos")
+        config = root / "config.json"
+        config.write_text(json.dumps({"image_height": 32, "image_width": 32,
+                                      "patch_size": 8, "latent_dim": 8}), encoding="utf-8")
+        dialog = TrainingDialog(self.window, output_root=root / "modelos")
+        dialog.manifest.setText(str(manifest))
+        dialog.config.setText(str(config))
+        dialog.warmup.setValue(1)
+        dialog.loss_epochs.setValue(1)
+        dialog.batch.setValue(2)
+        dialog.start_button.click()
+        deadline = time.monotonic() + 120
+        while dialog.busy and time.monotonic() < deadline:
+            QTest.qWait(30)
+        self.app.processEvents()
+        self.assertFalse(dialog.busy)
+        self.assertIn("completado", dialog.status.text(), dialog.log.toPlainText())
+        self.assertIsNotNone(self.window.checkpoint_path)
+        self.assertEqual(dialog.progress.value(), 2)
+        self.assertTrue((dialog.output_path / "resumen_entrenamiento.json").is_file())
+        dialog.close()
+        dialog.deleteLater()
 
 
 if __name__ == "__main__":

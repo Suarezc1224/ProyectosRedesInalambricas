@@ -20,6 +20,7 @@ from cnn_jscc.config import ModelConfig
 from cnn_jscc.model import CNNJSCC
 from cnn_jscc.packets import PacketBundle, receive
 from cnn_jscc.pipeline import decode_packets, encode_image, load_image, tensor_to_image
+from cnn_jscc.checkpoints import load_checkpoint
 
 ROOT = Path(__file__).resolve().parent
 
@@ -43,15 +44,17 @@ def synthetic_image(config):
     return image
 
 
-def preview(original, no_loss, with_loss, mask, config):
+def preview(original, no_loss, with_loss, mask, config, trained=False):
     """Panel de inspección de arquitectura; no es una evaluación de calidad."""
     images = [original, no_loss, with_loss, mask.convert("RGB")]
-    labels = ["Entrada procesada", "CNN sin entrenar: sin perdidas",
-              "CNN sin entrenar: con perdidas", "Recepcion: blanco=recibido"]
+    status = "CNN entrenada" if trained else "CNN sin entrenar"
+    labels = ["Entrada procesada", f"{status}: sin perdidas",
+              f"{status}: con perdidas", "Recepcion: blanco=recibido"]
     thumb = (288, 288)
     canvas = Image.new("RGB", (4 * 304 + 16, 360), "white")
     draw = ImageDraw.Draw(canvas)
-    draw.text((16, 10), "ENTREGABLE 1.1 | Pesos iniciales SIN ENTRENAR | Prueba de flujo", fill="black")
+    heading = "ENTREGABLE 1.2 | Modelo entrenado en subconjunto piloto" if trained else "ENTREGABLE 1.1 | Pesos iniciales SIN ENTRENAR | Prueba de flujo"
+    draw.text((16, 10), heading, fill="black")
     for i, (image, label) in enumerate(zip(images, labels)):
         resample = Image.Resampling.NEAREST if i == 3 else Image.Resampling.BICUBIC
         fitted = ImageOps_contain(image, thumb, resample)
@@ -71,15 +74,24 @@ def run(args):
         raise ValueError("La semilla debe estar entre 0 y 2**32-1.")
     if not np.isfinite(args.tasa_perdida) or not 0 <= args.tasa_perdida <= 1:
         raise ValueError("La tasa de pérdida debe estar entre 0 y 1.")
-    config = ModelConfig.from_json(args.config)
+    checkpoint_path = getattr(args, "checkpoint", None)
+    config_path = args.config
+    metadata = None
+    if checkpoint_path is not None:
+        model, metadata = load_checkpoint(checkpoint_path)
+        config = model.config
+        if config_path is not None and ModelConfig.from_json(config_path) != config:
+            raise ValueError("La configuración indicada no coincide con el modelo entrenado.")
+    else:
+        config = ModelConfig.from_json(config_path or ROOT / "configuracion.json")
+        torch.manual_seed(args.semilla)
+        model = CNNJSCC(config).cpu().eval()
     out = args.salida.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    torch.manual_seed(args.semilla)
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    model = CNNJSCC(config).cpu().eval()
-    # Conserva la inicialización exacta para repetir esta demostración; no es un modelo entrenado.
-    torch.save(model.state_dict(), out / "pesos_iniciales_sin_entrenar.pt")
+    weights_name = "pesos_utilizados.pt" if metadata else "pesos_iniciales_sin_entrenar.pt"
+    torch.save(model.state_dict(), out / weights_name)
     if args.imagen is None:
         source = out / "entrada_sintetica.png"
         synthetic_image(config).save(source)
@@ -106,7 +118,7 @@ def run(args):
         (config.image_width, config.image_height), Image.Resampling.NEAREST
     )
     mask_image.save(out / "mascara_recepcion.png")
-    preview(original, no_loss, with_loss, mask_image, config).save(out / "vista_general.png")
+    preview(original, no_loss, with_loss, mask_image, config, trained=metadata is not None).save(out / "vista_general.png")
     write_json(out / "configuracion_utilizada.json", config.to_dict())
     write_json(out / "mascara_recepcion.json", mask.astype(int).reshape(
         config.grid_height, config.grid_width).tolist())
@@ -137,14 +149,17 @@ def run(args):
                                         and output_tensor.min() >= 0 and output_tensor.max() <= 1),
     }
     report = {
-        "entregable": "1.1 - Prototipo del sistema de transmisión y reconstrucción",
+        "entregable": "1.2 - Inferencia con modelo entrenado" if metadata else "1.1 - Prototipo del sistema de transmisión y reconstrucción",
         "version_prototipo": __version__,
-        "estado_modelo": "PESOS INICIALES SIN ENTRENAR; salida ilustrativa del flujo",
-        "entrenamiento_realizado": False,
+        "estado_modelo": f"MODELO ENTRENADO; {metadata['scope']}" if metadata else "PESOS INICIALES SIN ENTRENAR; salida ilustrativa del flujo",
+        "entrenamiento_realizado": metadata is not None,
+        "checkpoint": str(checkpoint_path.resolve()) if checkpoint_path else None,
+        "checkpoint_sha256": hashlib.sha256(checkpoint_path.read_bytes()).hexdigest() if checkpoint_path else None,
+        "training_metadata": metadata,
         "fecha_ejecucion_utc": datetime.now(timezone.utc).isoformat(),
         "imagen_origen": str(source), "tipo_entrada": source_kind,
         "sha256_entrada": hashlib.sha256(source.read_bytes()).hexdigest(),
-        "semilla_modelo": args.semilla, "semilla_canal": args.semilla,
+        "semilla_modelo": metadata["seed"] if metadata else args.semilla, "semilla_canal": args.semilla,
         "escenario": "general: selección uniforme sin reemplazo sobre todos los paquetes",
         "configuracion": config.to_dict(),
         "total_paquetes": config.packet_count,
@@ -165,12 +180,12 @@ def run(args):
         "verificaciones": checks,
         "entorno": {"python": sys.version, "torch": torch.__version__, "numpy": np.__version__,
                     "pillow": PIL.__version__, "plataforma": platform.platform(), "dispositivo": "cpu"},
-        "limite": "No son resultados de calidad visual ni de conservación semántica; requiere entrenamiento (1.2).",
+        "limite": "Modelo piloto; esta ejecución no es una evaluación semántica final." if metadata else "No son resultados de calidad visual ni de conservación semántica; requiere entrenamiento (1.2).",
     }
     write_json(out / "registro_ejecucion.json", report)
     if not all(checks.values()):
         raise RuntimeError("Una verificación del flujo falló; revisar registro_ejecucion.json.")
-    print("Prototipo 1.1 ejecutado: CNN con pesos iniciales SIN ENTRENAR.")
+    print("CNN ejecutada con modelo ENTRENADO." if metadata else "Prototipo 1.1 ejecutado: CNN con pesos iniciales SIN ENTRENAR.")
     print(f"Paquetes: {config.packet_count}; recibidos: {len(received.packets)}; borrados: {len(lost)}.")
     print(f"Tasa objetivo: {args.tasa_perdida:.4f}; efectiva: {result.effective_rate:.4f}.")
     print(f"Verificaciones del flujo: {sum(checks.values())}/{len(checks)} correctas.")
@@ -180,7 +195,8 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description="Prototipo CNN-JSCC con PEC; pesos iniciales sin entrenar.")
     parser.add_argument("--imagen", type=Path, help="Imagen RGB. Si se omite, se genera un patrón de prueba.")
-    parser.add_argument("--config", type=Path, default=ROOT / "configuracion.json")
+    parser.add_argument("--config", type=Path, default=None)
+    parser.add_argument("--checkpoint", type=Path, help="Modelo entrenado del entregable 1.2; incluye su configuración.")
     parser.add_argument("--tasa-perdida", type=float, default=0.25)
     parser.add_argument("--semilla", type=int, default=2026)
     parser.add_argument("--salida", type=Path, default=ROOT / "resultados" / "demo")

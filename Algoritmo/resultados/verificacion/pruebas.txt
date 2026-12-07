@@ -4,6 +4,8 @@ test_image_file_run_and_rounding_are_reflected_in_saved_results (tests.test_gui.
 test_initial_state_and_exact_loss_estimate (tests.test_gui.GuiTests.test_initial_state_and_exact_loss_estimate) ... ok
 test_seed_validation_rejects_invalid_values (tests.test_gui.GuiTests.test_seed_validation_rejects_invalid_values) ... ok
 test_selection_checks_image_and_can_restore_pattern (tests.test_gui.GuiTests.test_selection_checks_image_and_can_restore_pattern) ... ok
+test_trained_checkpoint_is_used_by_simulation_and_can_be_removed (tests.test_gui.GuiTests.test_trained_checkpoint_is_used_by_simulation_and_can_be_removed) ... ok
+test_training_dialog_runs_both_stages_and_loads_completed_model (tests.test_gui.GuiTests.test_training_dialog_runs_both_stages_and_loads_completed_model) ... ok
 test_changing_one_patch_does_not_change_other_encoded_packets (tests.test_prototype.PrototypeTests.test_changing_one_patch_does_not_change_other_encoded_packets) ... ok
 test_duplicate_or_inconsistent_spatial_headers_are_rejected (tests.test_prototype.PrototypeTests.test_duplicate_or_inconsistent_spatial_headers_are_rejected) ... ok
 test_half_up_rounding_and_effective_rate (tests.test_prototype.PrototypeTests.test_half_up_rounding_and_effective_rate) ... ok
@@ -21,8 +23,15 @@ test_received_order_does_not_change_reassembled_grid (tests.test_prototype.Proto
 test_seed_is_reproducible_and_independent_of_packet_order (tests.test_prototype.PrototypeTests.test_seed_is_reproducible_and_independent_of_packet_order) ... ok
 test_total_loss_is_supported_without_original_image (tests.test_prototype.PrototypeTests.test_total_loss_is_supported_without_original_image) ... ok
 test_zero_payload_is_distinguished_from_missing_packet (tests.test_prototype.PrototypeTests.test_zero_payload_is_distinguished_from_missing_packet) ... ok
+test_best_epoch_uses_validation_only_from_second_stage (tests.test_training.TrainingTests.test_best_epoch_uses_validation_only_from_second_stage) ... ok
+test_checkpoint_recovers_config_and_same_neural_output (tests.test_training.TrainingTests.test_checkpoint_recovers_config_and_same_neural_output) ... ok
+test_exact_masks_are_binary_reproducible_and_have_requested_k (tests.test_training.TrainingTests.test_exact_masks_are_binary_reproducible_and_have_requested_k) ... ok
+test_outputs_are_preserved_and_incomplete_checkpoints_are_rejected (tests.test_training.TrainingTests.test_outputs_are_preserved_and_incomplete_checkpoints_are_rejected) ... ok
+test_partition_overlap_and_changed_inputs_are_rejected (tests.test_training.TrainingTests.test_partition_overlap_and_changed_inputs_are_rejected) ... ok
+test_same_seed_produces_identical_trained_weights (tests.test_training.TrainingTests.test_same_seed_produces_identical_trained_weights) ... ok
+test_training_has_both_stages_and_updates_encoder_and_decoder (tests.test_training.TrainingTests.test_training_has_both_stages_and_updates_encoder_and_decoder) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 43.022s
+Ran 32 tests in 89.329s
 
 OK

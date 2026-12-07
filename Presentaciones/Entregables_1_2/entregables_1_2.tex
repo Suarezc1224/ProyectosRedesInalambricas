@@ -1,0 +1,315 @@
+% Compilar desde esta carpeta: pdflatex entregables_1_2.tex (dos veces).
+% Fuentes: Algoritmo/INFORME_ENTREGABLE_1_1.md y INFORME_ENTREGABLE_1_2.md.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs,amsmath,graphicx,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{azul}{HTML}{16324F}
+\definecolor{verde}{HTML}{087E8B}
+\usetheme{Madrid}
+\usecolortheme[named=azul]{structure}
+\setbeamercolor{palette primary}{bg=azul,fg=white}
+\setbeamercolor{palette secondary}{bg=azul,fg=white}
+\setbeamercolor{palette tertiary}{bg=verde,fg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\usebeamerfont{page number in head/foot}\insertframenumber\,/\,\inserttotalframenumber\hspace{5mm}\vspace{3mm}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\newcommand{\fuente}[1]{\par\vfill{\tiny\color{gray}Fuente: #1\par}}
+\graphicspath{{figuras/}}
+\title[Entregables 1.1 y 1.2]{Transmisión y reconstrucción de imágenes con CNN-JSCC}
+\subtitle{Explicación y resultados de los entregables 1.1 y 1.2}
+\author[S. Chunchi y E. Suárez]{Sebastian Patricio Chunchi Castillo\\Edgar Joel Suárez Jaigua}
+\date{7 de diciembre de 2026}
+\begin{document}
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+\begin{frame}{Del prototipo funcional al modelo piloto entrenado}
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{block}{Entregable 1.1: construir el sistema}
+Implementar codificación por parches, paquetes espaciales, canal de borrado y reconstrucción.
+\end{block}
+\textbf{Resultado:} flujo completo verificable con pesos iniciales y una interfaz de escritorio.
+\column{.48\textwidth}
+\begin{block}{Entregable 1.2: aprender a reconstruir}
+Entrenar conjuntamente el codificador y el decodificador, primero sin pérdidas y después con borrados.
+\end{block}
+\textbf{Resultado:} modelo piloto COCO, pesos seleccionados y registros de 30 épocas.
+\end{columns}
+\fuente{Informes técnicos de los entregables 1.1 y 1.2, secciones 1.}
+\end{frame}
+
+\begin{frame}{La pregunta del proyecto es espacial}
+\begin{block}{Pregunta de investigación}
+¿Cómo cambia la calidad de reconstrucción y la conservación semántica cuando las pérdidas afectan regiones de objeto, fondo o toda la imagen?
+\end{block}
+\begin{itemize}
+\item Cada paquete conserva una relación explícita con su región de origen.
+\item La comparación futura mantendrá igual cantidad de paquetes perdidos entre escenarios.
+\item Estos dos entregables aportan la infraestructura y el modelo piloto necesarios para esa evaluación.
+\end{itemize}
+\alert{La comparación objeto/fondo y las métricas de detección todavía están pendientes.}
+\fuente{Informe 1.1, secciones 2 y 6. Informe 1.2, sección 8.}
+\end{frame}
+
+\begin{frame}{El prototipo conserva el origen espacial de cada paquete}
+\centering
+\begin{tikzpicture}[node distance=5mm,box/.style={draw=azul,rounded corners,align=center,font=\small,minimum height=15mm,text width=21mm},>=Stealth]
+\node[box] (a) {Imagen RGB\\$256\times256$};
+\node[box,right=of a] (b) {256 parches\\$16\times16$};
+\node[box,right=of b] (c) {CNN\\codificadora};
+\node[box,right=of c] (d) {Paquetes\\$D=64$};
+\node[box,right=of d] (e) {Canal PEC\\borra $K$};
+\foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[->,thick] (\x)--(\y);
+\node[box,below=10mm of e] (f) {Receptor\\ceros + máscara};
+\node[box,left=of f] (g) {CNN\\decodificadora};
+\node[box,left=of g] (h) {Imagen\\reconstruida};
+\draw[->,thick] (e)--(f); \draw[->,thick] (f)--(g); \draw[->,thick] (g)--(h);
+\end{tikzpicture}
+\par\medskip\raggedright
+\textbf{JSCC:} codificación conjunta de fuente y canal.\quad
+\textbf{PEC:} canal de borrado de paquetes simulado.
+\fuente{Informe 1.1, sección 3. No se utiliza una interfaz de red física.}
+\end{frame}
+
+\begin{frame}{La CNN codifica cada parche de forma independiente}
+\begin{columns}[T]
+\column{.57\textwidth}
+\centering
+\begin{tabular}{ll}
+\toprule
+Operación & Salida por parche\\
+\midrule
+Entrada RGB & $3\times16\times16$\\
+Conv. $3\to16$ + ReLU & $16\times8\times8$\\
+Conv. $16\to32$ + ReLU & $32\times4\times4$\\
+Aplanado + lineal & $512\to64$\\
+Normalización de potencia & 64 valores\\
+\bottomrule
+\end{tabular}
+\column{.39\textwidth}
+\textbf{Pesos compartidos}\par
+La misma red procesa todos los parches, sin mezclar su información antes de paquetizar.
+\medskip\par
+\textbf{124\,963 parámetros}\par
+Total entrenable del codificador y el decodificador.
+\end{columns}
+\fuente{Informe 1.1, secciones 3.2 y 4.}
+\end{frame}
+
+\begin{frame}{El canal elimina exactamente la cantidad solicitada}
+\[
+N=256,\qquad K=\lfloor Np+0{,}5\rfloor,\qquad p_{\mathrm{efectiva}}=\frac{K}{N}
+\]
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Paquete espacial}
+\begin{itemize}
+\item ID = fila $\times16$ + columna.
+\item Carga útil: 64 valores float32, 256 bytes.
+\item Cabecera lógica: ID, fila y columna, 12 bytes.
+\end{itemize}
+\column{.48\textwidth}
+\textbf{Ejemplo: $p=25\,\%$}
+\begin{itemize}
+\item 64 paquetes eliminados sin reemplazo.
+\item 192 paquetes recibidos intactos.
+\item 16\,384 bytes de carga útil perdidos.
+\end{itemize}
+\end{columns}
+\medskip
+El canal no añade ruido ni modifica los valores de los paquetes recibidos.
+\fuente{Informe 1.1, sección 3.3. Los conteos describen la configuración del canal.}
+\end{frame}
+
+\begin{frame}{El receptor distingue un paquete ausente de un cero válido}
+\begin{itemize}
+\item Reubica cada paquete por su ID y valida su cabecera y carga útil.
+\item Completa los latentes ausentes con ceros y crea una máscara binaria de recepción.
+\item El decodificador recibe $64+1$ canales sobre una cuadrícula de $16\times16$.
+\item Las convoluciones y cuatro etapas de convolución transpuesta reconstruyen RGB de $256\times256$, con salida en $[0,1]$.
+\end{itemize}
+\begin{block}{Implicación espacial}
+El paquete tiene un origen local, pero el decodificador combina posiciones vecinas. Su pérdida puede influir en regiones adicionales de la reconstrucción.
+\end{block}
+\fuente{Informe 1.1, sección 3.4.}
+\end{frame}
+
+\begin{frame}{El entregable 1.1 verificó el funcionamiento completo}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Demostración & $N$ & $K$ & Recibidos & Tasa efectiva\\
+\midrule
+Patrón sintético & 256 & 64 & 192 & $25\,\%$\\
+Imagen de archivo & 256 & 26 & 230 & $10{,}15625\,\%$\\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{itemize}
+\item 6 de 6 controles del flujo correctos en cada demostración.
+\item 17 pruebas del algoritmo correctas.
+\item Al incorporar la interfaz: 23 pruebas correctas en total.
+\end{itemize}
+\alert{Los pesos de este entregable estaban sin entrenar. Las salidas validaban forma y rango, sin demostrar fidelidad visual.}
+\fuente{Informe 1.1, secciones 4 y 7.}
+\end{frame}
+
+\begin{frame}{Antes del entrenamiento, la reconstrucción es casi uniforme}
+\centering
+\includegraphics[width=.94\textwidth,height=.65\textheight,keepaspectratio]{prototipo.png}
+\par\smallskip\small
+Demostración sintética con pesos iniciales, $p=25\,\%$ y semilla 2026.
+\fuente{Informe 1.1 y evidencia de la demostración del prototipo.}
+\end{frame}
+
+\begin{frame}{El piloto separó las imágenes de ajuste, selección y prueba}
+\centering
+\begin{tabular}{lrll}
+\toprule
+Partición interna & Imágenes & Origen COCO 2017 & Propósito\\
+\midrule
+Entrenamiento & 256 & train2017 & Ajustar pesos\\
+Validación & 64 & train2017 & Seleccionar época\\
+Prueba reservada & 32 & val2017 & Evaluación futura\\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{itemize}
+\item Muestreo reproducible con semilla 2026, sin solapamiento entre particiones.
+\item Manifiesto con IDs, procedencia, licencias y huellas SHA-256.
+\item Preprocesamiento RGB, redimensionamiento bicúbico y escala $[0,1]$, sin aumento de datos.
+\end{itemize}
+\textbf{Las 32 imágenes de prueba no participaron en el entrenamiento ni en la selección.}
+\fuente{Informe 1.2, sección 2 y manifiesto del piloto.}
+\end{frame}
+
+\begin{frame}{El entrenamiento aprende primero sin pérdidas y luego con borrados}
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{block}{Etapa 1: 10 épocas}
+Sin pérdidas de paquetes.\\[2mm]
+Tasa de aprendizaje: $10^{-3}$.
+\end{block}
+La etapa siguiente recupera el mejor estado de esta fase y su optimizador.
+\column{.48\textwidth}
+\begin{block}{Etapa 2: 20 épocas}
+Tasa de borrado por imagen: $p\sim U(0,0{,}30)$.\\[2mm]
+Tasa de aprendizaje: $5\times10^{-4}$.
+\end{block}
+Selección por MSE promedio de validación con $0\,\%$ y $25\,\%$ de pérdidas.
+\end{columns}
+\medskip
+\textbf{Configuración común:} Adam, lote de 8 y pérdida MSE RGB.
+\[
+\mathcal{L}_{\mathrm{MSE}}=\frac{1}{BCHW}\sum_{b,c,h,w}(x_{bchw}-\hat{x}_{bchw})^2
+\]
+\fuente{Informe 1.2, sección 3. Máscaras de validación fijas, semilla derivada 2029.}
+\end{frame}
+
+\begin{frame}{Las 30 épocas completaron 960 pasos de optimización}
+\centering
+\includegraphics[width=.94\textwidth,height=.66\textheight,keepaspectratio]{curva_entrenamiento.png}
+\par\smallskip\small
+Ejecución en CPU con 4 hilos: aproximadamente 282 segundos. Mejor época seleccionada: 29.
+\fuente{Historial y resumen de entrenamiento del entregable 1.2.}
+\end{frame}
+
+\begin{frame}{El MSE promedio de validación disminuyó un 84,52\,\%}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Condición de validación & Pesos iniciales & Época 29\\
+\midrule
+Sin pérdidas & 0,07968376 & 0,01114830\\
+Con $25\,\%$ de pérdidas & 0,07968416 & 0,01351989\\
+\textbf{Promedio de selección} & \textbf{0,07968396} & \textbf{0,01233410}\\
+\bottomrule
+\end{tabular}
+\medskip
+\[
+100\left(1-\frac{0{,}01233410}{0{,}07968396}\right)\approx84{,}52\,\%
+\]
+\raggedright
+La reducción corresponde al error de reconstrucción en las 64 imágenes de validación interna. La conservación semántica requiere una evaluación específica.
+\fuente{Resumen de entrenamiento, valores iniciales y del modelo seleccionado.}
+\end{frame}
+
+\begin{frame}{El modelo entrenado recupera estructura, con detalle fino limitado}
+\centering
+\includegraphics[width=.94\textwidth,height=.64\textheight,keepaspectratio]{validacion.png}
+\par\smallskip\small
+COCO ID 377583, primera imagen de validación interna. Mismos pesos y latentes en ambas condiciones. Se observa borrosidad en la reconstrucción.
+\fuente{Informe 1.2, sección 4 y demostración de validación. Ejemplo cualitativo, fuera de prueba.}
+\end{frame}
+
+\begin{frame}{El entregable 1.2 incluye pesos, registros y controles de carga}
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Archivos entregados}
+\begin{itemize}
+\item Modelo conjunto seleccionado y pesos separados de ambas redes.
+\item Mejor modelo sin pérdidas y último estado de entrenamiento.
+\item Historial de 30 épocas, configuración, manifiesto y máscaras de validación.
+\end{itemize}
+\column{.48\textwidth}
+\textbf{Verificación e interfaz}
+\begin{itemize}
+\item 32 pruebas automáticas correctas en la suite ampliada.
+\item MSE recalculado desde el modelo, coincidente con tolerancia $10^{-8}$.
+\item Carga del modelo entrenado y panel de entrenamiento en la aplicación.
+\end{itemize}
+\end{columns}
+\medskip
+Los conteos de 17, 23 y 32 corresponden a ampliaciones sucesivas de las pruebas, sin sumarlos entre sí.
+\fuente{Informe 1.2, secciones 5--7.}
+\end{frame}
+
+\begin{frame}{El siguiente paso es evaluar el efecto de la ubicación de las pérdidas}
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Resultados disponibles}
+\begin{itemize}
+\item Prototipo con correspondencia paquete-región y borrado exacto.
+\item Modelo piloto entrenado que reduce el MSE de validación.
+\item Evidencias reproducibles de ejecución y selección del modelo.
+\end{itemize}
+\column{.48\textwidth}
+\textbf{Trabajo pendiente}
+\begin{itemize}
+\item Preparar máscaras y anotaciones para regiones objeto/fondo.
+\item Comparar escenarios espaciales con igual $K$ e imágenes elegibles comunes.
+\item Evaluar PSNR, SSIM, mAP y Recall, y realizar el análisis estadístico pareado.
+\end{itemize}
+\end{columns}
+\medskip
+\begin{block}{Alcance de la evidencia}
+El piloto respalda la implementación y el aprendizaje de reconstrucción. El estudio completo de conservación semántica sigue abierto.
+\end{block}
+\fuente{Informe 1.1, sección 6. Informe 1.2, sección 8.}
+\end{frame}
+
+\appendix
+\begin{frame}{Fuentes y reproducción}
+\small
+\textbf{Documentación del repositorio}
+\begin{itemize}
+\item \texttt{Algoritmo/INFORME\_ENTREGABLE\_1\_1.md}
+\item \texttt{Algoritmo/INFORME\_ENTREGABLE\_1\_2.md}
+\item \texttt{Algoritmo/modelos/entregable\_1\_2/}\\
+Resumen, historial, configuración y pesos seleccionados.
+\item \texttt{Algoritmo/resultados/}\\
+Demostraciones, validación del modelo y pruebas de ingeniería.
+\end{itemize}
+\textbf{Datos originales}\par
+COCO 2017, según el manifiesto conservado en el proyecto.\\
+\url{https://cocodataset.org/#download}
+\medskip\par
+\textbf{Compilación:} ejecutar dos veces \texttt{pdflatex entregables\_1\_2.tex} desde esta carpeta, conservando la subcarpeta \texttt{figuras}.
+\end{frame}
+\end{document}

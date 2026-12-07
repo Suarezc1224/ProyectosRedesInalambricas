@@ -10,4 +10,6 @@ if (-not (Test-Path -LiteralPath $taskPython)) {
 if ($LASTEXITCODE -ne 0) { throw 'No se pudieron instalar las dependencias.' }
 & $taskPython -m pip install -r (Join-Path $PSScriptRoot 'requirements-gui.txt') --index-url https://pypi.org/simple
 if ($LASTEXITCODE -ne 0) { throw 'No se pudieron instalar las dependencias de la interfaz.' }
+& $taskPython -m pip install -r (Join-Path $PSScriptRoot 'requirements-training.txt') --index-url https://pypi.org/simple
+if ($LASTEXITCODE -ne 0) { throw 'No se pudieron instalar las dependencias de entrenamiento.' }
 Write-Host 'Entorno preparado. Abre abrir_interfaz.cmd con doble clic.'

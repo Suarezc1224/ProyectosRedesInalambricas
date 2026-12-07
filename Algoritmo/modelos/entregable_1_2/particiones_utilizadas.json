@@ -1,0 +1,3578 @@
+{
+  "schema_version": 1,
+  "dataset": "COCO 2017 - subconjunto piloto",
+  "scope": "Entrenamiento piloto; no equivale al entrenamiento sobre COCO completo.",
+  "selection": {
+    "train": 256,
+    "val": 64,
+    "test": 32,
+    "seed": 2026
+  },
+  "partition_rule": "train y val internos: muestra disjunta de train2017; test reservado: muestra de val2017",
+  "metadata_url": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip",
+  "source_documentation": "https://github.com/nightrome/cocostuff",
+  "licenses": [
+    {
+      "url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "id": 1,
+      "name": "Attribution-NonCommercial-ShareAlike License"
+    },
+    {
+      "url": "http://creativecommons.org/licenses/by-nc/2.0/",
+      "id": 2,
+      "name": "Attribution-NonCommercial License"
+    },
+    {
+      "url": "http://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "id": 3,
+      "name": "Attribution-NonCommercial-NoDerivs License"
+    },
+    {
+      "url": "http://creativecommons.org/licenses/by/2.0/",
+      "id": 4,
+      "name": "Attribution License"
+    },
+    {
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/",
+      "id": 5,
+      "name": "Attribution-ShareAlike License"
+    },
+    {
+      "url": "http://creativecommons.org/licenses/by-nd/2.0/",
+      "id": 6,
+      "name": "Attribution-NoDerivs License"
+    },
+    {
+      "url": "http://flickr.com/commons/usage/",
+      "id": 7,
+      "name": "No known copyright restrictions"
+    },
+    {
+      "url": "http://www.usa.gov/copyright.shtml",
+      "id": 8,
+      "name": "United States Government Work"
+    }
+  ],
+  "items": [
+    {
+      "id": "76578",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000076578.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000076578.jpg",
+      "sha256": "8025ebab48571fbf9b2ea9585f474ede3397a47d5f2e40e75c3ff3df988032e5",
+      "license_id": 5,
+      "flickr_url": "http://farm7.staticflickr.com/6028/5977653820_ec8650172e_z.jpg"
+    },
+    {
+      "id": "206415",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000206415.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000206415.jpg",
+      "sha256": "8cd6f27a85fbea67735c373b211017982c863d74b31930a0b09730cca94c4b49",
+      "license_id": 2,
+      "flickr_url": "http://farm6.staticflickr.com/5218/5491747340_58c3b90f36_z.jpg"
+    },
+    {
+      "id": "324415",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000324415.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000324415.jpg",
+      "sha256": "0b60beff0391e128b2db462585244d102bd0b217767a4d1cdaf8d5d9fa5ab326",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3037/2791612744_8836a5ed09_z.jpg"
+    },
+    {
+      "id": "330243",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000330243.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000330243.jpg",
+      "sha256": "78048633bddb49cd12d210613c56d29002b9a9c13487d1690c836c72661698b8",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3684/9122608392_4ab2d8364d_z.jpg"
+    },
+    {
+      "id": "416818",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000416818.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000416818.jpg",
+      "sha256": "5d0d0df127049680ae415d99d569e776cb9a1fe4a1b9fc9c1b07f43620179b73",
+      "license_id": 4,
+      "flickr_url": "http://farm6.staticflickr.com/5138/5564070629_2d37ecf1ba_z.jpg"
+    },
+    {
+      "id": "554987",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000554987.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000554987.jpg",
+      "sha256": "cf20db6497ed7af580f194c4a625b1300dcf2348815c526bf3eff3cfb5b54fe5",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3298/3212123924_2a0e78087c_z.jpg"
+    },
+    {
+      "id": "65916",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000065916.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000065916.jpg",
+      "sha256": "1ad22ef0617d47cbbf9fc2d0ff412925d285d7d85eb30c2b966752ee69a24e60",
+      "license_id": 4,
+      "flickr_url": "http://farm1.staticflickr.com/21/89502941_4ecae284a3_z.jpg"
+    },
+    {
+      "id": "570460",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000570460.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000570460.jpg",
+      "sha256": "0d9230565ecbe81851b65a03f57d8703694cfe30db03f3e012ef2390b33d2708",
+      "license_id": 5,
+      "flickr_url": "http://farm1.staticflickr.com/106/290079729_117ab7c671_z.jpg"
+    },
+    {
+      "id": "143499",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000143499.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000143499.jpg",
+      "sha256": "2466e1f882ceaecf18a5e27b6357b979a42e88a2612ffa5890f5c23a19e766eb",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2282/2523400594_c8a5fa8686_z.jpg"
+    },
+    {
+      "id": "576981",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000576981.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000576981.jpg",
+      "sha256": "29de9f0a48bfb8bd68afd48aeff8a28d6190936f21f39e5ee918b12cf19f5a56",
+      "license_id": 5,
+      "flickr_url": "http://farm6.staticflickr.com/5129/5238129122_c284dbc632_z.jpg"
+    },
+    {
+      "id": "387296",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000387296.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000387296.jpg",
+      "sha256": "91a76e59d91c4bfd10ff74907f7fd960c52c69b500b578ca4b64869cd3c08ae1",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5506/10006486126_7b6aa5d786_z.jpg"
+    },
+    {
+      "id": "400406",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000400406.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000400406.jpg",
+      "sha256": "c05dbd0e4ad8b118bd5dad515f4852563fbbcc1a7df672027387b2a3116b97b1",
+      "license_id": 3,
+      "flickr_url": "http://farm5.staticflickr.com/4098/5452028897_66f1e572f9_z.jpg"
+    },
+    {
+      "id": "358624",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000358624.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000358624.jpg",
+      "sha256": "1a48258bd93a134660fcc7ee465284eea19dae191b8d842e31b29d1c2d756303",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8063/8274109991_cbcf378c0c_z.jpg"
+    },
+    {
+      "id": "271964",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000271964.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000271964.jpg",
+      "sha256": "b13e66ed3e391cf906d89bba241c7699dbc59e9f0065eb1c628cde9812adaad5",
+      "license_id": 1,
+      "flickr_url": "http://farm8.staticflickr.com/7251/7711494638_0b5d4e5028_z.jpg"
+    },
+    {
+      "id": "505003",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000505003.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000505003.jpg",
+      "sha256": "4cc7bb7c3f9a760b8f2cc454ae1afef420413356d2f8421d73df2e1b62bfc43f",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2046/1925653614_d539320058_z.jpg"
+    },
+    {
+      "id": "368818",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000368818.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000368818.jpg",
+      "sha256": "313d21028387b5cd5f06f0891aec1bff6b395c170fe0563262498c6a44629a17",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3790/9145467464_441d467e36_z.jpg"
+    },
+    {
+      "id": "353138",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000353138.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000353138.jpg",
+      "sha256": "44cbbc1552f03dcca8ff6657f4eba3ee02a4100a56c773a83079c9269de70616",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3123/3141883006_8837250be5_z.jpg"
+    },
+    {
+      "id": "543541",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000543541.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000543541.jpg",
+      "sha256": "959f67c55645f05914fa710fa89a2069c968f2569268ddb46e0f276e4a7d68df",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2037/2065795789_53e4ee1c28_z.jpg"
+    },
+    {
+      "id": "470975",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000470975.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000470975.jpg",
+      "sha256": "5522294de7c34209a0fa93e90f2ad25674f92702c89a88f1bd54e8ecfdc53569",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2510/4123961323_3a2c35beee_z.jpg"
+    },
+    {
+      "id": "500603",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000500603.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000500603.jpg",
+      "sha256": "2a586a96a9cd36c7b49c3514cf0cc57c2ca419f01e82a37cfbc152523cbca5bc",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6220/6287044300_f2e4e97489_z.jpg"
+    },
+    {
+      "id": "495081",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000495081.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000495081.jpg",
+      "sha256": "53f08ff5a435acd82cc189721eec1f6bfe91397622b715123d0fed00000bce28",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2208/2039931227_fb7a97c426_z.jpg"
+    },
+    {
+      "id": "316782",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000316782.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000316782.jpg",
+      "sha256": "3652f5056b7b14184eab9d29a782e7af491ef0e0e479aae60a46c1970d2dd77f",
+      "license_id": 5,
+      "flickr_url": "http://farm6.staticflickr.com/5510/9358374436_da65d6220d_z.jpg"
+    },
+    {
+      "id": "484180",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000484180.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000484180.jpg",
+      "sha256": "89e02eda9dc435750bac21c87b436626984449f52a48bdc8b21cb3f9eab75ad9",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2151/2457809191_c168b4972d_z.jpg"
+    },
+    {
+      "id": "498374",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000498374.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000498374.jpg",
+      "sha256": "960c164e87d24eedbb744fa7b158630bbadd30de20f4de8f3ff1716309449b65",
+      "license_id": 4,
+      "flickr_url": "http://farm6.staticflickr.com/5106/5562549647_dcd5c1bc1c_z.jpg"
+    },
+    {
+      "id": "377911",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000377911.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000377911.jpg",
+      "sha256": "e1e5c27153fc900c93a534a735263c99d67fd1634b17e0c8e16a711c44b54f28",
+      "license_id": 4,
+      "flickr_url": "http://farm5.staticflickr.com/4089/5176610045_a3a525eae2_z.jpg"
+    },
+    {
+      "id": "285007",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000285007.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000285007.jpg",
+      "sha256": "b423d2d269d119b347a5ceb1cbce4843b61ded3492439235bbd9ef57eb615b8d",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8291/7753111772_aa587a13bd_z.jpg"
+    },
+    {
+      "id": "154310",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000154310.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000154310.jpg",
+      "sha256": "46e94f2e1a13bb2e401dacdf653d5d892bd43f008e2771487833f813032d71e4",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6235/6288205523_ba4ccda988_z.jpg"
+    },
+    {
+      "id": "1591",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000001591.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000001591.jpg",
+      "sha256": "2ae165e5218a475bc981c9f77b6ef7c5c3b69c1641f64bfca58cc19a3abfd595",
+      "license_id": 3,
+      "flickr_url": "http://farm2.staticflickr.com/1086/1353521365_aacfea1f5b_z.jpg"
+    },
+    {
+      "id": "395830",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000395830.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000395830.jpg",
+      "sha256": "ef353a2d91c930cff994c8872756ab1397018ddbf44b062efe7fed0cd9be61fd",
+      "license_id": 1,
+      "flickr_url": "http://farm8.staticflickr.com/7103/6991803710_483b7b4ab2_z.jpg"
+    },
+    {
+      "id": "51748",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000051748.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000051748.jpg",
+      "sha256": "dd6759d5e7e27196ddbc483e9384c7eaf2295aae171716ea5e5eb19eea2d1618",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8359/8427754848_2cdfcd0417_z.jpg"
+    },
+    {
+      "id": "71182",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000071182.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000071182.jpg",
+      "sha256": "76b988da4ce51432df4e67e97f0d817bc4856b10effd8aa6fc060b367930d094",
+      "license_id": 5,
+      "flickr_url": "http://farm9.staticflickr.com/8151/7382797452_6faa5a106f_z.jpg"
+    },
+    {
+      "id": "185314",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000185314.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000185314.jpg",
+      "sha256": "18e11af29ca8591f91bb08ba3f5e2c53634138720ea23a99ea75b8c5434b6106",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6185/6111887768_7956304505_z.jpg"
+    },
+    {
+      "id": "526966",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000526966.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000526966.jpg",
+      "sha256": "cd6d619e271a80c2f62b08a5ac18ecc5d1ecad08ddb9bce8a35e4440cd1eaa26",
+      "license_id": 4,
+      "flickr_url": "http://farm8.staticflickr.com/7194/6990649383_b2e16f8f9b_z.jpg"
+    },
+    {
+      "id": "62943",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000062943.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000062943.jpg",
+      "sha256": "a3600535e40c8689ce7eef628ca62e479f2170268971585d73de49fd77ab47f8",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8148/6987385840_9976162d71_z.jpg"
+    },
+    {
+      "id": "290560",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000290560.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000290560.jpg",
+      "sha256": "cc6121f8d7d357d2027a535c31955b6a307330d73e2be7adce67a7e22f5f7bdc",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2246/3541952498_dc8675cfff_z.jpg"
+    },
+    {
+      "id": "7727",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000007727.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000007727.jpg",
+      "sha256": "e52019a73c72af7e0e6dbfe88593649181552504752453d38332fac7ab498454",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8200/8196411355_7013610f3c_z.jpg"
+    },
+    {
+      "id": "525633",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000525633.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000525633.jpg",
+      "sha256": "aff99a6bbaede69782dd3c329cf3e0a1c1c2b61b9c3d4db339a4802d1141bbbf",
+      "license_id": 4,
+      "flickr_url": "http://farm9.staticflickr.com/8086/8465043947_d2142dfe46_z.jpg"
+    },
+    {
+      "id": "574666",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000574666.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000574666.jpg",
+      "sha256": "50e8518fb804b0a3eb3d55e026421d08f96ad0d4f66c46995c963d1c34334c5b",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3650/3625552351_3a8832c967_z.jpg"
+    },
+    {
+      "id": "441541",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000441541.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000441541.jpg",
+      "sha256": "e0b070a9e68ca1e522b0708c0ce1a2f68442dd41c1ebaa026e274e55f4769265",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/132/357703891_b088242d08_z.jpg"
+    },
+    {
+      "id": "316441",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000316441.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000316441.jpg",
+      "sha256": "ee204f1a7edefe428f829467c25aa95a077729a06c95f39b188c441029dc723e",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2564/4033945680_a1e28905b9_z.jpg"
+    },
+    {
+      "id": "437759",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000437759.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000437759.jpg",
+      "sha256": "71122abb947e1d4184e4897ed9da09ebabf76979982c4767b83afbe1b70a0103",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6227/7024110439_e6a76775f1_z.jpg"
+    },
+    {
+      "id": "203098",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000203098.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000203098.jpg",
+      "sha256": "dba74d9ae5796c2cc092a9b9a6aaae23267b03ef7d7f5a2f92901e35904eab02",
+      "license_id": 2,
+      "flickr_url": "http://farm1.staticflickr.com/53/134836284_891a086bfe_z.jpg"
+    },
+    {
+      "id": "135242",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000135242.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000135242.jpg",
+      "sha256": "ba6e10b7a3ab8f87118161563b28b60c4a111a6e86c1e3e679e4ab75d04dc6c7",
+      "license_id": 5,
+      "flickr_url": "http://farm1.staticflickr.com/110/300457386_135d9a8e83_z.jpg"
+    },
+    {
+      "id": "256643",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000256643.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000256643.jpg",
+      "sha256": "6c0f659893e166a599299f46480000cb2cb4a7c23aa32ab1f78c24eab16d053b",
+      "license_id": 1,
+      "flickr_url": "http://farm5.staticflickr.com/4153/5048747697_1672a886cb_z.jpg"
+    },
+    {
+      "id": "161776",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000161776.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000161776.jpg",
+      "sha256": "b84fef98d7e5b68dd324d3164a39224b8d5f1ee0e7fb435dbcfbd5965a10d68c",
+      "license_id": 4,
+      "flickr_url": "http://farm7.staticflickr.com/6026/5949037005_edf5437a40_z.jpg"
+    },
+    {
+      "id": "224531",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000224531.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000224531.jpg",
+      "sha256": "4135bd24645e476a04288ddbf77f7b1facc5d427ea342c2ed23867a5cad0ec76",
+      "license_id": 2,
+      "flickr_url": "http://farm6.staticflickr.com/5533/9692550047_da26547544_z.jpg"
+    },
+    {
+      "id": "230296",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000230296.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000230296.jpg",
+      "sha256": "61ecfb00cb51477f6489c18e718ee0372ccd2b2c6272575fc43c72382c46d651",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3810/8901889803_9bce5d049c_z.jpg"
+    },
+    {
+      "id": "519381",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000519381.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000519381.jpg",
+      "sha256": "16ea5ea848400f30100f6283e9408713c0a7db2a9561d661a2636dd802636c08",
+      "license_id": 6,
+      "flickr_url": "http://farm9.staticflickr.com/8322/8031827955_a645c809f9_z.jpg"
+    },
+    {
+      "id": "243102",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000243102.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000243102.jpg",
+      "sha256": "1c70d27d606057c6b70e714dbf2872e4cbf1bf9f97026169136f08229e1eb9e7",
+      "license_id": 7,
+      "flickr_url": "http://farm8.staticflickr.com/7393/9195863808_f3bca14a8a_z.jpg"
+    },
+    {
+      "id": "480851",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000480851.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000480851.jpg",
+      "sha256": "6d252fbf1ce96c4e34cfd853b1ac794642ed77329fb182818f97eac16e66a098",
+      "license_id": 3,
+      "flickr_url": "http://farm8.staticflickr.com/7114/7792568230_4ce039a209_z.jpg"
+    },
+    {
+      "id": "331278",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000331278.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000331278.jpg",
+      "sha256": "120f8689e9f8b41c42d24a5e2194468a056ef981b8c782b078a1d69daed1b384",
+      "license_id": 2,
+      "flickr_url": "http://farm6.staticflickr.com/5350/6954406362_26167d073d_z.jpg"
+    },
+    {
+      "id": "410571",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000410571.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000410571.jpg",
+      "sha256": "1c9a7e94e56bef32a3c3533a3fc34d2819d54f4e9bb9edfeaa66461f7cb3fda7",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8001/7574356510_e1f232233f_z.jpg"
+    },
+    {
+      "id": "48821",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000048821.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000048821.jpg",
+      "sha256": "b019f80a1218831339846ee0b1be475f9a20d0f1cce6083ed1acc4750b39a7a6",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5082/5251661604_be7fc462e7_z.jpg"
+    },
+    {
+      "id": "466273",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000466273.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000466273.jpg",
+      "sha256": "228ce94c23e955dc5d3543101bd6b935a76355007a41f82d3427b9b16d65d68b",
+      "license_id": 3,
+      "flickr_url": "http://farm2.staticflickr.com/1041/1370461090_43e80909cd_z.jpg"
+    },
+    {
+      "id": "219928",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000219928.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000219928.jpg",
+      "sha256": "2a8fbf700d68c1ac2e9720ba0d58edf05cbc6a0654d8cb7c29454984e5cbf0ad",
+      "license_id": 3,
+      "flickr_url": "http://farm5.staticflickr.com/4066/4329812523_0d7f841f6c_z.jpg"
+    },
+    {
+      "id": "57535",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000057535.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000057535.jpg",
+      "sha256": "9effa2117783fdd4c257fd6c66f0d7ee43fd8ae62c00c9bd15aa697c90d73eac",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3638/3329890510_f33e6bf137_z.jpg"
+    },
+    {
+      "id": "359168",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000359168.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000359168.jpg",
+      "sha256": "fa0fdf04630da288555e4c66052dcac45be8fcaa5674302b7ce9637fbba31b6d",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3380/3491310076_3a5e28569d_z.jpg"
+    },
+    {
+      "id": "346924",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000346924.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000346924.jpg",
+      "sha256": "e8af7708416ec5fa3e6fc7544a72cee97710b818c47a31712fc50b90bc2206dc",
+      "license_id": 5,
+      "flickr_url": "http://farm8.staticflickr.com/7439/9201982241_207b312db5_z.jpg"
+    },
+    {
+      "id": "188443",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000188443.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000188443.jpg",
+      "sha256": "37adfcfcc6604a161ace833698bab01bc1639fa174289d02f3f54d67331e573e",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8524/8539519462_8808ec4da1_z.jpg"
+    },
+    {
+      "id": "185559",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000185559.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000185559.jpg",
+      "sha256": "cd97278097fe48641076ff2b8573c61b682ff439554f335774b8e6b028a450e7",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8041/8005590534_4af26f6a35_z.jpg"
+    },
+    {
+      "id": "295472",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000295472.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000295472.jpg",
+      "sha256": "a5bbe3278bd4f8194b2f12465651591bec7dbb6ce4aab75dc842ba221522c55e",
+      "license_id": 4,
+      "flickr_url": "http://farm7.staticflickr.com/6123/5945674630_4a9f1081bd_z.jpg"
+    },
+    {
+      "id": "90869",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000090869.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000090869.jpg",
+      "sha256": "f335cabae6fce8d57145eab3bce073f97c344d8d2803a466abc46c9d14ac896e",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3455/3181590814_c4a004d6f6_z.jpg"
+    },
+    {
+      "id": "565269",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000565269.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000565269.jpg",
+      "sha256": "8ea754e90bb3a78e35f2e01264c590e3291a9e24d159b609b0d13d94acdd3bd3",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3168/2307654915_961996d724_z.jpg"
+    },
+    {
+      "id": "415288",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000415288.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000415288.jpg",
+      "sha256": "123762d5cbf712a20307e928ff1b2e14aa448b1fc10bcd3f5657ab67c45ac4a8",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2178/2394657984_a0ca8f25d7_z.jpg"
+    },
+    {
+      "id": "453883",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000453883.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000453883.jpg",
+      "sha256": "47872040fa72ab3677bf4d0d214d37867c97d829586d8cf4549424d974838dce",
+      "license_id": 1,
+      "flickr_url": "http://farm7.staticflickr.com/6087/6039192122_563f4f7e4f_z.jpg"
+    },
+    {
+      "id": "461788",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000461788.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000461788.jpg",
+      "sha256": "8e19897d07f571074fe25c23ee40c4316dc57123d2755092d78f3c1872c5b3e6",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3590/3339118188_f5edbb83c8_z.jpg"
+    },
+    {
+      "id": "371873",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000371873.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000371873.jpg",
+      "sha256": "17f0bebe452d4e7ed0d7bd2964c23a258141a5de9a64aa51531e8a6d4336600c",
+      "license_id": 4,
+      "flickr_url": "http://farm3.staticflickr.com/2475/3926739165_bf6ba0e502_z.jpg"
+    },
+    {
+      "id": "199502",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000199502.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000199502.jpg",
+      "sha256": "f69c59914335084797471d69968a15994803c7125bf42e5276962d66dabb9d15",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2055/2211826578_3fc53fc7e5_z.jpg"
+    },
+    {
+      "id": "16111",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000016111.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000016111.jpg",
+      "sha256": "3fc1cc451db5c7474cf9e372ad3939ade70fd1ea86e0ea0d4550f6be64545402",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3569/3382284686_189d99b9b5_z.jpg"
+    },
+    {
+      "id": "547136",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000547136.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000547136.jpg",
+      "sha256": "216bfc153d44239638ebcb16f9bab64e72f3e96227b4ce6a9e846b894b5439a5",
+      "license_id": 4,
+      "flickr_url": "http://farm9.staticflickr.com/8107/8564083621_9c3630c8d7_z.jpg"
+    },
+    {
+      "id": "458275",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000458275.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000458275.jpg",
+      "sha256": "32dfc510d6acfe21094528ebf9f00971602a27353bffb4a039f7ed3b040fd845",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/73/215679021_3ca1267637_z.jpg"
+    },
+    {
+      "id": "238117",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000238117.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000238117.jpg",
+      "sha256": "f71fd1158a8a2bfeb7e33c115bfe985703391fac1e7d706b624bfcad75eddd60",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6056/6868351612_44831e0a21_z.jpg"
+    },
+    {
+      "id": "234785",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000234785.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000234785.jpg",
+      "sha256": "5af55d87899a455e5cf7d22830221f5a0ce6c3a01b84aed7ea9ef0c2e1e5d2b7",
+      "license_id": 4,
+      "flickr_url": "http://farm1.staticflickr.com/128/385709997_73b0e5f492_z.jpg"
+    },
+    {
+      "id": "297730",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000297730.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000297730.jpg",
+      "sha256": "5cd8f0182c6203dd36b9d922b20563e573788fe80b46dd72dde9163d0725a833",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/22/34448821_5ca9ec1aba_z.jpg"
+    },
+    {
+      "id": "273069",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000273069.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000273069.jpg",
+      "sha256": "91bc65a5b92e9da57b3c4d997965429c43374181e873b916f6044fbfacd5c077",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3201/2944037976_4a5963f3b5_z.jpg"
+    },
+    {
+      "id": "58194",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000058194.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000058194.jpg",
+      "sha256": "121ebbffa39120e92b6df477a670a592f4a96823c1a3adf21bdd178bb0a175ce",
+      "license_id": 6,
+      "flickr_url": "http://farm4.staticflickr.com/3696/9979614823_ca4a978cbb_z.jpg"
+    },
+    {
+      "id": "257669",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000257669.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000257669.jpg",
+      "sha256": "d64860aef0cf724c7423f0bde8b1044a60edf4b6ee6e0e40a87e9739904a6379",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/42/87617701_12aea7e765_z.jpg"
+    },
+    {
+      "id": "574667",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000574667.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000574667.jpg",
+      "sha256": "825feb24f079a36628c553a35885f5c457a85304456f253410062dab522b304a",
+      "license_id": 1,
+      "flickr_url": "http://farm5.staticflickr.com/4099/4922876060_47f0cbf1fe_z.jpg"
+    },
+    {
+      "id": "377385",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000377385.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000377385.jpg",
+      "sha256": "46444f2bc17fb3ba24e531f5d13f366d36a9855b9633f80bc08b8b7f5afa7b72",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/44/118794041_6ac710ed9c_z.jpg"
+    },
+    {
+      "id": "357356",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000357356.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000357356.jpg",
+      "sha256": "b0f0ce04ca3ce2293d1d6ef0b2942df5ab8c77e18f6f77d93b44376cf7b11b5b",
+      "license_id": 5,
+      "flickr_url": "http://farm2.staticflickr.com/1437/1197425992_85b8393b8e_z.jpg"
+    },
+    {
+      "id": "321831",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000321831.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000321831.jpg",
+      "sha256": "0a438bb70c42185f8bc78f1a8dd6e734fbf4e1211ab0a4fe86ea642bf7b5801a",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3821/9280332829_9f5cbf2616_z.jpg"
+    },
+    {
+      "id": "559652",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000559652.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000559652.jpg",
+      "sha256": "8635f06f47908c217126eee12eab8a13af3bd05ec2b4b350f36e0a215bbf997e",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3154/5762198908_288d8982c3_z.jpg"
+    },
+    {
+      "id": "74838",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000074838.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000074838.jpg",
+      "sha256": "e1be37ad372bc8c9471f4669f3ccb37b26900fb9e5d6f4853fcef482193d3548",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3216/3464636538_e93c546014_z.jpg"
+    },
+    {
+      "id": "275237",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000275237.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000275237.jpg",
+      "sha256": "dd3456937c52e81eaba49132b48207be9088ded2dc5adb4a9f61d9164f569b1a",
+      "license_id": 6,
+      "flickr_url": "http://farm4.staticflickr.com/3790/8910464342_c826e69d26_z.jpg"
+    },
+    {
+      "id": "326734",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000326734.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000326734.jpg",
+      "sha256": "c8a90cf7bd201d4d2075f7aec1dfc0e7e8c7fffb1e5e6ea44976bed8403df175",
+      "license_id": 1,
+      "flickr_url": "http://farm8.staticflickr.com/7126/7781042274_af6f8fd0eb_z.jpg"
+    },
+    {
+      "id": "517699",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000517699.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000517699.jpg",
+      "sha256": "942d0e198d3068a08762b6395b3faee000b5ddaf7c351e5ec20a48fb38b04386",
+      "license_id": 3,
+      "flickr_url": "http://farm8.staticflickr.com/7129/7019658277_7c54dca6fa_z.jpg"
+    },
+    {
+      "id": "483587",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000483587.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000483587.jpg",
+      "sha256": "3cd04df3b30988815b9bc87a331aab5d66c365faacea4a8fc09f81cac1946e63",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5024/5659186447_96cc61611d_z.jpg"
+    },
+    {
+      "id": "559356",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000559356.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000559356.jpg",
+      "sha256": "4c2523c2f0e42c01d242e8d9e29195b7fc9820d8d12f760ccec1e6b33d4505e5",
+      "license_id": 4,
+      "flickr_url": "http://farm8.staticflickr.com/7179/6896603351_083e36cedd_z.jpg"
+    },
+    {
+      "id": "386715",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000386715.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000386715.jpg",
+      "sha256": "4ebda2015516e9d3a328a0c8a768908301114f181c0fc16e666e405fea1924d8",
+      "license_id": 1,
+      "flickr_url": "http://farm8.staticflickr.com/7193/6876806893_a0aa3fb8e1_z.jpg"
+    },
+    {
+      "id": "564657",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000564657.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000564657.jpg",
+      "sha256": "3f98bd58e6e3607c967433ee18d2fad84864e3cbfc559659e70e562acdb509c2",
+      "license_id": 1,
+      "flickr_url": "http://farm5.staticflickr.com/4089/5039413653_486489b20a_z.jpg"
+    },
+    {
+      "id": "316878",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000316878.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000316878.jpg",
+      "sha256": "a0e9847a8099e1caa7cfa0e796ca0fd3c231c35c2b7c64c5cced83b3773cf444",
+      "license_id": 5,
+      "flickr_url": "http://farm9.staticflickr.com/8263/8661366181_ce70e6335a_z.jpg"
+    },
+    {
+      "id": "257196",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000257196.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000257196.jpg",
+      "sha256": "686efe1c5937b8afed0e23e9d12ead134858949777258a2e95e8936df2186068",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5291/5570747908_e1c010db7e_z.jpg"
+    },
+    {
+      "id": "338007",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000338007.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000338007.jpg",
+      "sha256": "ca6a2412847f3067fbdde912cc75402442091e8f74b8f7e43b9ecc9c3c7d1b4f",
+      "license_id": 5,
+      "flickr_url": "http://farm1.staticflickr.com/156/332351966_3b95f085c4_z.jpg"
+    },
+    {
+      "id": "166565",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000166565.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000166565.jpg",
+      "sha256": "07b5cf3f6ee427dc9b3a3bd6c9959e19570223dfcb068ffce50126f20352ba94",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3374/3623232778_b3e885327f_z.jpg"
+    },
+    {
+      "id": "544866",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000544866.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000544866.jpg",
+      "sha256": "8e413715a12c8d201159383da9aba97d3eea5548fa510bdbcaa120ba1e68fe7a",
+      "license_id": 2,
+      "flickr_url": "http://farm7.staticflickr.com/6027/5966346817_2eb690731a_z.jpg"
+    },
+    {
+      "id": "271522",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000271522.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000271522.jpg",
+      "sha256": "552df43c1add57144b1bfb72aa815f3d3ed42e3e606602ba014fb73b932a4879",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3231/3072619016_ba86dd6924_z.jpg"
+    },
+    {
+      "id": "363257",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000363257.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000363257.jpg",
+      "sha256": "c168be123181be42021a3dd4e3b8ddc1e122569d88d0c6f946c3cb35ae3b1ba1",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8291/7858653056_bd03e746f9_z.jpg"
+    },
+    {
+      "id": "309437",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000309437.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000309437.jpg",
+      "sha256": "878dc9e6589cb95b384bfad70b10db0a32acfaefd4021eb3e9c953fb06ac3757",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2390/2250189504_9d9cc4dc1c_z.jpg"
+    },
+    {
+      "id": "330911",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000330911.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000330911.jpg",
+      "sha256": "43bcb5ecc35f057577b68dd1d88019fea4ac72044e13283e57f4965c12595d54",
+      "license_id": 2,
+      "flickr_url": "http://farm6.staticflickr.com/5214/5459726285_71be227eab_z.jpg"
+    },
+    {
+      "id": "334056",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000334056.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000334056.jpg",
+      "sha256": "9ccc06aea63eced3780b263e7a3335e0f17e7b0c13e7ed462463d2c9aea2f26d",
+      "license_id": 6,
+      "flickr_url": "http://farm3.staticflickr.com/2098/2204846152_2d86d07cb8_z.jpg"
+    },
+    {
+      "id": "519404",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000519404.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000519404.jpg",
+      "sha256": "5463036d79aa6aa680d11eab6e3627e7dd13ec56e1deaba2f0294da53914ed7f",
+      "license_id": 5,
+      "flickr_url": "http://farm1.staticflickr.com/120/287476175_80a28fdfaf_z.jpg"
+    },
+    {
+      "id": "16499",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000016499.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000016499.jpg",
+      "sha256": "afd11b3539dfc22b300b3847d2f87574a515a0d878cba3cd151e134ec86496aa",
+      "license_id": 4,
+      "flickr_url": "http://farm6.staticflickr.com/5297/5480886325_0ba0f227ae_z.jpg"
+    },
+    {
+      "id": "370661",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000370661.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000370661.jpg",
+      "sha256": "78327f1c512cdbad05ddee9f17f4c7d66172e7b10ff61d3a99bc839efd4844f8",
+      "license_id": 4,
+      "flickr_url": "http://farm3.staticflickr.com/2238/2082989671_077539a1bd_z.jpg"
+    },
+    {
+      "id": "144250",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000144250.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000144250.jpg",
+      "sha256": "3bd39ab576e22d5dd16fc03837e51503e632060f963ea1d08de84eed0f4c66f3",
+      "license_id": 2,
+      "flickr_url": "http://farm7.staticflickr.com/6106/6215533135_4097a131ab_z.jpg"
+    },
+    {
+      "id": "493707",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000493707.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000493707.jpg",
+      "sha256": "195fc2d72ec542aa10ca0445b15e8d3244f164be274f94314ac3009cb75412b1",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5173/5515709138_6ddded84ed_z.jpg"
+    },
+    {
+      "id": "83079",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000083079.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000083079.jpg",
+      "sha256": "ada2f7e5e46be36b3e36be1021f6c387d5a77171b62477a6ee81e97126bd7022",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2018/1707566610_6b9e376dc0_z.jpg"
+    },
+    {
+      "id": "527907",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000527907.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000527907.jpg",
+      "sha256": "842afca24a6fa16fd6f26b055c037f292561fdfa5b509470185b082c95474d89",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6006/5954064332_4786c70125_z.jpg"
+    },
+    {
+      "id": "31280",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000031280.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000031280.jpg",
+      "sha256": "8f246cf143c6b8a411fc972716aa8b6715320ad391f23f26b291b9171f036243",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2028/2389288311_2bca97bd3f_z.jpg"
+    },
+    {
+      "id": "454359",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000454359.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000454359.jpg",
+      "sha256": "e26c45a748cdbca981206e6fbe878965b9c0102490d1674a9bff6b4c930f573e",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8305/8017565296_ba8c66f734_z.jpg"
+    },
+    {
+      "id": "337151",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000337151.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000337151.jpg",
+      "sha256": "d1099ed7693e3a6938d12c3c5cb7b733deec0fb979327089591954bf526a5a7e",
+      "license_id": 2,
+      "flickr_url": "http://farm6.staticflickr.com/5009/5301642789_b395252dfd_z.jpg"
+    },
+    {
+      "id": "572174",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000572174.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000572174.jpg",
+      "sha256": "0b6321432c7c642c50af00ba19aa93e150e10e03db07166fbafac080f9a07596",
+      "license_id": 5,
+      "flickr_url": "http://farm9.staticflickr.com/8463/8420806461_0bb04aaece_z.jpg"
+    },
+    {
+      "id": "432016",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000432016.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000432016.jpg",
+      "sha256": "b8df3b13a5ef956b0401c7a47abe00dcaa75f7ccad7a5c199dcdef176be44be7",
+      "license_id": 6,
+      "flickr_url": "http://farm1.staticflickr.com/43/110242830_d0abccb2c9_z.jpg"
+    },
+    {
+      "id": "65891",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000065891.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000065891.jpg",
+      "sha256": "09209ab45484d151ff373e9371a4fcea2971503f352a29fb52aa845a875a8cb7",
+      "license_id": 4,
+      "flickr_url": "http://farm3.staticflickr.com/2013/2350907258_e119260caf_z.jpg"
+    },
+    {
+      "id": "462381",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000462381.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000462381.jpg",
+      "sha256": "b1154242f0c2fe81b7265bb038ac6d04f6182bc48db0354af39099342a7669df",
+      "license_id": 4,
+      "flickr_url": "http://farm1.staticflickr.com/19/106339561_f91beda8e4_z.jpg"
+    },
+    {
+      "id": "400915",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000400915.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000400915.jpg",
+      "sha256": "f5da37af7c735c754a947439c31c38692852e60c0ce3cd9adf4bdd132539f0eb",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8178/8067298009_813bf12a60_z.jpg"
+    },
+    {
+      "id": "277795",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000277795.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000277795.jpg",
+      "sha256": "6c88f2188ec36e0279c0b4af2101e54a4071cd69079800c7062ed4b42dd85d2f",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3158/2591964489_c400f803f0_z.jpg"
+    },
+    {
+      "id": "303603",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000303603.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000303603.jpg",
+      "sha256": "4d6c0684d4ed70a13650c3c147eaaa119c0678ad19730d26df0755d9cda20fcc",
+      "license_id": 4,
+      "flickr_url": "http://farm5.staticflickr.com/4137/4895390806_a71671aca6_z.jpg"
+    },
+    {
+      "id": "91857",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000091857.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000091857.jpg",
+      "sha256": "d865c579a582503add786db178412d031f416ebe223a6e5c4fc1703c932909c8",
+      "license_id": 6,
+      "flickr_url": "http://farm5.staticflickr.com/4079/4940916368_f7b2ca0c3f_z.jpg"
+    },
+    {
+      "id": "311286",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000311286.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000311286.jpg",
+      "sha256": "1a26fae235b4744cd8470624a513cc439ea5e25b8d2895c1ac4acc0488643da3",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3130/3138914907_a202678a59_z.jpg"
+    },
+    {
+      "id": "570573",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000570573.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000570573.jpg",
+      "sha256": "c0326e5d3e1cfaf11d2a6c18e7f6522d18afba1deec2db2d03a262485a05f009",
+      "license_id": 4,
+      "flickr_url": "http://farm1.staticflickr.com/110/297744360_8179135a14_z.jpg"
+    },
+    {
+      "id": "147101",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000147101.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000147101.jpg",
+      "sha256": "1d3f1a3972bc755b986015c64e7678b4c322a2335f77b8653aef60a8e34770b1",
+      "license_id": 4,
+      "flickr_url": "http://farm8.staticflickr.com/7078/7182347332_759a156bff_z.jpg"
+    },
+    {
+      "id": "548485",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000548485.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000548485.jpg",
+      "sha256": "c612d4a881de485d032577d2d2017fc49374e2db2735e300444075f1da69d3a5",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3569/3848712291_6ca4aeffce_z.jpg"
+    },
+    {
+      "id": "571677",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000571677.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000571677.jpg",
+      "sha256": "04bec60575c48bf158553ee3bff6fa5f889a0f218a2ac076a01b79a2397e5b5f",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2718/4415754915_711e1e177f_z.jpg"
+    },
+    {
+      "id": "78578",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000078578.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000078578.jpg",
+      "sha256": "cc4342f7d8c90e16428bc3bb754bc03ec79a55e7aec433ce882d69c9d8b2bb00",
+      "license_id": 3,
+      "flickr_url": "http://farm2.staticflickr.com/1140/5115627574_f437b483b8_z.jpg"
+    },
+    {
+      "id": "403520",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000403520.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000403520.jpg",
+      "sha256": "c4f191dd83dcc394491d4345211078f57993f5b6086b3d2bca52581ebb33c968",
+      "license_id": 2,
+      "flickr_url": "http://farm1.staticflickr.com/186/422969955_a2a81cf961_z.jpg"
+    },
+    {
+      "id": "451772",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000451772.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000451772.jpg",
+      "sha256": "e18c2997d79a09c70e36cd90ef7f709e77e2e320fcbce64b27ce980f1526cce6",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2889/9524016794_485d293cf8_z.jpg"
+    },
+    {
+      "id": "295097",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000295097.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000295097.jpg",
+      "sha256": "740dcbb95dbb4c1cdcafe42ce1b8608618c6393b57837ac4bebf1363e0f1dfb3",
+      "license_id": 2,
+      "flickr_url": "http://farm6.staticflickr.com/5047/5333428521_db68d4590a_z.jpg"
+    },
+    {
+      "id": "434513",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000434513.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000434513.jpg",
+      "sha256": "9c3d7a48c18aa6049735ba700c6ded8c07909f5714b3d96f9637ad27e1284065",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3281/2845862217_cb8214d3fe_z.jpg"
+    },
+    {
+      "id": "303227",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000303227.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000303227.jpg",
+      "sha256": "8653486d473ac71ccc38955c2b0c9cd0834010ca750860140f827dc09234e18b",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8094/8460978429_8fa51f4956_z.jpg"
+    },
+    {
+      "id": "460621",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000460621.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000460621.jpg",
+      "sha256": "094a0d86f63c9376dd7d4b0c43e592071542618ce4ef234853904e0026647dbf",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2654/3680491070_3759ae6eb8_z.jpg"
+    },
+    {
+      "id": "351744",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000351744.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000351744.jpg",
+      "sha256": "82c80f25202a6ac9200f3ca434fb7dc616f1af4d95d362e9d21c7963cbed9682",
+      "license_id": 6,
+      "flickr_url": "http://farm4.staticflickr.com/3776/9494283877_ff73cf96e7_z.jpg"
+    },
+    {
+      "id": "161434",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000161434.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000161434.jpg",
+      "sha256": "ec815a53923cb1b84369234bbe96133838461657611ed9f2e7041520ffca7d16",
+      "license_id": 6,
+      "flickr_url": "http://farm9.staticflickr.com/8394/8973947590_98caa19b5e_z.jpg"
+    },
+    {
+      "id": "360643",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000360643.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000360643.jpg",
+      "sha256": "c76215f022ed165025b949ef878f70882538a0d0c9987b667ebc997f6b03ff04",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5459/9709554305_787f26d2bc_z.jpg"
+    },
+    {
+      "id": "259758",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000259758.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000259758.jpg",
+      "sha256": "67642cbe9bf25da2dafe0ad3411c50918d215a71e6a07d150395a4132d9f1ea4",
+      "license_id": 4,
+      "flickr_url": "http://farm5.staticflickr.com/4099/4940206320_d6bc7debcd_z.jpg"
+    },
+    {
+      "id": "431598",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000431598.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000431598.jpg",
+      "sha256": "2f8d8f8fd3a3f5c9db68fd92034417474267cb716c4241dd68e12f5282612e41",
+      "license_id": 2,
+      "flickr_url": "http://farm8.staticflickr.com/7318/9631627380_22083d9436_z.jpg"
+    },
+    {
+      "id": "198518",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000198518.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000198518.jpg",
+      "sha256": "3eca4bc31477ceac89349df19c1006fbabc1b5298cda30672c621ad0be897889",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6053/6379459137_239f3360a6_z.jpg"
+    },
+    {
+      "id": "353372",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000353372.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000353372.jpg",
+      "sha256": "0528b4c538d3a221157ede61592a3b56991d37827251ef9fdd39758476799063",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/93/247295984_48114b3dc3_z.jpg"
+    },
+    {
+      "id": "515993",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000515993.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000515993.jpg",
+      "sha256": "8489d5b8c6c60c2612768f4de3264b9eb254c546cadf6266a5af11de6587c38e",
+      "license_id": 6,
+      "flickr_url": "http://farm8.staticflickr.com/7124/7736579382_96fe6a3175_z.jpg"
+    },
+    {
+      "id": "416625",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000416625.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000416625.jpg",
+      "sha256": "99cd55114df98b3fbf773fb76c694852498f4f1fe0cc16a6ab732dd89cbca59b",
+      "license_id": 5,
+      "flickr_url": "http://farm2.staticflickr.com/1052/5160283299_a25526f013_z.jpg"
+    },
+    {
+      "id": "324026",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000324026.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000324026.jpg",
+      "sha256": "6265999bf1718a627ee16048200a976e91888b07db278356c1eedf40f60efddb",
+      "license_id": 4,
+      "flickr_url": "http://farm3.staticflickr.com/2431/3594588535_08880dbec2_z.jpg"
+    },
+    {
+      "id": "450245",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000450245.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000450245.jpg",
+      "sha256": "135d348334250c3f0607fead1bf87de506e8c99bc5171dfa88d7318a7c58619e",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3441/3358803697_232c10d36e_z.jpg"
+    },
+    {
+      "id": "309261",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000309261.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000309261.jpg",
+      "sha256": "cac0a4e3ff07e609c036bf1dd8736880d56e5e854a7dfdc09c23a856ccb8dd1a",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3182/2777509120_a68621105e_z.jpg"
+    },
+    {
+      "id": "519203",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000519203.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000519203.jpg",
+      "sha256": "a71f62479cca48ba2dfa25cafc5dd4e978c96f8776d9913e351bb37f48a2276d",
+      "license_id": 3,
+      "flickr_url": "http://farm8.staticflickr.com/7365/10123720195_9f56e54d62_z.jpg"
+    },
+    {
+      "id": "570659",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000570659.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000570659.jpg",
+      "sha256": "aa4305b2079899ef617e3d3bfc520db31e022bff677b2b07ecc0490fe0b8a602",
+      "license_id": 5,
+      "flickr_url": "http://farm7.staticflickr.com/6110/6307373098_46a485fc02_z.jpg"
+    },
+    {
+      "id": "259666",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000259666.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000259666.jpg",
+      "sha256": "7186d4ccb9a34974dec3d8f5ad669929b90719c27a9f067beaf61ad6c2941290",
+      "license_id": 5,
+      "flickr_url": "http://farm9.staticflickr.com/8150/7162660803_8d0d16812d_z.jpg"
+    },
+    {
+      "id": "280079",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000280079.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000280079.jpg",
+      "sha256": "5da5bdd8a986f88c71180f9ba2c9c260bca24ed20541d5130abdc1b934bd3ac9",
+      "license_id": 4,
+      "flickr_url": "http://farm5.staticflickr.com/4132/5024662097_8bf8eb329d_z.jpg"
+    },
+    {
+      "id": "130183",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000130183.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000130183.jpg",
+      "sha256": "7ec42c044d095dbd294ee699003c821b6cd61680b599135f73c5993fa5fdc461",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3326/3656021277_984769ab66_z.jpg"
+    },
+    {
+      "id": "189845",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000189845.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000189845.jpg",
+      "sha256": "4393ba77e595792b480534aa41d5f254a248712361deb5b137d754e5f5b38fc3",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3344/3421979953_7b4e1d8571_z.jpg"
+    },
+    {
+      "id": "536707",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000536707.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000536707.jpg",
+      "sha256": "5768e1d3cf0520d3c7f22a7f45b9bce370959062860cbecbc456f3696e524edd",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8400/8684518079_d46a3e9792_z.jpg"
+    },
+    {
+      "id": "173474",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000173474.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000173474.jpg",
+      "sha256": "c016c7eae087f9e60e9ab3cc645a146435c8ac98c95c16bbb668cc831830f04c",
+      "license_id": 4,
+      "flickr_url": "http://farm8.staticflickr.com/7067/6959138653_1152bd822a_z.jpg"
+    },
+    {
+      "id": "6253",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000006253.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000006253.jpg",
+      "sha256": "fdba7cda821d2a2d74f1d84d0b2ccf0d9b98f1bf957d3b3690a21e67394f9ad2",
+      "license_id": 1,
+      "flickr_url": "http://farm5.staticflickr.com/4118/4801256648_d5522c5d60_z.jpg"
+    },
+    {
+      "id": "21447",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000021447.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000021447.jpg",
+      "sha256": "c6a9be99964404cc1aebff65d2a54d69eeee7af396f116c9f0907118ed5a53ba",
+      "license_id": 3,
+      "flickr_url": "http://farm2.staticflickr.com/1248/4602496444_25c400a243_z.jpg"
+    },
+    {
+      "id": "96500",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000096500.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000096500.jpg",
+      "sha256": "9b90d548fa7ff0a85d0abcdc9e396b3f8bdee38215602452086de3c9e73ac663",
+      "license_id": 2,
+      "flickr_url": "http://farm8.staticflickr.com/7297/9625918466_f4bec51775_z.jpg"
+    },
+    {
+      "id": "422319",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000422319.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000422319.jpg",
+      "sha256": "ba2a306ecf91883d9645403dd8031046befb0589158e04aaec993950ca86bc49",
+      "license_id": 2,
+      "flickr_url": "http://farm7.staticflickr.com/6234/6321031510_872753726b_z.jpg"
+    },
+    {
+      "id": "569052",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000569052.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000569052.jpg",
+      "sha256": "9b5093707025e20f22461010767c167db37edd940d47c5e452d6f49c587c8ea9",
+      "license_id": 2,
+      "flickr_url": "http://farm5.staticflickr.com/4095/4814544084_8972837180_z.jpg"
+    },
+    {
+      "id": "384874",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000384874.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000384874.jpg",
+      "sha256": "59a2b9507d0744df4e1370cc500c80fdb62202964d06a164d52ff82ae23ba757",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2819/9611388900_2f52eecd6d_z.jpg"
+    },
+    {
+      "id": "295957",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000295957.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000295957.jpg",
+      "sha256": "8488b87842456640c66e2a82c9e427d263040733746bb8ce44843d85e82cc27f",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3398/5731511267_8f7e2293ed_z.jpg"
+    },
+    {
+      "id": "518305",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000518305.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000518305.jpg",
+      "sha256": "ed284aeb6f8834f072210a654e6a71570d70ebc7e78886b94326f0fd473c6c60",
+      "license_id": 2,
+      "flickr_url": "http://farm9.staticflickr.com/8205/8250517005_98f75e7fbd_z.jpg"
+    },
+    {
+      "id": "336939",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000336939.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000336939.jpg",
+      "sha256": "4dabb4505b415a8b107727995194e573eb042e68ff778180617495601c617070",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2875/9247611958_88f9172140_z.jpg"
+    },
+    {
+      "id": "315964",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000315964.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000315964.jpg",
+      "sha256": "d362d8bf820141d1e38662764ee08bbd1462faecc8a3f5f1b664506a96338f52",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8474/8145778874_cd98f24cd1_z.jpg"
+    },
+    {
+      "id": "232455",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000232455.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000232455.jpg",
+      "sha256": "309aa5c7226c9ff07de762b5c5ddbc04d3a5340fd92268e9beb8b14777065566",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8355/8308309017_d7b22a027a_z.jpg"
+    },
+    {
+      "id": "128500",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000128500.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000128500.jpg",
+      "sha256": "6a3454d379898549d217928206a3a9736f061e0122835a250e91ab731c821d8e",
+      "license_id": 5,
+      "flickr_url": "http://farm5.staticflickr.com/4044/4703562325_947a37d3bb_z.jpg"
+    },
+    {
+      "id": "167549",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000167549.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000167549.jpg",
+      "sha256": "a7167621928e329ddf6a197ffdadf9babb958d661b40cd15f9ff13ee77cf9cba",
+      "license_id": 6,
+      "flickr_url": "http://farm3.staticflickr.com/2276/2080588193_45fdd6e50a_z.jpg"
+    },
+    {
+      "id": "446517",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000446517.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000446517.jpg",
+      "sha256": "e25c1ccb408746d17ac7e3500d79be792b6e2de4cef9a29f14aaf2c434165743",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2837/10075553926_557aff9515_z.jpg"
+    },
+    {
+      "id": "313570",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000313570.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000313570.jpg",
+      "sha256": "eac96f41456c72c2aa86a8e264690a0e8e5a5f490e6107f25093a50dd63ee653",
+      "license_id": 2,
+      "flickr_url": "http://farm8.staticflickr.com/7445/9184350968_059e2ae2a7_z.jpg"
+    },
+    {
+      "id": "301413",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000301413.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000301413.jpg",
+      "sha256": "8900b4c9e0c423e8aeacc38c89fa0dade2bf5ea4987d8e9c875566741062a75c",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2206/2070205662_4ac7a1af00_z.jpg"
+    },
+    {
+      "id": "329900",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000329900.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000329900.jpg",
+      "sha256": "9d40de50357cc30a1103c73e94eead46547cab0bfa5bd1abb77cdbe341551c23",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2829/9234570533_eb71504c72_z.jpg"
+    },
+    {
+      "id": "494218",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000494218.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000494218.jpg",
+      "sha256": "c51f7ec7d561d9f04330ff21933d7d3c4fa2dd91f73e772d82cf4e01c50d07d0",
+      "license_id": 3,
+      "flickr_url": "http://farm5.staticflickr.com/4022/4412105913_921d817022_z.jpg"
+    },
+    {
+      "id": "533039",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000533039.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000533039.jpg",
+      "sha256": "ed880a208ebac895d114ae7751694c3cf21eb39d8facdb2804a71bbef665e8c0",
+      "license_id": 6,
+      "flickr_url": "http://farm8.staticflickr.com/7075/7277327682_bff4b8883f_z.jpg"
+    },
+    {
+      "id": "321013",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000321013.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000321013.jpg",
+      "sha256": "85913625fe8882bb936ad2d467f10cea5f071a49697f4425fc0c3fc294bfcd62",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6126/5972247750_b403eec1b8_z.jpg"
+    },
+    {
+      "id": "521218",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000521218.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000521218.jpg",
+      "sha256": "9121f0d620e39e83b7e51ea6bbd015e05de3ce761e87297256c0c7725cccafe4",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8087/8440831314_90239f0aaa_z.jpg"
+    },
+    {
+      "id": "280850",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000280850.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000280850.jpg",
+      "sha256": "66c9cdc9f55f394cc414139217dc646715a0766b0ab97e59dc8dbaeddfcb8a3b",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3349/3540996892_dcf10c63a0_z.jpg"
+    },
+    {
+      "id": "359396",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000359396.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000359396.jpg",
+      "sha256": "8063dae7ed6f9e5c111cdf0a18f7bf929bda68d6aacad380f5fbd65a6c300a72",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3173/2721408051_0a57855068_z.jpg"
+    },
+    {
+      "id": "427692",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000427692.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000427692.jpg",
+      "sha256": "599c0c318e08aed39890055b47ea41b050d01e3c45f977723ca9caf34f712122",
+      "license_id": 2,
+      "flickr_url": "http://farm8.staticflickr.com/7050/6953901279_48227021f2_z.jpg"
+    },
+    {
+      "id": "21786",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000021786.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000021786.jpg",
+      "sha256": "10a4b1e328c4919e7d3cadecc101d15bd7841ec64f3915d4dc7b13467dd2eadf",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3253/2910014825_da5174779a_z.jpg"
+    },
+    {
+      "id": "536412",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000536412.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000536412.jpg",
+      "sha256": "e1365daafd78c4ec850d63309e19cd18d39e9809e363d64b1c2541844528677a",
+      "license_id": 1,
+      "flickr_url": "http://farm7.staticflickr.com/6047/6849683690_ca7dd11581_z.jpg"
+    },
+    {
+      "id": "187153",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000187153.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000187153.jpg",
+      "sha256": "8ff5d076c7d5b543952387e0bf13682b191a6a24779908f3339c1c16b91bec75",
+      "license_id": 4,
+      "flickr_url": "http://farm6.staticflickr.com/5310/5661125901_e8d70cc613_z.jpg"
+    },
+    {
+      "id": "204612",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000204612.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000204612.jpg",
+      "sha256": "fec6de9131f022fe0957bcd38e06f8b231a3a9e4a61fe58253a5e69ddc042fe1",
+      "license_id": 5,
+      "flickr_url": "http://farm5.staticflickr.com/4057/4544264740_f5b04bf5ab_z.jpg"
+    },
+    {
+      "id": "295599",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000295599.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000295599.jpg",
+      "sha256": "b12a60dadf6c591e29a40c18d808cfdcce8ff016ea7aa50c920aea16aeeb402a",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3062/2965198702_7be297b5a0_z.jpg"
+    },
+    {
+      "id": "523701",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000523701.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000523701.jpg",
+      "sha256": "603945a70b5bfe6abd24e65d8939ddb8545faa27810ccb59e7a5566351878bc0",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2488/3697916755_bf371c5217_z.jpg"
+    },
+    {
+      "id": "63235",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000063235.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000063235.jpg",
+      "sha256": "e5603a26941f123242b3688a72839605de6de7816c83e7bd4a65e2fdc5be7ec4",
+      "license_id": 3,
+      "flickr_url": "http://farm8.staticflickr.com/7312/9292875478_496140b457_z.jpg"
+    },
+    {
+      "id": "283380",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000283380.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000283380.jpg",
+      "sha256": "39bcfba0d13880f116b729a07fcfecfdca1150d145786bd371caf626eb146d34",
+      "license_id": 2,
+      "flickr_url": "http://farm2.staticflickr.com/1021/561661925_543558db45_z.jpg"
+    },
+    {
+      "id": "444262",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000444262.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000444262.jpg",
+      "sha256": "bc7e8586b78f1f3c3d4077911b92817b8e4b3bec3708fe463cc0c6705f3fe78e",
+      "license_id": 1,
+      "flickr_url": "http://farm1.staticflickr.com/170/478095572_e26906f223_z.jpg"
+    },
+    {
+      "id": "461841",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000461841.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000461841.jpg",
+      "sha256": "a951abc85133f053434f0611e95c26c31bc5bdea5a16332b69cb940ab26cca4f",
+      "license_id": 2,
+      "flickr_url": "http://farm2.staticflickr.com/1070/4595128971_6ccc62c3ce_z.jpg"
+    },
+    {
+      "id": "506078",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000506078.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000506078.jpg",
+      "sha256": "8840d5f267073fb6a5aabe7411e9cca5b83585c91352aae1676989f6d62eed1e",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2138/2251321747_52d0b189f7_z.jpg"
+    },
+    {
+      "id": "332333",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000332333.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000332333.jpg",
+      "sha256": "4f7bff53b40cddf0d307293b7e1ec3d3bada7fc4a664c63bf405c5c4fca073b0",
+      "license_id": 4,
+      "flickr_url": "http://farm7.staticflickr.com/6211/6276744193_26f5cc2422_z.jpg"
+    },
+    {
+      "id": "166696",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000166696.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000166696.jpg",
+      "sha256": "aedc7705310c860b8f8873fc1d4f3eaa0443a87a09ed0cd299449ac4e1844307",
+      "license_id": 4,
+      "flickr_url": "http://farm8.staticflickr.com/7243/7332144896_1fc23e2e26_z.jpg"
+    },
+    {
+      "id": "292689",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000292689.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000292689.jpg",
+      "sha256": "8c08f05b4de8ad7153a9c9c8f12056e1e8a06a9bd82d41b0c1d5c70895421451",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3474/3385549923_08fd14c80b_z.jpg"
+    },
+    {
+      "id": "117765",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000117765.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000117765.jpg",
+      "sha256": "fbc7f45c7912576fb5f1c93a949b8ef150a6c3095ef05a703c696893fbab06a5",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6001/5919792569_664c398afd_z.jpg"
+    },
+    {
+      "id": "275494",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000275494.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000275494.jpg",
+      "sha256": "4256c43e4b0f429403b07c6e52a6c63178954bb5483311ff07cfed8dfdcbfb66",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3640/3397751321_7fb98ea957_z.jpg"
+    },
+    {
+      "id": "543557",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000543557.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000543557.jpg",
+      "sha256": "7b96759751efb40adb81e972222a75105305acf59d1ea63c9427ce23392900bd",
+      "license_id": 2,
+      "flickr_url": "http://farm1.staticflickr.com/110/302328689_250244bcce_z.jpg"
+    },
+    {
+      "id": "469287",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000469287.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000469287.jpg",
+      "sha256": "a496c045c5015d9a8dc0a6c2516ca99dfd162ed07127d2522fae47ea366adead",
+      "license_id": 2,
+      "flickr_url": "http://farm1.staticflickr.com/60/183978227_2ce2317437_z.jpg"
+    },
+    {
+      "id": "309409",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000309409.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000309409.jpg",
+      "sha256": "5be8aa693ed67de3b798267d0c75cdbbef1bf4dc5c0a73fc2f1675b6aff98d20",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5174/5440051224_6f17338407_z.jpg"
+    },
+    {
+      "id": "41212",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000041212.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000041212.jpg",
+      "sha256": "269f9b6e0775c74cd31122287308de0665bbe5a353007b365500ea83b2037e53",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5174/5585200018_7efb7b27e2_z.jpg"
+    },
+    {
+      "id": "417716",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000417716.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000417716.jpg",
+      "sha256": "f23a3c2f0a3ccd4a51bd9dcc7a4cf70e93691b2893b3a11d12d6c05f2af1a7ec",
+      "license_id": 4,
+      "flickr_url": "http://farm3.staticflickr.com/2774/4354955972_6757dda761_z.jpg"
+    },
+    {
+      "id": "171564",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000171564.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000171564.jpg",
+      "sha256": "4b4c62d8a9703a74584a806225c6c596475771247a216d9da3e5eaadfe4e10bc",
+      "license_id": 3,
+      "flickr_url": "http://farm7.staticflickr.com/6183/6054287797_36e1797e36_z.jpg"
+    },
+    {
+      "id": "321810",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000321810.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000321810.jpg",
+      "sha256": "b3247b71bfc3800421911ef80bf4e8421d75eb0ac2b612fe06d72376a87b2b07",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3123/2723954618_d00c804b0d_z.jpg"
+    },
+    {
+      "id": "239007",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000239007.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000239007.jpg",
+      "sha256": "190e6d775a2debd946417cb0e4808a6a53ddf77d2eb5f3b081b1106c1c58726e",
+      "license_id": 1,
+      "flickr_url": "http://farm5.staticflickr.com/4014/4565249543_d8b8a9e368_z.jpg"
+    },
+    {
+      "id": "62089",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000062089.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000062089.jpg",
+      "sha256": "e341e325e42d75903f5fe71098f2ac0c297374fab7c7e3a0777c2721cd4066c5",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5110/5645166402_4f3d40a70b_z.jpg"
+    },
+    {
+      "id": "125316",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000125316.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000125316.jpg",
+      "sha256": "0510ba78764a88c277af25b5600a4fc021373b21fa6b671a864c86e23769b29c",
+      "license_id": 1,
+      "flickr_url": "http://farm5.staticflickr.com/4017/4705697818_4ce14f436f_z.jpg"
+    },
+    {
+      "id": "481886",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000481886.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000481886.jpg",
+      "sha256": "0bffb19aeb07c3ce4dbad53782b270edd1b3e0616815a6463c14b3b17f200a07",
+      "license_id": 3,
+      "flickr_url": "http://farm5.staticflickr.com/4038/4324213402_c866750eae_z.jpg"
+    },
+    {
+      "id": "552973",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000552973.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000552973.jpg",
+      "sha256": "a8648e3ea37813b4a3a1fb07a5c7d77b5e70dd35d2678d44f71b3a6cd0ab4069",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2748/4461455020_28a2e4cc66_z.jpg"
+    },
+    {
+      "id": "265742",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000265742.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000265742.jpg",
+      "sha256": "34bfa4d09d8bee85153a67cf234cbcc02ee6ee5592b855e42f9b5c2ce725fee0",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2856/9201595164_0d8725cd89_z.jpg"
+    },
+    {
+      "id": "94260",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000094260.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000094260.jpg",
+      "sha256": "1fe9195f7df84ab506927640e0fa243acbf33a959400226d0d2eae6d2be24d45",
+      "license_id": 2,
+      "flickr_url": "http://farm6.staticflickr.com/5144/5626148624_8fb36e02bd_z.jpg"
+    },
+    {
+      "id": "290400",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000290400.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000290400.jpg",
+      "sha256": "485eb833183a64538b5a73ef92f0294330c7d891a9e170c58b339d47ae178f67",
+      "license_id": 5,
+      "flickr_url": "http://farm8.staticflickr.com/7248/7454945162_b577690b58_z.jpg"
+    },
+    {
+      "id": "9286",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000009286.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000009286.jpg",
+      "sha256": "a9cfa396ca5a325ca0e6246ff03a7e84badd8eb3d58bb849a11f83d41c235006",
+      "license_id": 1,
+      "flickr_url": "http://farm8.staticflickr.com/7285/8804666745_8a71075b0d_z.jpg"
+    },
+    {
+      "id": "59151",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000059151.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000059151.jpg",
+      "sha256": "aa9e01c823fbba2a16d0e60aa82eec8085b2212528413bac021dfffd6bf856f0",
+      "license_id": 4,
+      "flickr_url": "http://farm6.staticflickr.com/5529/9783149275_4be4c53254_z.jpg"
+    },
+    {
+      "id": "143",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000000143.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000000143.jpg",
+      "sha256": "dc8d4ed2439067e0cf80d51fdaf398750e6ec82ddc0a167aaca6b509792063c9",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3691/10156261223_9bd72b7096_z.jpg"
+    },
+    {
+      "id": "291630",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000291630.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000291630.jpg",
+      "sha256": "ff122ab391694de0f61fec419c259ca880624613b1aaa1e343ab0924ec7ab81d",
+      "license_id": 2,
+      "flickr_url": "http://farm2.staticflickr.com/1014/5187886357_22c6fa1f64_z.jpg"
+    },
+    {
+      "id": "373936",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000373936.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000373936.jpg",
+      "sha256": "0b3c8ef91912127fdd47365ce96c404c7808b2ea4da598225aeb3f42213adf5f",
+      "license_id": 1,
+      "flickr_url": "http://farm1.staticflickr.com/165/409314404_5bb46dbdbc_z.jpg"
+    },
+    {
+      "id": "352310",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000352310.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000352310.jpg",
+      "sha256": "9ba87c602b9dc9f6ead65603c266e007224d4718cb7df84865d4574d29ffd79b",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3280/2853612051_486249c450_z.jpg"
+    },
+    {
+      "id": "539676",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000539676.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000539676.jpg",
+      "sha256": "d260d213ebd0144f1442c9593a8d5c967070ee241a30d59977ed28318fe9935e",
+      "license_id": 5,
+      "flickr_url": "http://farm9.staticflickr.com/8492/8262111333_a3fa5d74d9_z.jpg"
+    },
+    {
+      "id": "53315",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000053315.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000053315.jpg",
+      "sha256": "4c90ab0a5f7a4793bf569dd0c9c2b68ec9c00f8829c32f335249df4df3546b6f",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8361/8323616861_a954318f74_z.jpg"
+    },
+    {
+      "id": "393129",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000393129.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000393129.jpg",
+      "sha256": "2629b2ed4bad63ed8ef3c86aee0023704cad7afe7ad3c89708f91d77add9af67",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3203/2538558876_f50bd3637c_z.jpg"
+    },
+    {
+      "id": "511914",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000511914.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000511914.jpg",
+      "sha256": "6abe9027185f652f9939d286fd8e1075a8cbe816829911811284708bb4c84b2f",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2788/4038983119_a190645b54_z.jpg"
+    },
+    {
+      "id": "127873",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000127873.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000127873.jpg",
+      "sha256": "864de334ee728f6f34ce7d2d8c952a83d6ea86901ba3b5d09d4eff5a2bad8993",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8292/7742604932_4cd303b64a_z.jpg"
+    },
+    {
+      "id": "159456",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000159456.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000159456.jpg",
+      "sha256": "1862986b47e59c0233daff2559da8a3fbf3f7098f5c776dad3cbff4654850ed1",
+      "license_id": 2,
+      "flickr_url": "http://farm9.staticflickr.com/8373/8523084676_c9490e7e4e_z.jpg"
+    },
+    {
+      "id": "77814",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000077814.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000077814.jpg",
+      "sha256": "e028730f00365ab63e08dbf32943ae309021ec12f3cd1b964b636b26337968bd",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5258/5544232200_f5890f9a15_z.jpg"
+    },
+    {
+      "id": "400152",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000400152.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000400152.jpg",
+      "sha256": "76278034f1c2931bff3684eb551ae39c8845b014257fdb21d5db8f7d5bdc593d",
+      "license_id": 3,
+      "flickr_url": "http://farm8.staticflickr.com/7350/9596964542_9970b6fff9_z.jpg"
+    },
+    {
+      "id": "28540",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000028540.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000028540.jpg",
+      "sha256": "76cc97e3a28c51f488290a2836306fffb63da8ed31fefccc7b12614fa643d02f",
+      "license_id": 2,
+      "flickr_url": "http://farm7.staticflickr.com/6069/6142272277_b6da8d8549_z.jpg"
+    },
+    {
+      "id": "484641",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000484641.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000484641.jpg",
+      "sha256": "633cc83c8e37ba22c9f1112b9faadf979bb78b098f0bb952eb151f58085d7fd7",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8320/8038135785_8709d6bc56_z.jpg"
+    },
+    {
+      "id": "352235",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000352235.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000352235.jpg",
+      "sha256": "1d1dfadc8ad500385cd41beb229993d8c8551881191a5c5fc07392370483e451",
+      "license_id": 6,
+      "flickr_url": "http://farm6.staticflickr.com/5066/5622193404_94016e4f79_z.jpg"
+    },
+    {
+      "id": "173142",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000173142.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000173142.jpg",
+      "sha256": "43cc75d13d6a7ee0549a83ef8003ca6a62302b0e23bea043ebcdafa1e10c5cc1",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2802/5712437514_1f93b01de6_z.jpg"
+    },
+    {
+      "id": "430760",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000430760.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000430760.jpg",
+      "sha256": "549db49d02a2e3036a7fa1ab9bff19dd658577bff09bdb375152adb522779c8a",
+      "license_id": 5,
+      "flickr_url": "http://farm8.staticflickr.com/7135/7423253766_4735874b25_z.jpg"
+    },
+    {
+      "id": "488375",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000488375.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000488375.jpg",
+      "sha256": "002752fd1d29df4d308036f18cfe55efc629a47c395291c031ac31ddf3a48b85",
+      "license_id": 4,
+      "flickr_url": "http://farm9.staticflickr.com/8097/8433136416_d526cffd15_z.jpg"
+    },
+    {
+      "id": "409063",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000409063.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000409063.jpg",
+      "sha256": "470d1817fc07f6f1a0587ac513dab767514c8e2197f324f6425479eb37125019",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5105/5600137528_52d3cd5af7_z.jpg"
+    },
+    {
+      "id": "230712",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000230712.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000230712.jpg",
+      "sha256": "dffa00e643988115f0ed210c4b06b80deaaa01a81902c914f409f246bfa0477c",
+      "license_id": 3,
+      "flickr_url": "http://farm8.staticflickr.com/7218/7398150700_5daa7cc100_z.jpg"
+    },
+    {
+      "id": "99619",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000099619.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000099619.jpg",
+      "sha256": "757b07e06f9ea9688683808befc2fcd993b1cb20e3f985c5290ec15ef9c32382",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2508/4112418495_217a7a27f9_z.jpg"
+    },
+    {
+      "id": "3483",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000003483.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000003483.jpg",
+      "sha256": "32b01aceb1a7b78a88a64805c8367c2a7d72cb4d7140c94943152c484eecbf50",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3660/3419483388_d0a54c990b_z.jpg"
+    },
+    {
+      "id": "202601",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000202601.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000202601.jpg",
+      "sha256": "39a9234ca9709ebc492e19902c37fa1581cb186e7fb0663ff6ce8cec7ed5526e",
+      "license_id": 2,
+      "flickr_url": "http://farm9.staticflickr.com/8094/8451359405_97c4acef2e_z.jpg"
+    },
+    {
+      "id": "428109",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000428109.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000428109.jpg",
+      "sha256": "49387990976f68caf496011a05f9d3356f6da2446f2d21e92a39281f94ecc0a8",
+      "license_id": 4,
+      "flickr_url": "http://farm6.staticflickr.com/5459/9370853284_244f259f28_z.jpg"
+    },
+    {
+      "id": "375645",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000375645.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000375645.jpg",
+      "sha256": "d412657ba2ef79aeafd418a5d3cd303a715b5cae512374909dc598fe8662b818",
+      "license_id": 2,
+      "flickr_url": "http://farm8.staticflickr.com/7391/9601580661_14d4f8048b_z.jpg"
+    },
+    {
+      "id": "369811",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000369811.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000369811.jpg",
+      "sha256": "46a474c959fdf8acc693972d263fb982a4c1376b3f0116c7fecc49b752014248",
+      "license_id": 1,
+      "flickr_url": "http://farm7.staticflickr.com/6173/6204851867_c24dac8523_z.jpg"
+    },
+    {
+      "id": "495993",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000495993.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000495993.jpg",
+      "sha256": "48426cb91a23e98421318cfab52c1b3ca085fbe07e0578de5acf03f7ad1dc4be",
+      "license_id": 6,
+      "flickr_url": "http://farm4.staticflickr.com/3018/2804086107_34ab25a383_z.jpg"
+    },
+    {
+      "id": "555472",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000555472.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000555472.jpg",
+      "sha256": "bf6465c646199fd63e3c677436545645fc30ce233fcf94b17429add0a7f1c638",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3150/2586745154_30feb347ef_z.jpg"
+    },
+    {
+      "id": "317587",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000317587.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000317587.jpg",
+      "sha256": "a5889c71ae7da5ef45eeaf6602964afa5239f13bc28984c140922d56d849a0de",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3408/3639122456_18dfa3ec46_z.jpg"
+    },
+    {
+      "id": "444493",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000444493.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000444493.jpg",
+      "sha256": "ca104719714186dce29564a2212d094f62d5345fe7714004f8be887c64ad6930",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8191/8082273569_decca0a2e2_z.jpg"
+    },
+    {
+      "id": "464534",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000464534.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000464534.jpg",
+      "sha256": "a341b608d6d066d30859f5032bee114d31e3f7f6ea379bfc046c8f2da1c0bb68",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3097/2562202447_66234d733e_z.jpg"
+    },
+    {
+      "id": "86825",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000086825.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000086825.jpg",
+      "sha256": "b7816937b60b9f577794645f599fa07a9bc6f11b5ff3d7353438d718c1744eff",
+      "license_id": 4,
+      "flickr_url": "http://farm9.staticflickr.com/8244/8633785328_545b646282_z.jpg"
+    },
+    {
+      "id": "351861",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000351861.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000351861.jpg",
+      "sha256": "3e89223f6ed313a9d0c3ceba8f78f70b5494c8f1046234c7db5bcab449bcc52f",
+      "license_id": 5,
+      "flickr_url": "http://farm6.staticflickr.com/5498/9604610544_ddce7c8402_z.jpg"
+    },
+    {
+      "id": "143263",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000143263.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000143263.jpg",
+      "sha256": "6ce686cfcdb254f53bce1928678a8e337cedc2f9b64c0bc342f758cbd805247f",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8512/8369022749_9780a1db5b_z.jpg"
+    },
+    {
+      "id": "305526",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000305526.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000305526.jpg",
+      "sha256": "a7155800991216da99312a6804206b53ee7daca1e6f306d42ef5cd1264b03c34",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5454/7177390252_4b36f62703_z.jpg"
+    },
+    {
+      "id": "378846",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000378846.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000378846.jpg",
+      "sha256": "51c940c88293bf502288b4258a2315fe3dd31b7883080c42a57027d593168fdd",
+      "license_id": 5,
+      "flickr_url": "http://farm8.staticflickr.com/7168/6610828273_c870478cca_z.jpg"
+    },
+    {
+      "id": "84454",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000084454.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000084454.jpg",
+      "sha256": "ae6980b90fa893bf2c7f6a5fbdb4457117273945a6b169b90e8e48750a08c8ac",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2232/2075852775_480d8b1ab7_z.jpg"
+    },
+    {
+      "id": "385401",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000385401.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000385401.jpg",
+      "sha256": "cc33d3118653db21ba213a00819bb6d5e0eac88b9cd154e8872f0e98c6bd3562",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2426/3979851501_3792e335bf_z.jpg"
+    },
+    {
+      "id": "564978",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000564978.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000564978.jpg",
+      "sha256": "6cb0d62a553f46c3337134365f651c40249bc10f201ed1b33ecc125efbd3d692",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3177/3035240500_0f39cd7267_z.jpg"
+    },
+    {
+      "id": "446462",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000446462.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000446462.jpg",
+      "sha256": "f6f3474034f23ee72b59eff3f31bc4a3fbf0bcd576245dcb892c99ee021788b1",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3607/3320731692_415e128103_z.jpg"
+    },
+    {
+      "id": "325736",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000325736.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000325736.jpg",
+      "sha256": "10f6bb3cc39038964938f5024a84597a74d6cf5fd485538be16f76cf90922bc0",
+      "license_id": 4,
+      "flickr_url": "http://farm8.staticflickr.com/7040/7071072701_332e3a887f_z.jpg"
+    },
+    {
+      "id": "187514",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000187514.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000187514.jpg",
+      "sha256": "bf904123a5db5a3a509cb39ce1bc673894bb522da9e586e3b4de9e9fc12ca821",
+      "license_id": 6,
+      "flickr_url": "http://farm6.staticflickr.com/5270/5890285164_6e11fdf17c_z.jpg"
+    },
+    {
+      "id": "54160",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000054160.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000054160.jpg",
+      "sha256": "3085f779c8ac6e2dc03eb1be7dea52f8ec615c2d0565b0c4b275ed96c25a285d",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2193/2327224190_5556070484_z.jpg"
+    },
+    {
+      "id": "270074",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000270074.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000270074.jpg",
+      "sha256": "2b4fce96836ce420a90ba70a5c6654a9b984d99db2976ad86c5db7093b921e62",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8278/8769348381_9ac77c2d8f_z.jpg"
+    },
+    {
+      "id": "430791",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000430791.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000430791.jpg",
+      "sha256": "2384f7fad0a1f987465a0e0fe4d2a0a4f3816a7ef59b0752e0a74b9fa12c3e53",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3448/3391436648_d2457783fb_z.jpg"
+    },
+    {
+      "id": "103119",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000103119.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000103119.jpg",
+      "sha256": "3344de180c1768f1dab4e536fc389a6ff49d494b5cdf17bbac51b7d9ac0538c5",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3259/2336290974_7e22165660_z.jpg"
+    },
+    {
+      "id": "87135",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000087135.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000087135.jpg",
+      "sha256": "6667b3d416f38a19dbfccaf773ef5db97d9a5fe656217e0ee054ad51bcfd6127",
+      "license_id": 4,
+      "flickr_url": "http://farm2.staticflickr.com/1065/1187643418_904da2a2a0_z.jpg"
+    },
+    {
+      "id": "505035",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000505035.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000505035.jpg",
+      "sha256": "c169f50899c64baa89ea5d67d5939c3914bd2abe9d762947acedd6ea04ecb84d",
+      "license_id": 2,
+      "flickr_url": "http://farm5.staticflickr.com/4014/4683645897_d4d9791b3f_z.jpg"
+    },
+    {
+      "id": "504306",
+      "split": "train",
+      "official_split": "train2017",
+      "path": "imagenes/train/000000504306.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000504306.jpg",
+      "sha256": "47ad5b5aedc31cd2497596755dca295867ddc7e48a8693287d7e3a314996a3ba",
+      "license_id": 5,
+      "flickr_url": "http://farm2.staticflickr.com/1248/1333583060_82dd7f754c_z.jpg"
+    },
+    {
+      "id": "377583",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000377583.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000377583.jpg",
+      "sha256": "40e45a2ba31a8f00a192ca6916fa4dcd9fa9aab32b1807d190429c9ad851d7e6",
+      "license_id": 2,
+      "flickr_url": "http://farm8.staticflickr.com/7007/6678122217_1f93328c24_z.jpg"
+    },
+    {
+      "id": "197407",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000197407.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000197407.jpg",
+      "sha256": "f9236e571daef6ffe07b121ff1016a7c22e504b62f44fd91e9ceb59de44cb340",
+      "license_id": 6,
+      "flickr_url": "http://farm3.staticflickr.com/2287/2246839539_1df880d85a_z.jpg"
+    },
+    {
+      "id": "327572",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000327572.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000327572.jpg",
+      "sha256": "cef3c2a5daa2d0528e0f2b52934076004d7d82cd3cd468cc805b52c2241846cd",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8506/8467027500_f2eae0fc01_z.jpg"
+    },
+    {
+      "id": "266273",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000266273.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000266273.jpg",
+      "sha256": "685781a2d9517f73b4e6ceab59945a5f8121515003d8460ed0a54c491051996c",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5473/9161291003_a89bc3f4e5_z.jpg"
+    },
+    {
+      "id": "252391",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000252391.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000252391.jpg",
+      "sha256": "3b891fb7b0297a133cdf06b3bbeaa21a384b3affe6c671e6b6732cb90de8347f",
+      "license_id": 5,
+      "flickr_url": "http://farm7.staticflickr.com/6137/5959798648_36bbf98e91_z.jpg"
+    },
+    {
+      "id": "521232",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000521232.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000521232.jpg",
+      "sha256": "4a06a9b6ef1ee02d55fa2ccc8d809c563494ba23681dd1ac2fc53ba6ed60e53a",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2851/9278124306_bae2f5068f_z.jpg"
+    },
+    {
+      "id": "95622",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000095622.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000095622.jpg",
+      "sha256": "933959803de46a683de970f614e1809e1bea5c74bb09bad530ff8b2fb50b7afc",
+      "license_id": 6,
+      "flickr_url": "http://farm3.staticflickr.com/2806/9653313182_b397d67ee4_z.jpg"
+    },
+    {
+      "id": "335207",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000335207.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000335207.jpg",
+      "sha256": "424e28afc0a8252858720aef2090730ce3f508c844dd4e4315a8e97dff8c5596",
+      "license_id": 2,
+      "flickr_url": "http://farm8.staticflickr.com/7101/7350052846_386c734a46_z.jpg"
+    },
+    {
+      "id": "520546",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000520546.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000520546.jpg",
+      "sha256": "18032f572f63a986e1ce55d0c1c44e604c4ff5c5dcf1d7cd971f9ffa2c3fe20c",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3417/3591734747_c2c9e7d429_z.jpg"
+    },
+    {
+      "id": "126638",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000126638.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000126638.jpg",
+      "sha256": "44dcacef17f2bb1bca8437152f32e6b2531184a3d0e26d4160491a2cd8a0f104",
+      "license_id": 2,
+      "flickr_url": "http://farm7.staticflickr.com/6228/6238214901_f485e1247d_z.jpg"
+    },
+    {
+      "id": "242885",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000242885.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000242885.jpg",
+      "sha256": "d26b09c4d6d75797e39d41dbc201456f3d52daec624d6150b0b0616718e1e486",
+      "license_id": 2,
+      "flickr_url": "http://farm1.staticflickr.com/153/424609159_f7855570aa_z.jpg"
+    },
+    {
+      "id": "9408",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000009408.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000009408.jpg",
+      "sha256": "b8acaac595da87493dd2632123f84bcb84cc64d16800fe4076870c97ad310e0d",
+      "license_id": 6,
+      "flickr_url": "http://farm6.staticflickr.com/5055/5566671711_5b2d2bf21d_z.jpg"
+    },
+    {
+      "id": "68082",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000068082.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000068082.jpg",
+      "sha256": "c4695ed220c907c3d61dced8aaf5f3938d3f191d4df8fefed9fe4aa798e6279f",
+      "license_id": 3,
+      "flickr_url": "http://farm8.staticflickr.com/7280/7574356922_e5b6ae37e5_z.jpg"
+    },
+    {
+      "id": "251696",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000251696.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000251696.jpg",
+      "sha256": "751deebfab69ad95f7fccafed479aa9ff44809c73f019d1ce2385778bb1c4690",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2581/4111549013_cbe1e46600_z.jpg"
+    },
+    {
+      "id": "572732",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000572732.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000572732.jpg",
+      "sha256": "b9d77a9dfde303153fb8eb93fbaea460bf239bd0db10a65ee3c77c432ac0237a",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3641/3333807993_f4d5fe76ab_z.jpg"
+    },
+    {
+      "id": "47008",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000047008.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000047008.jpg",
+      "sha256": "bd6d78a464fca4ae962f6f44b10e40fc9c4c571d6226eab42cae9f39b86dd8ca",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3327/3515956540_4b862e4875_z.jpg"
+    },
+    {
+      "id": "32907",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000032907.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000032907.jpg",
+      "sha256": "48a74498cfde00bf149e4c9576542a941fabf8123e3ed80d77980c864205dc08",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3608/3499798248_1381426e82_z.jpg"
+    },
+    {
+      "id": "538006",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000538006.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000538006.jpg",
+      "sha256": "c74f853160b8d0914c8c23b072a0fc3e2c56a201508d0e39b571cd6ee46a7e4d",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3656/3397279402_063b7d7139_z.jpg"
+    },
+    {
+      "id": "224149",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000224149.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000224149.jpg",
+      "sha256": "76e6197e23130a9a842a10aa6c0efef3833705dc80fe62411d563c88ce54e9ab",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2187/2318021242_fe37d117e1_z.jpg"
+    },
+    {
+      "id": "416279",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000416279.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000416279.jpg",
+      "sha256": "6a1a86354f70fdbfc4258cc08bf6ba278939b397c349fdf0171a5edabc43ee48",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2881/9328492643_1133c4e7fa_z.jpg"
+    },
+    {
+      "id": "228222",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000228222.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000228222.jpg",
+      "sha256": "70ed7c88e5d96104448d11a53333835170a4008301b966084676e487e677f121",
+      "license_id": 6,
+      "flickr_url": "http://farm5.staticflickr.com/4080/4931720944_4564de365b_z.jpg"
+    },
+    {
+      "id": "495996",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000495996.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000495996.jpg",
+      "sha256": "2f33fb4a190f8013cc8be77d9cef067dbdbee179afb6df9742b8f93116e142d6",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3575/3837108178_95a8c54083_z.jpg"
+    },
+    {
+      "id": "16735",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000016735.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000016735.jpg",
+      "sha256": "481f48cbfe3dcbf37344136ce1d310100c4c7939e203825d3374a46fa72ce217",
+      "license_id": 2,
+      "flickr_url": "http://farm4.staticflickr.com/3159/2304575559_81a82eb8a2_z.jpg"
+    },
+    {
+      "id": "16629",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000016629.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000016629.jpg",
+      "sha256": "2e3a86336694f4181f336cdfbf8be6b882886facb4edae772a4eba83eb10e869",
+      "license_id": 1,
+      "flickr_url": "http://farm2.staticflickr.com/1367/599903852_b88eee5e13_z.jpg"
+    },
+    {
+      "id": "329351",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000329351.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000329351.jpg",
+      "sha256": "205c17340d9a4962987ebb0e8f1e03bd8380432857a15d934ea70232cd210c3f",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3028/2626741506_1af9e84350_z.jpg"
+    },
+    {
+      "id": "307426",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000307426.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000307426.jpg",
+      "sha256": "aa4d2cf33d602e35ee5f6ab5c28fe6eb968c93ab7508a23be1cf209f62ebc41e",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/42/85783056_3368b2f2ba_z.jpg"
+    },
+    {
+      "id": "211526",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000211526.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000211526.jpg",
+      "sha256": "6c963026033ef85c2b228a0bebc63fcdb2bd134c5acdeb0da5e2a30814e57380",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5049/5360846601_a6c4bed3c7_z.jpg"
+    },
+    {
+      "id": "440000",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000440000.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000440000.jpg",
+      "sha256": "20e8b80e086afd5a9b12ba67d397d8e720e6965de2691a4946ba4ba8db352928",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3692/9379412500_8e8284b13d_z.jpg"
+    },
+    {
+      "id": "195914",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000195914.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000195914.jpg",
+      "sha256": "6f58c7053bd6465a30011e4592db9fa3611d16d7fc08d208c1da0b95a9e3f282",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8405/8644907885_3546e7491c_z.jpg"
+    },
+    {
+      "id": "290889",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000290889.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000290889.jpg",
+      "sha256": "8ea14ad9117b5daa24c76a67ccd3674ddccccea454b2e6eb18cd4ff364325d2d",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8501/8303880495_6dbf6f9eee_z.jpg"
+    },
+    {
+      "id": "210480",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000210480.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000210480.jpg",
+      "sha256": "fb15bddc74b901842dd6761684bb16623ddf964a18e172be45e936e556105801",
+      "license_id": 4,
+      "flickr_url": "http://farm2.staticflickr.com/1295/4685087407_a713624641_z.jpg"
+    },
+    {
+      "id": "78137",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000078137.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000078137.jpg",
+      "sha256": "d138def1cc536a0718f14742b1623df14b41eaf1e53cf33a5d49a5f83372aa27",
+      "license_id": 3,
+      "flickr_url": "http://farm5.staticflickr.com/4106/5017509020_b0b00efdf0_z.jpg"
+    },
+    {
+      "id": "321304",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000321304.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000321304.jpg",
+      "sha256": "2afcad2351f666fc090ea116e2ac7b3bc4ce453b88e504d43f47d6866c355a60",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5255/5501286994_c13f061d4b_z.jpg"
+    },
+    {
+      "id": "301347",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000301347.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000301347.jpg",
+      "sha256": "5effa61ba763b473dd19ae4bb17baabe73a9122a59641bb3e46cd91c6ac4bc51",
+      "license_id": 4,
+      "flickr_url": "http://farm3.staticflickr.com/2478/3601899335_63430ccffb_z.jpg"
+    },
+    {
+      "id": "368116",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000368116.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000368116.jpg",
+      "sha256": "6f97ac3d3451d6dc1642191cda7d67d9e4ecf14673aedc3818da0595e9a96388",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3774/9655856514_9c64f61359_z.jpg"
+    },
+    {
+      "id": "398622",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000398622.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000398622.jpg",
+      "sha256": "159dda511217bcba1f54ebec00380f23fc7ef81e33cfa8c2ee849f15b67ada22",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2553/3693059322_b916f9c02f_z.jpg"
+    },
+    {
+      "id": "519228",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000519228.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000519228.jpg",
+      "sha256": "4c5aa2a26af6ea3cd4f3ce36130b719dc366f3057805a3c07437a416e437e5b8",
+      "license_id": 2,
+      "flickr_url": "http://farm5.staticflickr.com/4142/4939975874_b8c3b5a528_z.jpg"
+    },
+    {
+      "id": "109679",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000109679.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000109679.jpg",
+      "sha256": "a2bc90c1596d9f0679066b18ea7541195ccdc4b9615b5226a899dede2d1bd298",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3533/3252919395_a626c515aa_z.jpg"
+    },
+    {
+      "id": "99073",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000099073.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000099073.jpg",
+      "sha256": "90f91807743088065e697e60554f904ae6ebbcf1c0d4d452c176730292cef7db",
+      "license_id": 4,
+      "flickr_url": "http://farm7.staticflickr.com/6029/5965625210_fd3794e84c_z.jpg"
+    },
+    {
+      "id": "381037",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000381037.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000381037.jpg",
+      "sha256": "74e6968f26937cd7ab76419329d8a36f544799e13d57893af5675ce2d74e58a8",
+      "license_id": 1,
+      "flickr_url": "http://farm1.staticflickr.com/28/62416256_7d4401a32e_z.jpg"
+    },
+    {
+      "id": "334958",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000334958.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000334958.jpg",
+      "sha256": "8b5f5537298acaa0e69d47de87dba9da8ac425b5d8f812e5fa2e73d10cf8b887",
+      "license_id": 3,
+      "flickr_url": "http://farm8.staticflickr.com/7339/8821849590_ec20e0194c_z.jpg"
+    },
+    {
+      "id": "133114",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000133114.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000133114.jpg",
+      "sha256": "0d29fa61227a20983e79226a7e182cb1dc958e5f1c1d24976a1fc2d6c3e84920",
+      "license_id": 5,
+      "flickr_url": "http://farm4.staticflickr.com/3734/9517406379_7e681faba6_z.jpg"
+    },
+    {
+      "id": "280420",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000280420.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000280420.jpg",
+      "sha256": "7a2263a15997c9350e5315a273c13f45114b77bfae5531ad286e4c57cb9c956b",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8285/7735094228_68d72d297d_z.jpg"
+    },
+    {
+      "id": "401507",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000401507.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000401507.jpg",
+      "sha256": "becad346f73d8348127301f43c472d2b648a8899156d048ab750890a31f82124",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3701/9505724246_4e63cd0c3b_z.jpg"
+    },
+    {
+      "id": "217228",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000217228.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000217228.jpg",
+      "sha256": "a5d0cc158e2cd7ff00e3da6ebe108cfd2305e6948ac5a1118f2928fa0756a69f",
+      "license_id": 4,
+      "flickr_url": "http://farm6.staticflickr.com/5059/5458508193_b8f3f5d2ed_z.jpg"
+    },
+    {
+      "id": "296353",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000296353.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000296353.jpg",
+      "sha256": "f012cba3ce9f68c784985f11dea527922c9915acb462a6814a08fbd494ea70f1",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2812/9936313625_bd3cb70ffe_z.jpg"
+    },
+    {
+      "id": "385444",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000385444.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000385444.jpg",
+      "sha256": "53d3ab1b1af58da9297f8ef3c24427c7f5b0123b93bcf561f3f79ff56e462e2e",
+      "license_id": 2,
+      "flickr_url": "http://farm3.staticflickr.com/2323/2457769546_d254bf69e8_z.jpg"
+    },
+    {
+      "id": "149890",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000149890.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000149890.jpg",
+      "sha256": "2303d542e47fd8f7ee07dc789d4b37f835890358750fa1a04a8aa81f73a90f45",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/98/234628965_a4a17143fd_z.jpg"
+    },
+    {
+      "id": "437218",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000437218.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000437218.jpg",
+      "sha256": "9381052f586c22dc073a04a9cd9c3b85f4965198b300b07a3619f19e2690d2c9",
+      "license_id": 1,
+      "flickr_url": "http://farm2.staticflickr.com/1329/1017578715_853fd4bdab_z.jpg"
+    },
+    {
+      "id": "458282",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000458282.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000458282.jpg",
+      "sha256": "638cbb6db87f33465304c5f1285a82bf5efed56283f8d4bd562f6c2f2cbe1bc3",
+      "license_id": 6,
+      "flickr_url": "http://farm3.staticflickr.com/2511/3977121559_3dc2a69d48_z.jpg"
+    },
+    {
+      "id": "44540",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000044540.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000044540.jpg",
+      "sha256": "5c068b76d595b8f69ed60eb4f650c3089d74990133c2867c2ab72bcf2298fe45",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8154/7538167744_32ff398073_z.jpg"
+    },
+    {
+      "id": "352805",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000352805.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000352805.jpg",
+      "sha256": "78a29580973d24d563f960b4788bf8a03d57ab125adcdd1f132da6e77f3bf8a0",
+      "license_id": 6,
+      "flickr_url": "http://farm6.staticflickr.com/5185/5616715153_2fe67e293f_z.jpg"
+    },
+    {
+      "id": "257910",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000257910.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000257910.jpg",
+      "sha256": "d394f61d236643aa0c89ea71891412cf9ee6c5e80009737924ef4b384dd3fca1",
+      "license_id": 6,
+      "flickr_url": "http://farm4.staticflickr.com/3188/4006941253_80fa5507d1_z.jpg"
+    },
+    {
+      "id": "22142",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000022142.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000022142.jpg",
+      "sha256": "c230e003ed312f406941b54af2c1e373ec33cede8f2c8e4b9420b83087beea5c",
+      "license_id": 1,
+      "flickr_url": "http://farm8.staticflickr.com/7151/6764696977_beec17f27d_z.jpg"
+    },
+    {
+      "id": "125860",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000125860.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000125860.jpg",
+      "sha256": "93a0c65266632f40b394a3d004056919902480dd15096a8b23192ee72e366551",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8325/8450394742_246c0e1da8_z.jpg"
+    },
+    {
+      "id": "416841",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000416841.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000416841.jpg",
+      "sha256": "bf04e961e5bb45f8b7ada060ada89e2f331b973b1b5e35aece8abffa1a44f502",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/114/260832258_171a97aeed_z.jpg"
+    },
+    {
+      "id": "111406",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000111406.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000111406.jpg",
+      "sha256": "cbcdb6be35d0cffd06915f1e66f484c1dabf9eb6d7479e75688aca9b25a67adf",
+      "license_id": 3,
+      "flickr_url": "http://farm9.staticflickr.com/8203/8222599934_a261966c60_z.jpg"
+    },
+    {
+      "id": "28924",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000028924.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000028924.jpg",
+      "sha256": "2c45fd23c90f522ef6eeb78f7862b6a680f09d016690741d67ad27f973a1137d",
+      "license_id": 4,
+      "flickr_url": "http://farm8.staticflickr.com/7070/6988597363_28bd1d9029_z.jpg"
+    },
+    {
+      "id": "417528",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000417528.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000417528.jpg",
+      "sha256": "2f0ada4d44c1b0cd2b8ef6d939f3c8682768a294cd142877b75698abcaa9bfaa",
+      "license_id": 5,
+      "flickr_url": "http://farm9.staticflickr.com/8331/8079546867_52a3e2bc01_z.jpg"
+    },
+    {
+      "id": "351159",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000351159.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000351159.jpg",
+      "sha256": "bb70e162a3e709ab79cfd15c798db17516757c99a1e1cc35760770ba40e1dcb6",
+      "license_id": 1,
+      "flickr_url": "http://farm1.staticflickr.com/25/45959635_a0e6ac1dac_z.jpg"
+    },
+    {
+      "id": "541298",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000541298.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000541298.jpg",
+      "sha256": "cbb14243118fcf1ef38dea624d0137dfa1baf2804cb8a117d63d0ad78786854d",
+      "license_id": 4,
+      "flickr_url": "http://farm9.staticflickr.com/8353/8438407218_c4075751ca_z.jpg"
+    },
+    {
+      "id": "30775",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000030775.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000030775.jpg",
+      "sha256": "b1ead6443a2e8f86eba6c2d4685c7fca9c9ddf95992a6b3b9c687b93301516bb",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3743/9723893617_0e6fc914e2_z.jpg"
+    },
+    {
+      "id": "292058",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000292058.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000292058.jpg",
+      "sha256": "7dcb2240fef407e13a2925169981c36b0de14c9f19ccb68fcd3ecbe862f33373",
+      "license_id": 4,
+      "flickr_url": "http://farm9.staticflickr.com/8114/8693962198_5f22964987_z.jpg"
+    },
+    {
+      "id": "560242",
+      "split": "val",
+      "official_split": "train2017",
+      "path": "imagenes/val/000000560242.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000560242.jpg",
+      "sha256": "4ea449218c7870eece6f7d77287a873df097d4984cd8e76b6a2aa3cb60cfbc0c",
+      "license_id": 1,
+      "flickr_url": "http://farm1.staticflickr.com/29/47900008_23b6dd9c5b_z.jpg"
+    },
+    {
+      "id": "178618",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000178618.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000178618.jpg",
+      "sha256": "38c4410396ba7348d107bdd35d12042ee9ba8db5715ccbf0d4d3642e1e061cd7",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5046/5229035180_6a5a6af3ca_z.jpg"
+    },
+    {
+      "id": "459467",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000459467.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000459467.jpg",
+      "sha256": "e035c556eef7aa2ba708d51224a56a602746b67b536ef70ac0e3123d1483133c",
+      "license_id": 1,
+      "flickr_url": "http://farm8.staticflickr.com/7096/7002585733_0ba0371fd8_z.jpg"
+    },
+    {
+      "id": "17031",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000017031.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000017031.jpg",
+      "sha256": "cbe18fd21bd5691cb27085cda1f10c3c5556d5918fcd04363a5e5b145ee3177b",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3431/3811840964_b913f6f140_z.jpg"
+    },
+    {
+      "id": "125936",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000125936.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000125936.jpg",
+      "sha256": "27bcfe9eb5af5b0a9aabbab0d654341103c341e05f934b4174c11f6f0b130a32",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3195/2608230062_fac11f21b0_z.jpg"
+    },
+    {
+      "id": "502599",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000502599.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000502599.jpg",
+      "sha256": "bf53a16ada54c785bc30d01c703129ab2d4de818cbecfbd2a9f0851d1e232138",
+      "license_id": 2,
+      "flickr_url": "http://farm5.staticflickr.com/4027/5133933231_373b90c228_z.jpg"
+    },
+    {
+      "id": "205647",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000205647.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000205647.jpg",
+      "sha256": "7b57ce0fe44c455fc400a75c4aae17d107442a3578006fc0313578e5c0e5371f",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2890/9335195681_479aa10634_z.jpg"
+    },
+    {
+      "id": "489764",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000489764.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000489764.jpg",
+      "sha256": "4a5c2b0c4d9fda2bd78378aa054e9876dfe36ac1db551ed3ba1e408c44248ce5",
+      "license_id": 1,
+      "flickr_url": "http://farm1.staticflickr.com/160/404335548_3bdc1f2ed9_z.jpg"
+    },
+    {
+      "id": "133000",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000133000.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000133000.jpg",
+      "sha256": "1c2d685223f268f113adee78f6b1bcc25f4e4fc5f6f3bf0aded75189edbe0c53",
+      "license_id": 3,
+      "flickr_url": "http://farm6.staticflickr.com/5464/9115292295_b9e655fa61_z.jpg"
+    },
+    {
+      "id": "154425",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000154425.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000154425.jpg",
+      "sha256": "e66bcb0a5225afa4b9b984c3673a94b632655c1ef0cbcffea756515452667bea",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2551/3902227705_96949f8b75_z.jpg"
+    },
+    {
+      "id": "176634",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000176634.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000176634.jpg",
+      "sha256": "1e2ce18b89d77a82de16839f6bec67d7a3f45c22779bb03843b2184fc48d1c20",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/46/150207262_dd7e23d801_z.jpg"
+    },
+    {
+      "id": "369310",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000369310.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000369310.jpg",
+      "sha256": "76e2d5b37e32e1dc0fb156d3af139b55c17cf92c67aa09503408d189d916303e",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3137/3016292434_793c7bfd87_z.jpg"
+    },
+    {
+      "id": "258388",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000258388.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000258388.jpg",
+      "sha256": "f0793230297eb538477fb40fb76fb974692b7d1a7132885298d8e84b2e87a2de",
+      "license_id": 1,
+      "flickr_url": "http://farm6.staticflickr.com/5121/5253453194_4ebb2ee78e_z.jpg"
+    },
+    {
+      "id": "403817",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000403817.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000403817.jpg",
+      "sha256": "09bfb958119e68832744541a844f7bbbfbf64e29f66172b9c3ff2dcfe0073732",
+      "license_id": 3,
+      "flickr_url": "http://farm1.staticflickr.com/40/122334986_1c6fd10c4c_z.jpg"
+    },
+    {
+      "id": "506178",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000506178.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000506178.jpg",
+      "sha256": "de41bacebcb85dfdf3f86b66ff169f2d2e2f7151d7b6b22d42b675a3a767ffa6",
+      "license_id": 4,
+      "flickr_url": "http://farm1.staticflickr.com/155/411777080_a4dfa5fef0_z.jpg"
+    },
+    {
+      "id": "393014",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000393014.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000393014.jpg",
+      "sha256": "932a936d59f5a2f422cd96b70a0b4bad76e7e9eaa234b446e952874a0368e8ff",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3312/4582327984_284ae76c5d_z.jpg"
+    },
+    {
+      "id": "75456",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000075456.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000075456.jpg",
+      "sha256": "98c3cc4b3c9a301558a8aca42f1e0231be44cd727cd611d62eeb74ba3ed1c59e",
+      "license_id": 1,
+      "flickr_url": "http://farm3.staticflickr.com/2552/3999892430_303c36cf4b_z.jpg"
+    },
+    {
+      "id": "363207",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000363207.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000363207.jpg",
+      "sha256": "b07a2456f7eea2f05eb2276a00b174a4fe5863936774f501b2e76308b10bb16e",
+      "license_id": 2,
+      "flickr_url": "http://farm9.staticflickr.com/8441/7766680378_6621026109_z.jpg"
+    },
+    {
+      "id": "289417",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000289417.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000289417.jpg",
+      "sha256": "a098e0cfd6702bf227c3b5d9e98d4321bc803c3cf8ffab4d867e86c9b5d7e13d",
+      "license_id": 4,
+      "flickr_url": "http://farm5.staticflickr.com/4057/4431669174_e67a2421a5_z.jpg"
+    },
+    {
+      "id": "177357",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000177357.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000177357.jpg",
+      "sha256": "58b8ec7e05d5cc206edf8154e4ec1bbf17aa86e57cd268428008603023a5bdf0",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3727/9439655011_ab8c36b62b_z.jpg"
+    },
+    {
+      "id": "326174",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000326174.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000326174.jpg",
+      "sha256": "8982eda5d2a96e76a6c91d8a02844fdee9c8c1dcb384f74be0244eecbefa78dc",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8296/7883159938_532599fb95_z.jpg"
+    },
+    {
+      "id": "166509",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000166509.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000166509.jpg",
+      "sha256": "60b59467a07a35abe0b2bed2d6083e0021468419986bd1b84b80ebc437dfb425",
+      "license_id": 5,
+      "flickr_url": "http://farm3.staticflickr.com/2402/1604308452_b19493a3d8_z.jpg"
+    },
+    {
+      "id": "248400",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000248400.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000248400.jpg",
+      "sha256": "24c0bc7b1f116d29b446ae5053c587e851e07a639444fb4919d148761062d7fe",
+      "license_id": 1,
+      "flickr_url": "http://farm8.staticflickr.com/7069/6968620001_b41b05f5b3_z.jpg"
+    },
+    {
+      "id": "441553",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000441553.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000441553.jpg",
+      "sha256": "8391bf51fe417be0e8860c7e227a5ff5d742e4b073befaf19de3477f75e55d6e",
+      "license_id": 3,
+      "flickr_url": "http://farm3.staticflickr.com/2334/2272990285_dfdf194c9b_z.jpg"
+    },
+    {
+      "id": "471567",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000471567.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000471567.jpg",
+      "sha256": "419a8b31511158d4e0f537e94a8a9a5b3d69bbe05978f362d2c391d2639ef288",
+      "license_id": 3,
+      "flickr_url": "http://farm4.staticflickr.com/3315/3301853319_635e7fd104_z.jpg"
+    },
+    {
+      "id": "394510",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000394510.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000394510.jpg",
+      "sha256": "6ea16e5b77365fccc9a12ce7e5f9eb3182c580cefc7ee0a5cb29238d24106349",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3195/2948181016_7cbbeeafab_z.jpg"
+    },
+    {
+      "id": "273132",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000273132.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000273132.jpg",
+      "sha256": "47c193daee58cb96aff2335e1e3eca8c1bb4cd7e80542a85aafe35fb45576538",
+      "license_id": 1,
+      "flickr_url": "http://farm4.staticflickr.com/3691/9432612125_11622614ef_z.jpg"
+    },
+    {
+      "id": "445846",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000445846.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000445846.jpg",
+      "sha256": "18304101680b0be5936c4714fa3a0d87d2f674573ffa903793a3efa8341d6430",
+      "license_id": 4,
+      "flickr_url": "http://farm7.staticflickr.com/6238/6282443910_5477113bf6_z.jpg"
+    },
+    {
+      "id": "167902",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000167902.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000167902.jpg",
+      "sha256": "59b7bbc9fc78d7673eae4407a75dadc7eb1e98a2d54900651ac08b4523bf062b",
+      "license_id": 4,
+      "flickr_url": "http://farm4.staticflickr.com/3582/3682650179_e990e0cdf7_z.jpg"
+    },
+    {
+      "id": "308531",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000308531.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000308531.jpg",
+      "sha256": "fa6aa7ce0a999e5e045c425122407e56867ff342e86ee17f65d1f2d62dcbb90e",
+      "license_id": 1,
+      "flickr_url": "http://farm9.staticflickr.com/8115/8686862549_584484e61d_z.jpg"
+    },
+    {
+      "id": "491683",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000491683.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000491683.jpg",
+      "sha256": "baa2773cb2eeda8b1900168f2ff9bfba8646b5b57b5ee43a9882fcb914adc03a",
+      "license_id": 3,
+      "flickr_url": "http://farm2.staticflickr.com/1036/699576358_4450dcb2c0_z.jpg"
+    },
+    {
+      "id": "458223",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000458223.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000458223.jpg",
+      "sha256": "b1dd74ccf72451429d9444fec031e55abf94038b8fcc94e4abc20f4cc74d22fa",
+      "license_id": 5,
+      "flickr_url": "http://farm9.staticflickr.com/8315/7936120492_4fef29acb3_z.jpg"
+    },
+    {
+      "id": "422836",
+      "split": "test",
+      "official_split": "val2017",
+      "path": "imagenes/test/000000422836.jpg",
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000422836.jpg",
+      "sha256": "5e15339c64fdb9957d689d26a73d2de652535b294c1627d874f76ff591494599",
+      "license_id": 4,
+      "flickr_url": "http://farm3.staticflickr.com/2125/2689742241_f5d1ae8b20_z.jpg"
+    }
+  ]
+}

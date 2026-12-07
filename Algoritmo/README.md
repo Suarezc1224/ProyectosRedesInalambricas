@@ -2,7 +2,9 @@
 
 Prototipo ejecutable del sistema de transmisión y reconstrucción de imágenes del proyecto **«Impacto de las pérdidas de paquetes según su distribución espacial en la calidad de reconstrucción y conservación semántica de imágenes»**.
 
-**Estado:** arquitectura implementada con pesos iniciales **sin entrenar**. Permite comprobar el recorrido completo de una imagen y la trazabilidad espacial de sus paquetes. Las reconstrucciones iniciales tienen poco detalle y no permiten concluir nada sobre calidad visual ni conservación semántica. El entrenamiento corresponde a la actividad 1.2.
+**Estado actual: entregable 1.2 entrenado en un subconjunto piloto de COCO 2017.** Se conservan el prototipo 1.1 y la opción de usar pesos iniciales. El modelo entrenado y sus registros están en `modelos/entregable_1_2/`; el informe de esta etapa está en [INFORME_ENTREGABLE_1_2.md](INFORME_ENTREGABLE_1_2.md).
+
+Se entrenó con 256 imágenes y se seleccionaron los pesos usando otras 64 de validación. Hay 32 imágenes reservadas para prueba que no se utilizaron en el entrenamiento ni en la selección. Esta ejecución es un piloto y no representa un entrenamiento sobre COCO completo ni una evaluación semántica final.
 
 ## Ejecución inmediata en Windows
 
@@ -14,6 +16,8 @@ Prototipo ejecutable del sistema de transmisión y reconstrucción de imágenes 
 
 El lanzador abre una ventana de escritorio y no necesita habilitar la ejecución de archivos `.ps1`. El entorno y la dependencia gráfica están preparados en este equipo.
 
+La interfaz carga automáticamente `modelos/entregable_1_2/modelo_entrenado.pt` cuando existe un entrenamiento completado. En la sección **04 Modelo de reconstrucción** puedes cargar otros pesos entrenados, volver a los pesos iniciales o abrir el panel **Entrenar modelo…**. Esa sección se encuentra al desplazarte hacia abajo en los controles de la izquierda.
+
 En la interfaz puedes:
 
 1. Cargar una imagen propia o utilizar el patrón geométrico de prueba.
@@ -22,6 +26,8 @@ En la interfaz puedes:
 4. Comparar la entrada, las reconstrucciones con y sin pérdidas, y el mapa de recepción.
 5. Consultar la pestaña **Paquetes** para ver ID, coordenadas, bytes y estado de cada paquete.
 6. Consultar la pestaña **Registro**, abrir los resultados o abrir el CSV de trazabilidad.
+
+Con un modelo entrenado, la semilla de simulación modifica únicamente las pérdidas del canal: los pesos permanecen fijos. La configuración espacial se toma del propio modelo.
 
 La ventana muestra los paquetes emitidos, recibidos, perdidos y el porcentaje efectivo de pérdida. La simulación se ejecuta en un proceso independiente para mantener la interfaz disponible. Puedes detenerla; una ejecución interrumpida puede dejar archivos parciales y no se presenta como completada.
 
@@ -72,6 +78,7 @@ Requiere Python 3.12 de 64 bits y conexión para descargar dependencias. La carp
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python.exe -m pip install -r requirements-gui.txt --index-url https://pypi.org/simple
+.\.venv\Scripts\python.exe -m pip install -r requirements-training.txt --index-url https://pypi.org/simple
 .\abrir_interfaz.cmd
 ```
 
@@ -83,12 +90,13 @@ En Linux/macOS, desde esta carpeta:
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/python -m pip install -r requirements-gui.txt --index-url https://pypi.org/simple
+.venv/bin/python -m pip install -r requirements-training.txt --index-url https://pypi.org/simple
 .venv/bin/python interfaz.py
 .venv/bin/python demo.py
 .venv/bin/python verificar.py
 ```
 
-`requirements.txt` declara las dependencias del algoritmo y `requirements-gui.txt` la dependencia gráfica PySide6 Essentials. `requirements-lock.txt` registra las versiones exactas usadas en este equipo. Para repetir ese entorno completo:
+`requirements.txt` declara las dependencias del algoritmo, `requirements-gui.txt` la interfaz y `requirements-training.txt` Matplotlib para las curvas de entrenamiento. `requirements-lock.txt` registra las versiones exactas usadas en este equipo. Para repetir ese entorno completo:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu
@@ -126,6 +134,12 @@ El receptor utiliza los paquetes recibidos, la configuración y los mismos pesos
 | `interfaz.py` | Entrada de la aplicación de escritorio. |
 | `abrir_interfaz.cmd` | Lanzador con doble clic que no utiliza scripts PowerShell. |
 | `cnn_jscc/gui.py` | Interfaz Qt, controles, imágenes, tabla de paquetes y ejecución independiente. |
+| `preparar_coco.py` | Descarga reproducible del subconjunto oficial de COCO 2017. |
+| `entrenar.py` | Entrenamiento conjunto sin pérdidas y después con borrados. |
+| `cnn_jscc/training.py` | Datos, máscaras exactas, optimización, validación y selección de pesos. |
+| `cnn_jscc/checkpoints.py` | Carga de modelos completados con configuración y procedencia. |
+| `cnn_jscc/training_gui.py` | Panel gráfico para iniciar, seguir y detener entrenamientos. |
+| `modelos/entregable_1_2/` | Pesos y registros del entrenamiento piloto ya ejecutado. |
 | `configuracion.json` | Configuración inicial del prototipo. |
 | `tests/test_prototype.py` | Controles de ingeniería. |
 | `tests/test_gui.py` | Pruebas de la interfaz, simulación completa, validación y cancelación. |
@@ -140,8 +154,8 @@ Abre `resultados/demo/vista_general.png` para inspeccionar el flujo.
 |---|---|
 | `entrada_sintetica.png` | Patrón geométrico cuando no se proporciona una imagen. |
 | `entrada_procesada.png` | Entrada RGB con el tamaño utilizado por la CNN. |
-| `reconstruccion_sin_perdidas.png` | Salida neuronal de referencia sin borrados, sin entrenar. |
-| `reconstruccion_con_perdidas.png` | Salida neuronal con borrados, sin entrenar. |
+| `reconstruccion_sin_perdidas.png` | Salida neuronal de referencia sin borrados, con los pesos seleccionados. |
+| `reconstruccion_con_perdidas.png` | Salida neuronal con borrados, con los mismos pesos. |
 | `mascara_recepcion.png` | Blanco: paquete recibido; negro: paquete perdido. |
 | `mascara_recepcion.json` | Misma máscara como cuadrícula binaria. |
 | `paquetes_emitidos.npz` | Cabeceras, latentes completos y metadatos de imagen. |
@@ -150,6 +164,7 @@ Abre `resultados/demo/vista_general.png` para inspeccionar el flujo.
 | `registro_ejecucion.json` | Semillas, K, tasas, versiones, tamaños y verificaciones del flujo. |
 | `configuracion_utilizada.json` | Configuración exacta de esta ejecución. |
 | `pesos_iniciales_sin_entrenar.pt` | Estado inicial reproducible de la CNN; no constituye un modelo entrenado. |
+| `pesos_utilizados.pt` | Estado de la CNN cuando se utiliza un modelo entrenado; la procedencia queda en el registro. |
 
 ## Configuración y tamaño de paquetes
 
@@ -170,14 +185,54 @@ El PEC utiliza **K = floor(N*p + 0.5)**: redondeo al entero más próximo con em
 .\.venv\Scripts\python.exe verificar.py
 ```
 
-Los resultados se guardan en `resultados/verificacion/pruebas.txt` y `pruebas.json`. Se comprueban correspondencia espacial, independencia del codificador por parche, tamaño fijo, recepción desordenada, borrado exacto, reproducibilidad, serialización, pérdidas 0 % y 100 %, entradas inválidas y propagación de gradientes para el futuro entrenamiento.
+Los resultados se guardan en `resultados/verificacion/pruebas.txt` y `pruebas.json`. Se comprueban correspondencia espacial, independencia del codificador por parche, tamaño fijo, recepción desordenada, borrado exacto, reproducibilidad, serialización, pérdidas 0 % y 100 %, entradas inválidas y propagación de gradientes durante el entrenamiento.
 
 Cuando está instalada la dependencia gráfica, también se prueba la interfaz Qt con una plataforma de prueba fuera de pantalla: ejecución real del algoritmo, carga de imágenes con espacios en la ruta, actualización de métricas y tabla, validación de semilla, limpieza de resultados al modificar parámetros y cancelación. Las capturas quedan en `resultados/verificacion/interfaz.png` e `interfaz_paquetes.png`.
 
 Estas pruebas comprueban la implementación de 1.1. El reporte experimental con modelos entrenados y componentes críticos corresponde a 1.3.
 
+## Entrenamiento del entregable 1.2
+
+El entrenamiento ya ejecutado contiene 10 épocas sin pérdidas y 20 épocas con tasas aleatorias entre 0 y 30 %. Utiliza Adam, MSE y lotes de 8. La validación emplea siempre las mismas imágenes y máscaras: una condición sin pérdidas y otra con 25 % de borrados. Se conserva la mejor época de la segunda etapa según el promedio de ambas pérdidas de validación.
+
+| Artefacto en `modelos/entregable_1_2/` | Contenido |
+|---|---|
+| `modelo_entrenado.pt` | Codificador y decodificador seleccionados, configuración y procedencia. Es el archivo que se carga en la interfaz. |
+| `encoder_entrenado.pt`, `decoder_entrenado.pt` | Pesos de cada componente por separado, para uso desde Python. |
+| `modelo_sin_perdidas.pt` | Mejor estado de la primera etapa. Es un estado intermedio del entrenamiento completo. |
+| `ultimo_estado.pt` | Último estado de pesos y optimizador; no es el modelo seleccionado para inferencia. |
+| `historial.csv`, `historial.json` | Pérdidas, tasas efectivas por conteo, tiempos y parámetros por época. |
+| `resumen_entrenamiento.json` | Resultado, época elegida, MSE inicial/final y huella del modelo. |
+| `curva_entrenamiento.png`, `curva_entrenamiento.svg` | Curvas a partir del historial. |
+| `configuracion_entrenamiento.json`, `particiones_utilizadas.json` | Parámetros, versiones e inventario de datos. |
+| `mascaras_validacion.pt`, `pesos_iniciales.pt`, `codigo/` | Evidencias para reproducir y comprobar la ejecución. |
+
+Para ejecutar una simulación con los pesos entrenados:
+
+```powershell
+.\.venv\Scripts\python.exe demo.py --checkpoint .\modelos\entregable_1_2\modelo_entrenado.pt --imagen 'C:\ruta\imagen.jpg' --salida .\resultados\mi_modelo_entrenado
+```
+
+Para iniciar **un nuevo entrenamiento**, utiliza el panel gráfico o el siguiente comando con una carpeta de salida nueva:
+
+```powershell
+.\.venv\Scripts\python.exe entrenar.py --datos .\datos\coco_piloto\manifiesto.json --salida .\modelos\nuevo_entrenamiento --epocas-sin-perdidas 10 --epocas-con-perdidas 20 --lote 8
+```
+
+El comando rechaza carpetas no vacías. Una ejecución detenida conserva los registros parciales, pero la interfaz no carga pesos cuyo entrenamiento figure como incompleto. No hay reanudación automática en esta versión.
+
+Para reproducir la descarga del subconjunto en otra carpeta:
+
+```powershell
+.\.venv\Scripts\python.exe preparar_coco.py --salida .\datos\otro_coco_piloto --entrenamiento 256 --validacion 64 --prueba 32 --semilla 2026
+```
+
+El manifiesto conserva IDs, particiones, URL, licencia y SHA-256 de cada imagen. Las imágenes provienen del bucket oficial de COCO. Solo se descargan las entradas de metadatos necesarias mediante HTTP Range y las imágenes seleccionadas. Fuentes: [descargas oficiales de COCO](https://cocodataset.org/#download) y [COCO-Stuff](https://github.com/nightrome/cocostuff). No se necesitan máscaras ni un detector para ajustar la reconstrucción RGB en esta etapa.
+
+Para usar imágenes locales, prepara un manifiesto JSON con una lista `items`. Cada registro debe contener `id` único, `split` (`train`, `val` o `test`), `path` relativo a la carpeta del manifiesto y `sha256` del archivo. Las particiones deben ser disjuntas; los archivos de entrenamiento y validación se verifican antes de cargarse. El cargador de entrenamiento impide abrir `test` como conjunto de entrenamiento o validación.
+
 ## Continuación prevista
 
-El método `CNNJSCC.forward(imagenes, mascara)` conserva gradientes entre codificador y decodificador, permitiendo optimización conjunta en la siguiente fase. Las funciones de paquetización e intercambio con archivos son interfaces de inferencia y no forman parte de ese grafo de entrenamiento.
+El método `CNNJSCC.forward(imagenes, mascara)` conserva gradientes entre codificador y decodificador y se utiliza en la optimización conjunta. Las funciones de paquetización e intercambio con archivos son interfaces de inferencia y no forman parte de ese grafo de entrenamiento.
 
-Para 1.2 habrá que preparar los datos, entrenar primero sin pérdidas y después con borrados aleatorios, registrar el proceso y fijar un modelo a partir de validación. La clasificación objeto/fondo/mixto, los escenarios comparables de COCO y las métricas PSNR, SSIM, mAP y Recall se desarrollan en las actividades posteriores. Este prototipo implementa el escenario general necesario para demostrar el canal.
+El siguiente entregable, 1.3, es el reporte de validación funcional del sistema entrenado y sus componentes críticos. La preparación formal de máscaras y anotaciones, la clasificación objeto/fondo/mixto, los escenarios comparables y las métricas PSNR, SSIM, mAP y Recall pertenecen a las actividades posteriores. Los resultados MSE de 1.2 son registros de optimización y selección, no conclusiones sobre conservación semántica.

@@ -1,0 +1,36 @@
+{
+  "model_config": {
+    "image_height": 256,
+    "image_width": 256,
+    "patch_size": 16,
+    "latent_dim": 64
+  },
+  "manifest": "C:\\Users\\joels\\OneDrive\\Escritorio\\ProyectosRedesInalambricas\\Algoritmo\\datos\\coco_piloto\\manifiesto.json",
+  "manifest_sha256": "8b2c1c2a782f09dc607beb4e9e417366a95630709db761652e348a8ca03eb91b",
+  "data_counts": {
+    "train": 256,
+    "val": 64,
+    "test": 32
+  },
+  "warmup_epochs": 10,
+  "loss_epochs": 20,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "max_loss": 0.3,
+  "validation_loss": 0.25,
+  "seed": 2026,
+  "threads": 4,
+  "device": "cpu",
+  "scope": "piloto COCO 2017",
+  "test_used": false,
+  "selection": "media de MSE de validación sin pérdidas y con tasa fija; mejor época de la segunda etapa",
+  "loss_function": "MSE RGB en [0,1]",
+  "preprocessing": "EXIF, RGB, resize bicúbico, sin aumento",
+  "software": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "started_utc": "2026-12-07T11:43:36.599182+00:00"
+}

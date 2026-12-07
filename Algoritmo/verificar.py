@@ -22,7 +22,7 @@ def main():
         "pruebas_ejecutadas": result.testsRun,
         "fallos": len(result.failures), "errores": len(result.errors),
         "omitidas": len(result.skipped), "correcto": result.wasSuccessful(),
-        "alcance": "Controles de ingeniería del prototipo 1.1; no validación experimental 1.3.",
+        "alcance": "Controles del prototipo 1.1, entrenamiento 1.2 e interfaz; no evaluación experimental final 1.3.",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0 if result.wasSuccessful() and result.testsRun > 0 else 1
 

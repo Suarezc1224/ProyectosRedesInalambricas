@@ -1,0 +1,14 @@
+{
+  "verificaciones": {
+    "mse_recalculado_coincide": true,
+    "sha256_modelo_coincide": true,
+    "ambas_redes_actualizadas": true,
+    "particion_prueba_no_utilizada": true,
+    "epocas_completadas": true
+  },
+  "mse_recalculado": {
+    "mse_sin_perdidas": 0.01114830415463075,
+    "mse_con_perdidas": 0.013519892236217856,
+    "criterio_seleccion": 0.012334098195424303
+  }
+}

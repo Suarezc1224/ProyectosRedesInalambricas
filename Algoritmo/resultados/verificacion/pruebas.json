@@ -1,8 +1,8 @@
 {
-  "pruebas_ejecutadas": 23,
+  "pruebas_ejecutadas": 32,
   "fallos": 0,
   "errores": 0,
   "omitidas": 0,
   "correcto": true,
-  "alcance": "Controles de ingeniería del prototipo 1.1; no validación experimental 1.3."
+  "alcance": "Controles del prototipo 1.1, entrenamiento 1.2 e interfaz; no evaluación experimental final 1.3."
 }

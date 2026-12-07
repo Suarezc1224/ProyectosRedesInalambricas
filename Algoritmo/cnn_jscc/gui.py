@@ -124,25 +124,33 @@ class ImagePanel(QFrame):
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, output_root=None):
+    def __init__(self, output_root=None, auto_load_model=True):
         super().__init__()
         configure_fonts()
         self.output_root = Path(output_root) if output_root is not None else ROOT / "resultados" / "interfaz"
         self.config_path = ROOT / "configuracion.json"
         self.config = ModelConfig.from_json(self.config_path)
+        self.checkpoint_path = None
+        self.model_info = None
         self.source = None
         self.last_output = None
         self.report = None
         self.process = None
         self.run_output = None
         self.cancelled = False
-        self.setWindowTitle("Laboratorio CNN-JSCC · Entregable 1.1")
+        self.setWindowTitle("Laboratorio CNN-JSCC · Entregables 1.1 y 1.2")
         self.resize(1320, 880)
         self.setMinimumSize(1000, 720)
         self.setStyleSheet(STYLE)
         self._build()
         self._parameters_changed()
         self._show_source()
+        recommended = ROOT / "modelos" / "entregable_1_2"
+        if auto_load_model and (recommended / "resumen_entrenamiento.json").is_file():
+            try:
+                self.set_checkpoint(recommended / "modelo_entrenado.pt")
+            except (OSError, ValueError, RuntimeError, KeyError) as exc:
+                self.log.appendPlainText(f"No se cargó el modelo recomendado: {exc}")
 
     @property
     def busy(self):
@@ -163,12 +171,13 @@ class MainWindow(QMainWindow):
         titles.addWidget(label("Laboratorio de transmisión", "heading"))
         titles.addWidget(label("CNN-JSCC por parches  ·  Canal de borrado de paquetes", "subtitle"))
         row.addLayout(titles, 1)
-        row.addWidget(label("PROTOTIPO 1.1", "badge"))
+        row.addWidget(label("CNN-JSCC · 1.2", "badge"))
         page.addWidget(header)
-        page.addWidget(label(
+        self.notice = label(
             "Modelo sin entrenar: las reconstrucciones muestran el flujo del sistema. La calidad se evaluará después del entrenamiento.",
             "notice", True,
-        ))
+        )
+        page.addWidget(self.notice)
         body = QHBoxLayout()
         body.setSpacing(16)
         page.addLayout(body, 1)
@@ -225,6 +234,19 @@ class MainWindow(QMainWindow):
         self.config_button = QPushButton("Cambiar configuración…")
         self.config_button.clicked.connect(self.choose_config)
         controls.addWidget(self.config_button)
+        controls.addSpacing(10)
+        controls.addWidget(label("04  Modelo de reconstrucción", "section"))
+        self.model_label = label("Pesos iniciales sin entrenar", "muted", True)
+        controls.addWidget(self.model_label)
+        self.model_button = QPushButton("Cargar modelo entrenado…")
+        self.model_button.clicked.connect(self.choose_checkpoint)
+        controls.addWidget(self.model_button)
+        self.initial_button = QPushButton("Usar pesos iniciales")
+        self.initial_button.clicked.connect(self.use_initial_weights)
+        controls.addWidget(self.initial_button)
+        self.training_button = QPushButton("Entrenar modelo…")
+        self.training_button.clicked.connect(self.open_training)
+        controls.addWidget(self.training_button)
         controls.addStretch()
         settings_scroll = QScrollArea()
         settings_scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -384,6 +406,49 @@ class MainWindow(QMainWindow):
             self.config = config
             self._parameters_changed()
 
+    def set_checkpoint(self, path):
+        if self.busy:
+            return
+        from .checkpoints import load_checkpoint
+        model, info = load_checkpoint(Path(path))
+        self.config = model.config
+        self.checkpoint_path = Path(path).resolve()
+        self.model_info = info
+        self.model_label.setText(f"Modelo entrenado · época {info['epoch']}\n{info['scope']}")
+        self.model_label.setToolTip(str(self.checkpoint_path))
+        self.notice.setText(f"Modelo entrenado: {info['scope']}. Las conclusiones experimentales requieren la evaluación posterior.")
+        self.panels[1].layout().itemAt(1).widget().setText("Referencia · modelo entrenado")
+        self.panels[2].layout().itemAt(1).widget().setText("Salida del receptor · modelo entrenado")
+        self.config_button.setEnabled(False)
+        self.seed_input.setToolTip("Semilla del canal. Los pesos del modelo entrenado permanecen fijos.")
+        self._parameters_changed()
+
+    def choose_checkpoint(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Seleccionar modelo entrenado", str(ROOT / "modelos"), "Modelo PyTorch (*.pt)")
+        if path:
+            try:
+                self.set_checkpoint(path)
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+                QMessageBox.warning(self, "Modelo no válido", str(exc))
+
+    def use_initial_weights(self):
+        if self.busy:
+            return
+        self.checkpoint_path = None
+        self.model_info = None
+        self.config = ModelConfig.from_json(self.config_path)
+        self.model_label.setText("Pesos iniciales sin entrenar")
+        self.config_button.setEnabled(True)
+        self.notice.setText("Modelo sin entrenar: las reconstrucciones muestran el flujo del sistema. La calidad se evaluará después del entrenamiento.")
+        self.panels[1].layout().itemAt(1).widget().setText("Referencia · pesos iniciales")
+        self.panels[2].layout().itemAt(1).widget().setText("Salida del receptor · pesos iniciales")
+        self._parameters_changed()
+
+    def open_training(self):
+        from .training_gui import TrainingDialog
+        dialog = TrainingDialog(self)
+        dialog.exec()
+
     def _validate_seed(self):
         text = self.seed_input.text().strip()
         if not text.isascii() or not text.isdecimal() or not 0 <= int(text) <= 2**32 - 1:
@@ -396,7 +461,8 @@ class MainWindow(QMainWindow):
         try:
             seed = self._validate_seed()
             # Vuelve a leer el archivo: evita mostrar una configuración desactualizada.
-            self.config = ModelConfig.from_json(self.config_path)
+            if self.checkpoint_path is None:
+                self.config = ModelConfig.from_json(self.config_path)
             self._parameters_changed()
             self.output_root.mkdir(parents=True, exist_ok=True)
         except (OSError, ValueError, TypeError) as exc:
@@ -406,13 +472,18 @@ class MainWindow(QMainWindow):
         python = Path(sys.executable)
         if sys.platform == "win32":
             python = python.with_name("python.exe")  # Salida capturable aunque la GUI use pythonw.exe.
-        arguments = [str(ROOT / "demo.py"), "--config", str(self.config_path),
+        arguments = [str(ROOT / "demo.py"),
                      "--tasa-perdida", str(self.loss_spin.value() / 100), "--semilla", str(seed),
                      "--salida", str(self.run_output)]
+        if self.checkpoint_path is not None:
+            arguments += ["--checkpoint", str(self.checkpoint_path)]
+        else:
+            arguments += ["--config", str(self.config_path)]
         if self.source is not None:
             arguments += ["--imagen", str(self.source)]
         self.log.clear()
-        self.log.appendPlainText("Iniciando el sistema CNN-JSCC…\nEl modelo utiliza pesos iniciales sin entrenar.\n")
+        status = "modelo entrenado" if self.checkpoint_path else "pesos iniciales sin entrenar"
+        self.log.appendPlainText(f"Iniciando el sistema CNN-JSCC con {status}.\n")
         self.cancelled = False
         if self.process is not None:
             self.process.deleteLater()
@@ -446,6 +517,7 @@ class MainWindow(QMainWindow):
 
     def _restore_controls(self):
         self.controls.setEnabled(True)
+        self.config_button.setEnabled(self.checkpoint_path is None)
         self.run_button.setEnabled(True)
         self.run_button.setText("Ejecutar simulación")
         self.cancel_button.setEnabled(False)
@@ -511,7 +583,8 @@ class MainWindow(QMainWindow):
         self.csv_button.setEnabled(True)
         self.progress.setValue(1)
         checks = len(report["verificaciones"])
-        self.status.setText(f"Simulación completada · {checks}/{checks} verificaciones correctas · pesos iniciales sin entrenar.")
+        status = "modelo entrenado" if report.get("entrenamiento_realizado") else "pesos iniciales sin entrenar"
+        self.status.setText(f"Simulación completada · {checks}/{checks} verificaciones correctas · {status}.")
         self.tabs.setCurrentIndex(0)
 
     def cancel_simulation(self):
