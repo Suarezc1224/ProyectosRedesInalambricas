@@ -75,13 +75,18 @@ class SpatialDecoder(nn.Module):
 
 
 class CNNJSCC(nn.Module):
-    """El forward conserva gradientes para el futuro entrenamiento del entregable 1.2."""
+    """CNN conjunta con el formato del piloto o la variante cuantizada."""
 
     def __init__(self, config: ModelConfig):
         super().__init__()
         self.config = config
-        self.encoder = PatchEncoder(config)
-        self.decoder = SpatialDecoder(config)
+        if config.detail:
+            from .detail import DetailEncoder, DetailDecoder
+            self.encoder = DetailEncoder(config)
+            self.decoder = DetailDecoder(config)
+        else:
+            self.encoder = PatchEncoder(config)
+            self.decoder = SpatialDecoder(config)
 
     def forward(self, images, received_mask=None):
         z = self.encoder(images)

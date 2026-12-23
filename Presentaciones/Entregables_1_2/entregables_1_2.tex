@@ -3,7 +3,9 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+% Mantener el porcentaje estándar de LaTeX también en modo matemático.
 \usepackage[spanish]{babel}
+\spanishplainpercent
 \usepackage{lmodern}
 \usepackage{booktabs,amsmath,graphicx,tikz}
 \usetikzlibrary{positioning,arrows.meta}
@@ -20,296 +22,303 @@
 \newcommand{\fuente}[1]{\par\vfill{\tiny\color{gray}Fuente: #1\par}}
 \graphicspath{{figuras/}}
 \title[Entregables 1.1 y 1.2]{Transmisión y reconstrucción de imágenes con CNN-JSCC}
-\subtitle{Explicación y resultados de los entregables 1.1 y 1.2}
-\author[S. Chunchi y E. Suárez]{Sebastian Patricio Chunchi Castillo\\Edgar Joel Suárez Jaigua}
-\date{7 de diciembre de 2026}
+\subtitle{Qué se hizo, para qué sirve y cómo funciona el programa}
+\author[S. Chunchi y E. Suárez]{\texorpdfstring{Sebastian Patricio Chunchi Castillo\\Edgar Joel Suárez Jaigua}{Sebastian Patricio Chunchi Castillo y Edgar Joel Suárez Jaigua}}
+\date{Entregables 1.1 y 1.2 y evolución del programa\\\small Evidencias hasta el 23 de diciembre de 2026}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\setbeamerfont{frametitle}{size=\large}
+
 \begin{document}
 \begin{frame}[plain]
 \titlepage
 \end{frame}
 
-\begin{frame}{Del prototipo funcional al modelo piloto entrenado}
-\begin{columns}[T]
-\column{.48\textwidth}
-\begin{block}{Entregable 1.1: construir el sistema}
-Implementar codificación por parches, paquetes espaciales, canal de borrado y reconstrucción.
-\end{block}
-\textbf{Resultado:} flujo completo verificable con pesos iniciales y una interfaz de escritorio.
-\column{.48\textwidth}
-\begin{block}{Entregable 1.2: aprender a reconstruir}
-Entrenar conjuntamente el codificador y el decodificador, primero sin pérdidas y después con borrados.
-\end{block}
-\textbf{Resultado:} modelo piloto COCO, pesos seleccionados y registros de 30 épocas.
+% Propósito
+\begin{frame}{Qué se hizo y para qué sirve}
+\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{p{.18\textwidth}p{.35\textwidth}p{.35\textwidth}}\toprule
+Etapa & Qué se hizo & Para qué\\\midrule
+1.1 Prototipo & CNN, paquetes espaciales y canal PEC & Controlar de dónde procede cada paquete perdido\\
+1.2 Piloto & Entrenamiento del codificador y decodificador & Aprender a reconstruir con recepción completa y parcial\\
+Versión actual & Validación 1.3 y modelo Detalle & Comprobar el flujo y mejorar la reconstrucción\\
+\bottomrule\end{tabular}\par\medskip\textbf{Propósito:} comparar dónde se pierde información, manteniendo igual número de paquetes borrados.
+\fuente{Informes 1.1, 1.2 y 1.3; MODELO\_DETALLE.md.}
+\note{Abrir explicando que el proyecto tiene dos planos: que el sistema funcione y qué calidad consigue. El prototipo resolvió el primero y el entrenamiento permitió mejorar el segundo. Los resultados originales de 1.2 siguen identificados como Piloto 1.2. La pregunta es si igual cantidad de información perdida tiene efectos distintos en objeto, fondo y toda la imagen. La comparación por regiones sigue pendiente.}
+\end{frame}
+
+% Prototipo 1.1
+\begin{frame}{Una simulación recorre ocho etapas}
+
+\begin{center}\begin{tikzpicture}[>=Stealth,box/.style={draw=azul,fill=azul!4,align=center,text width=27mm,minimum height=13mm,font=\small},node distance=7mm]
+\node[box] (a) {1. Preparar\\imagen RGB};
+\node[box,right=of a] (b) {2. Separar\\parches};
+\node[box,right=of b] (c) {3. Codificar\\con la CNN};
+\node[box,right=of c] (d) {4. Formar\\paquetes};
+\node[box,below=9mm of d] (e) {5. Borrar $K$\\paquetes};
+\node[box,left=of e] (f) {6. Recibir\\y crear máscara};
+\node[box,left=of f] (g) {7. Decodificar\\con la CNN};
+\node[box,left=of g] (h) {8. Mostrar\\y guardar};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g,g/h} \draw[->,thick] (\x)--(\y);
+\end{tikzpicture}\end{center}
+\textbf{Referencia:} los mismos latentes también producen una reconstrucción sin borrados.
+
+\fuente{demo.py; cnn\_jscc/pipeline.py.}
+\note{Recorrer el esquema en el sentido de las flechas. Todo ocurre en software. No hay transmisión por antenas ni interfaz de red. La referencia sin pérdidas usa el mismo modelo que la condición con pérdidas.}
+\end{frame}
+
+% Prototipo 1.1
+\begin{frame}{La imagen se prepara y se divide en 256 parches}
+\begin{columns}[T]\column{.54\textwidth}\begin{itemize}
+\item Corregir orientación EXIF y convertir a RGB.
+\item Redimensionar a 256 por 256 píxeles.
+\item Normalizar valores a [0,1].
+\item Separar parches de 16 por 16 sin solaparlos.
+\end{itemize}\column{.42\textwidth}
+\centering\begin{tikzpicture}[scale=.25]
+\fill[verde!10] (0,0) rectangle (16,16);
+\draw[step=1,gray!60] (0,0) grid (16,16);
+\fill[verde] (3,13) rectangle (4,14);
+\draw[azul,thick] (0,0) rectangle (16,16);
+\end{tikzpicture}\par
+$16\times16=256$ posiciones\par
+Un parche corresponde a un paquete.
 \end{columns}
-\fuente{Informes técnicos de los entregables 1.1 y 1.2, secciones 1.}
+\fuente{Informe 1.1, sección 3.1; model.py.}
+\note{La cuadrícula del dibujo representa la imagen, no una máscara semántica. Redimensionar una foto rectangular a cuadrado puede cambiar su proporción. Las comparaciones usan siempre la entrada procesada de 256 por 256.}
 \end{frame}
 
-\begin{frame}{La pregunta del proyecto es espacial}
-\begin{block}{Pregunta de investigación}
-¿Cómo cambia la calidad de reconstrucción y la conservación semántica cuando las pérdidas afectan regiones de objeto, fondo o toda la imagen?
-\end{block}
-\begin{itemize}
-\item Cada paquete conserva una relación explícita con su región de origen.
-\item La comparación futura mantendrá igual cantidad de paquetes perdidos entre escenarios.
-\item Estos dos entregables aportan la infraestructura y el modelo piloto necesarios para esa evaluación.
-\end{itemize}
-\alert{La comparación objeto/fondo y las métricas de detección todavía están pendientes.}
-\fuente{Informe 1.1, secciones 2 y 6. Informe 1.2, sección 8.}
-\end{frame}
-
-\begin{frame}{El prototipo conserva el origen espacial de cada paquete}
-\centering
-\begin{tikzpicture}[node distance=5mm,box/.style={draw=azul,rounded corners,align=center,font=\small,minimum height=15mm,text width=21mm},>=Stealth]
-\node[box] (a) {Imagen RGB\\$256\times256$};
-\node[box,right=of a] (b) {256 parches\\$16\times16$};
-\node[box,right=of b] (c) {CNN\\codificadora};
-\node[box,right=of c] (d) {Paquetes\\$D=64$};
-\node[box,right=of d] (e) {Canal PEC\\borra $K$};
-\foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[->,thick] (\x)--(\y);
-\node[box,below=10mm of e] (f) {Receptor\\ceros + máscara};
-\node[box,left=of f] (g) {CNN\\decodificadora};
-\node[box,left=of g] (h) {Imagen\\reconstruida};
-\draw[->,thick] (e)--(f); \draw[->,thick] (f)--(g); \draw[->,thick] (g)--(h);
-\end{tikzpicture}
-\par\medskip\raggedright
-\textbf{JSCC:} codificación conjunta de fuente y canal.\quad
-\textbf{PEC:} canal de borrado de paquetes simulado.
-\fuente{Informe 1.1, sección 3. No se utiliza una interfaz de red física.}
-\end{frame}
-
-\begin{frame}{La CNN codifica cada parche de forma independiente}
-\begin{columns}[T]
-\column{.57\textwidth}
-\centering
-\begin{tabular}{ll}
-\toprule
-Operación & Salida por parche\\
-\midrule
+% Arquitectura
+\begin{frame}{El codificador del piloto genera 64 valores por parche}
+\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{p{.58\textwidth}l}\toprule
+Capa del codificador & Salida por parche\\\midrule
 Entrada RGB & $3\times16\times16$\\
-Conv. $3\to16$ + ReLU & $16\times8\times8$\\
-Conv. $16\to32$ + ReLU & $32\times4\times4$\\
-Aplanado + lineal & $512\to64$\\
-Normalización de potencia & 64 valores\\
-\bottomrule
-\end{tabular}
-\column{.39\textwidth}
-\textbf{Pesos compartidos}\par
-La misma red procesa todos los parches, sin mezclar su información antes de paquetizar.
-\medskip\par
-\textbf{124\,963 parámetros}\par
-Total entrenable del codificador y el decodificador.
-\end{columns}
-\fuente{Informe 1.1, secciones 3.2 y 4.}
+Conv. $3\to16$, núcleo 3, paso 2 + ReLU & $16\times8\times8$\\
+Conv. $16\to32$, núcleo 3, paso 2 + ReLU & $32\times4\times4$\\
+Aplanado y capa lineal & $512\to64$\\
+Normalización de potencia por vector & 64 valores float32\\
+\bottomrule\end{tabular}\par\medskip Los mismos filtros procesan todos los parches. No hay mezcla entre parches antes de crear sus paquetes.\par\medskip\textbf{Por qué una CNN:} aprende patrones locales y comparte filtros. La arquitectura define las capas; el entrenamiento ajusta sus pesos.
+\fuente{cnn\_jscc/model.py, PatchEncoder.}
+\note{Los canales son mapas de características, no categorías de objetos. ReLU introduce una transformación no lineal. El vector de 64 números es una representación aprendida y no tiene etiquetas interpretables por componente. En model.py se programan las capas. Instanciar la clase crea parámetros iniciales; entrenar aprende sus valores. Son 124 963 parámetros entre codificador y decodificador.}
 \end{frame}
 
-\begin{frame}{El canal elimina exactamente la cantidad solicitada}
-\[
-N=256,\qquad K=\lfloor Np+0{,}5\rfloor,\qquad p_{\mathrm{efectiva}}=\frac{K}{N}
-\]
-\begin{columns}[T]
-\column{.48\textwidth}
-\textbf{Paquete espacial}
+% Arquitectura
+\begin{frame}{El decodificador del piloto recupera la resolución RGB}
+\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{p{.59\textwidth}l}\toprule
+Operación & Resolución espacial\\\midrule
+Cuadrícula de 64 latentes + 1 máscara & $16\times16$\\
+Conv. $1\times1$ de 65 a 64 y conv. $3\times3$ & $16\times16$\\
+Conv. transpuesta, 32 canales + ReLU & $32\times32$\\
+Conv. transpuesta, 16 canales + ReLU & $64\times64$\\
+Conv. transpuesta, 16 canales + ReLU & $128\times128$\\
+Conv. transpuesta, 3 canales + Sigmoid & $256\times256$\\
+\bottomrule\end{tabular}\par\medskip El piloto suma 124\,963 parámetros. El decodificador combina posiciones, por lo que un borrado puede afectar regiones vecinas.
+\fuente{cnn\_jscc/model.py, SpatialDecoder.}
+\note{Las convoluciones transpuestas aumentan la resolución mediante filtros aprendidos. La salida Sigmoid limita valores a [0,1]. La región de origen de un paquete es local, pero su influencia en la salida no queda confinada a ese parche.}
+\end{frame}
+
+% Canal y recepción
+\begin{frame}{El canal borra K paquetes y el receptor los localiza}
+\begin{columns}[T]\column{.51\textwidth}\[K=\lfloor256p+0{,}5\rfloor\]\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{rrr}\toprule
+Pérdida & Borrados & Recibidos\\\midrule
+0\,\% & 0 & 256\\
+10\,\% & 26 & 230\\
+25\,\% & 64 & 192\\
+\bottomrule\end{tabular}\par\medskip\small Cada paquete piloto lleva 64 float32: 256 bytes de carga útil y 12 bytes de cabecera lógica.\column{.45\textwidth}\centering\includegraphics[height=.31\textheight]{mascara.png}\par\small Blanco: recibido. Negro: perdido.\par\medskip\raggedright ID = fila $\times16$ + columna. El receptor coloca ceros en los ausentes y entrega una máscara a la CNN.\end{columns}\medskip\small El PEC elige sin reemplazo y conserva intactos los recibidos. La semilla reproduce los ID borrados. La tasa efectiva es $K/256$.
+\fuente{channel.py; packets.py; Informe 1.1; máscara de validación.}
+\note{PEC significa canal de borrado de paquetes. A diferencia de ruido sobre valores, un paquete está completo o ausente. No se simulan radio, AWGN o Rayleigh. El 10 por ciento se redondea a 26 paquetes. El ID permite reconstruir el orden espacial; la máscara evita confundir un dato cero con un paquete ausente. Es simulación de borrado, sin enlace físico. El decodificador mezcla contexto entre posiciones.}
+\end{frame}
+
+% Resultados 1.1
+\begin{frame}{Los pesos iniciales verifican el flujo del prototipo}
+\begin{center}\includegraphics[width=.97\textwidth,height=.47\textheight,keepaspectratio]{prototipo.png}\end{center}\textbf{Por qué aparece una salida uniforme:} la red todavía no aprendió a representar ni reconstruir la entrada.\par\medskip El entregable 1.1 verificó forma, rango, paquetes y borrados. Registró 17 pruebas del algoritmo y después 23 al incorporar la interfaz.
+\fuente{Informe 1.1, secciones 4 y 7; demo original.}
+\note{Explicar que sin pérdidas no significa copia perfecta. Con pesos iniciales llegan todos los datos latentes, pero su codificación y decodificación todavía no son útiles. Esta opción sirve de control para mostrar el efecto del aprendizaje.}
+\end{frame}
+
+% Entrenamiento 1.2
+\begin{frame}{Los datos se separan antes de ajustar el modelo}
+\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{lrlp{.32\textwidth}}\toprule
+Partición & Imágenes & COCO oficial & Uso\\\midrule
+Entrenamiento & 256 & train2017 & Actualizar pesos\\
+Validación interna & 64 & train2017 & Seleccionar el modelo\\
+Prueba reservada & 32 & val2017 & Evaluación posterior\\
+\bottomrule\end{tabular}\par\begin{itemize}
+\item Selección reproducible con semilla 2026 y sin solapamiento.
+\item Manifiesto con ID, licencia, ruta y huella de integridad.
+\item Mismo preprocesamiento RGB, sin aumento de datos.
+\end{itemize}\textbf{Las 32 imágenes de prueba permanecen reservadas.}
+\fuente{Informe 1.2, sección 2; datos/coco\_piloto/manifiesto.json.}
+\note{Las particiones internas no representan las particiones oficiales completas. Entrenamiento y validación provienen de muestras diferentes de train2017. La validación ayuda a elegir pesos, por eso no es una prueba final independiente.}
+\end{frame}
+
+% Entrenamiento 1.2
+\begin{frame}{Un lote recorre codificación, error y actualización}
+
+\begin{center}\begin{tikzpicture}[>=Stealth,node distance=7mm,box/.style={draw=azul,align=center,font=\small,text width=25mm,minimum height=14mm}]
+\node[box] (a) {8 imágenes\\de entrenamiento};
+\node[box,right=of a] (b) {Codificador\\y máscara PEC};
+\node[box,right=of b] (c) {Decodificador\\reconstruye};
+\node[box,right=of c] (d) {Comparar con\\la entrada};
+\foreach \x/\y in {a/b,b/c,c/d} \draw[->,thick] (\x)--(\y);
+\node[below=13mm of b,align=center] (e) {Retropropagación y Adam actualizan ambas redes};
+\draw[->,thick,verde] (d.south) -- ++(0,-8mm) -| (e.east);
+\draw[->,thick,verde] (e.north) -- (b.south);
+\end{tikzpicture}\end{center}
+\textbf{Un paso} actualiza los pesos con un lote.\par\medskip
+\textbf{Una época} recorre las 256 imágenes: $256/8=32$ pasos.
+
+\fuente{cnn\_jscc/training.py, bucle de entrenamiento.}
+\note{La imagen original también llega al cálculo de error como referencia. La serialización de paquetes a disco queda fuera del grafo de gradientes. Durante el aprendizaje el borrado se representa por una máscara multiplicada por los latentes.}
+\end{frame}
+
+% Entrenamiento 1.2
+\begin{frame}{El piloto aprende en dos etapas}
+\begin{columns}[T]\column{.48\textwidth}\begin{block}{1. Recepción completa}\textbf{10 épocas}\end{block}\begin{itemize}
+\item Todos los paquetes disponibles.
+\item Adam con tasa 0,001.
+\item Aprender la reconstrucción básica.
+\end{itemize}\column{.48\textwidth}\begin{block}{2. Borrados aleatorios}\textbf{20 épocas}\end{block}\begin{itemize}
+\item Tasa por imagen entre 0 y 30\,\%.
+\item Adam con tasa 0,0005.
+\item Ajustarse a información ausente.
+\end{itemize}\end{columns}\medskip La segunda etapa recupera el mejor estado sin pérdidas y su optimizador. Total: $30\times32=960$ actualizaciones.\par\medskip\textbf{Objetivo MSE:} promediar diferencias cuadráticas entre entrada y reconstrucción. Un valor menor indica menor error de píxeles.
+\fuente{Informe 1.2, sección 3; resumen\_entrenamiento.json.}
+\note{No confundir las dos etapas con dos modelos finales independientes: se realiza un aprendizaje progresivo, conservando estados intermedios. Las máscaras varían durante entrenamiento. La semilla permite reproducibilidad de la ejecución. Adam actualiza ambas redes por retropropagación. La función MSE es la suma de diferencias cuadráticas dividida entre el número de valores comparados. No es un porcentaje de similitud.}
+\end{frame}
+
+% Entrenamiento 1.2
+\begin{frame}{La validación seleccionó los pesos de la época 29}
 \begin{itemize}
-\item ID = fila $\times16$ + columna.
-\item Carga útil: 64 valores float32, 256 bytes.
-\item Cabecera lógica: ID, fila y columna, 12 bytes.
-\end{itemize}
-\column{.48\textwidth}
-\textbf{Ejemplo: $p=25\,\%$}
-\begin{itemize}
-\item 64 paquetes eliminados sin reemplazo.
-\item 192 paquetes recibidos intactos.
-\item 16\,384 bytes de carga útil perdidos.
-\end{itemize}
-\end{columns}
-\medskip
-El canal no añade ruido ni modifica los valores de los paquetes recibidos.
-\fuente{Informe 1.1, sección 3.3. Los conteos describen la configuración del canal.}
+\item Después de cada época se evalúan las mismas 64 imágenes.
+\item Se calculan MSE sin pérdidas y con 25\,\% de pérdidas.
+\item Las máscaras de validación son fijas, con semilla derivada 2029.
+\item Durante validación no se actualizan los pesos.
+\end{itemize}\[C=\frac{\mathrm{MSE}_{0\,\%}+\mathrm{MSE}_{25\,\%}}{2}\]\textbf{Selección:} menor $C$ entre épocas de la segunda etapa. La época 29 superó a la 30 según ese criterio.
+\fuente{Informe 1.2, sección 4; training.py.}
+\note{La última época no es necesariamente la mejor. Las máscaras fijas evitan que una época gane solo por un borrado de validación más favorable. El archivo seleccionado puede diferir de ultimo\_estado.pt.}
 \end{frame}
 
-\begin{frame}{El receptor distingue un paquete ausente de un cero válido}
-\begin{itemize}
-\item Reubica cada paquete por su ID y valida su cabecera y carga útil.
-\item Completa los latentes ausentes con ceros y crea una máscara binaria de recepción.
-\item El decodificador recibe $64+1$ canales sobre una cuadrícula de $16\times16$.
-\item Las convoluciones y cuatro etapas de convolución transpuesta reconstruyen RGB de $256\times256$, con salida en $[0,1]$.
-\end{itemize}
-\begin{block}{Implicación espacial}
-El paquete tiene un origen local, pero el decodificador combina posiciones vecinas. Su pérdida puede influir en regiones adicionales de la reconstrucción.
-\end{block}
-\fuente{Informe 1.1, sección 3.4.}
+% Resultados 1.2
+\begin{frame}{Las curvas muestran aprendizaje y adaptación al borrado}
+\begin{columns}[T]\column{.69\textwidth}\begin{center}\includegraphics[width=.97\textwidth,height=.57\textheight,keepaspectratio]{curva_entrenamiento.png}\end{center}\column{.28\textwidth}\small\textbf{Cómo leerla}\begin{itemize}
+\item Horizontal: época.
+\item Vertical: MSE, menor es mejor.
+\item Verde: entrenamiento.
+\item Azul: validación al 0\,\%.
+\item Naranja: validación al 25\,\%.
+\item Línea vertical: inicio de borrados.
+\end{itemize}\end{columns}\medskip\small El cambio de condición explica el repunte inicial de entrenamiento. Ejecución histórica: unos 282 segundos en CPU, con 4 hilos.
+\fuente{Historial del piloto; curva\_entrenamiento.png.}
+\note{Al inicio se aprende rápidamente. En la segunda fase aumenta la dificultad por los borrados. Entrenamiento y validación tienen condiciones distintas, así que no debe deducirse sobreajuste solo por su separación. Las curvas disminuyen, pero no son porcentajes de similitud.}
 \end{frame}
 
-\begin{frame}{El entregable 1.1 verificó el funcionamiento completo}
-\centering
-\begin{tabular}{lrrrr}
-\toprule
-Demostración & $N$ & $K$ & Recibidos & Tasa efectiva\\
-\midrule
-Patrón sintético & 256 & 64 & 192 & $25\,\%$\\
-Imagen de archivo & 256 & 26 & 230 & $10{,}15625\,\%$\\
-\bottomrule
-\end{tabular}
-\medskip
-\begin{itemize}
-\item 6 de 6 controles del flujo correctos en cada demostración.
-\item 17 pruebas del algoritmo correctas.
-\item Al incorporar la interfaz: 23 pruebas correctas en total.
-\end{itemize}
-\alert{Los pesos de este entregable estaban sin entrenar. Las salidas validaban forma y rango, sin demostrar fidelidad visual.}
-\fuente{Informe 1.1, secciones 4 y 7.}
-\end{frame}
-
-\begin{frame}{Antes del entrenamiento, la reconstrucción es casi uniforme}
-\centering
-\includegraphics[width=.94\textwidth,height=.65\textheight,keepaspectratio]{prototipo.png}
-\par\smallskip\small
-Demostración sintética con pesos iniciales, $p=25\,\%$ y semilla 2026.
-\fuente{Informe 1.1 y evidencia de la demostración del prototipo.}
-\end{frame}
-
-\begin{frame}{El piloto separó las imágenes de ajuste, selección y prueba}
-\centering
-\begin{tabular}{lrll}
-\toprule
-Partición interna & Imágenes & Origen COCO 2017 & Propósito\\
-\midrule
-Entrenamiento & 256 & train2017 & Ajustar pesos\\
-Validación & 64 & train2017 & Seleccionar época\\
-Prueba reservada & 32 & val2017 & Evaluación futura\\
-\bottomrule
-\end{tabular}
-\medskip
-\begin{itemize}
-\item Muestreo reproducible con semilla 2026, sin solapamiento entre particiones.
-\item Manifiesto con IDs, procedencia, licencias y huellas SHA-256.
-\item Preprocesamiento RGB, redimensionamiento bicúbico y escala $[0,1]$, sin aumento de datos.
-\end{itemize}
-\textbf{Las 32 imágenes de prueba no participaron en el entrenamiento ni en la selección.}
-\fuente{Informe 1.2, sección 2 y manifiesto del piloto.}
-\end{frame}
-
-\begin{frame}{El entrenamiento aprende primero sin pérdidas y luego con borrados}
-\begin{columns}[T]
-\column{.48\textwidth}
-\begin{block}{Etapa 1: 10 épocas}
-Sin pérdidas de paquetes.\\[2mm]
-Tasa de aprendizaje: $10^{-3}$.
-\end{block}
-La etapa siguiente recupera el mejor estado de esta fase y su optimizador.
-\column{.48\textwidth}
-\begin{block}{Etapa 2: 20 épocas}
-Tasa de borrado por imagen: $p\sim U(0,0{,}30)$.\\[2mm]
-Tasa de aprendizaje: $5\times10^{-4}$.
-\end{block}
-Selección por MSE promedio de validación con $0\,\%$ y $25\,\%$ de pérdidas.
-\end{columns}
-\medskip
-\textbf{Configuración común:} Adam, lote de 8 y pérdida MSE RGB.
-\[
-\mathcal{L}_{\mathrm{MSE}}=\frac{1}{BCHW}\sum_{b,c,h,w}(x_{bchw}-\hat{x}_{bchw})^2
-\]
-\fuente{Informe 1.2, sección 3. Máscaras de validación fijas, semilla derivada 2029.}
-\end{frame}
-
-\begin{frame}{Las 30 épocas completaron 960 pasos de optimización}
-\centering
-\includegraphics[width=.94\textwidth,height=.66\textheight,keepaspectratio]{curva_entrenamiento.png}
-\par\smallskip\small
-Ejecución en CPU con 4 hilos: aproximadamente 282 segundos. Mejor época seleccionada: 29.
-\fuente{Historial y resumen de entrenamiento del entregable 1.2.}
-\end{frame}
-
-\begin{frame}{El MSE promedio de validación disminuyó un 84,52\,\%}
-\centering
-\begin{tabular}{lrr}
-\toprule
-Condición de validación & Pesos iniciales & Época 29\\
-\midrule
+% Resultados 1.2
+\begin{frame}{El piloto redujo el MSE promedio un 84,52\,\%}
+\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{lrr}\toprule
+Validación interna & Inicial & Época 29\\\midrule
 Sin pérdidas & 0,07968376 & 0,01114830\\
-Con $25\,\%$ de pérdidas & 0,07968416 & 0,01351989\\
-\textbf{Promedio de selección} & \textbf{0,07968396} & \textbf{0,01233410}\\
-\bottomrule
-\end{tabular}
-\medskip
-\[
-100\left(1-\frac{0{,}01233410}{0{,}07968396}\right)\approx84{,}52\,\%
-\]
-\raggedright
-La reducción corresponde al error de reconstrucción en las 64 imágenes de validación interna. La conservación semántica requiere una evaluación específica.
-\fuente{Resumen de entrenamiento, valores iniciales y del modelo seleccionado.}
+Con 25\,\% de pérdidas & 0,07968416 & 0,01351989\\
+\textbf{Promedio} & \textbf{0,07968396} & \textbf{0,01233410}\\
+\bottomrule\end{tabular}\par\medskip\[100\left(1-\frac{0{,}01233410}{0{,}07968396}\right)\approx84{,}52\,\%\]\textbf{Alcance:} reducción del error en validación del piloto. No equivale a un porcentaje de mejora perceptual o semántica.
+\fuente{modelos/entregable\_1\_2/resumen\_entrenamiento.json.}
+\note{Estos valores pertenecen al entrenamiento original del 7 de diciembre y permanecen como resultado histórico del entregable 1.2. El modelo recupera estructura, aunque produce borrosidad y pierde detalles finos.}
 \end{frame}
 
-\begin{frame}{El modelo entrenado recupera estructura, con detalle fino limitado}
-\centering
-\includegraphics[width=.94\textwidth,height=.64\textheight,keepaspectratio]{validacion.png}
-\par\smallskip\small
-COCO ID 377583, primera imagen de validación interna. Mismos pesos y latentes en ambas condiciones. Se observa borrosidad en la reconstrucción.
-\fuente{Informe 1.2, sección 4 y demostración de validación. Ejemplo cualitativo, fuera de prueba.}
-\end{frame}
-
-\begin{frame}{El entregable 1.2 incluye pesos, registros y controles de carga}
+% Resultados 1.2
+\begin{frame}{El piloto permite separar dos fuentes de deterioro}
 \begin{columns}[T]
-\column{.48\textwidth}
-\textbf{Archivos entregados}
-\begin{itemize}
-\item Modelo conjunto seleccionado y pesos separados de ambas redes.
-\item Mejor modelo sin pérdidas y último estado de entrenamiento.
-\item Historial de 30 épocas, configuración, manifiesto y máscaras de validación.
-\end{itemize}
-\column{.48\textwidth}
-\textbf{Verificación e interfaz}
-\begin{itemize}
-\item 32 pruebas automáticas correctas en la suite ampliada.
-\item MSE recalculado desde el modelo, coincidente con tolerancia $10^{-8}$.
-\item Carga del modelo entrenado y panel de entrenamiento en la aplicación.
-\end{itemize}
-\end{columns}
-\medskip
-Los conteos de 17, 23 y 32 corresponden a ampliaciones sucesivas de las pruebas, sin sumarlos entre sí.
-\fuente{Informe 1.2, secciones 5--7.}
+\column{.32\textwidth}\centering\textbf{Entrada procesada}\par\medskip
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{entrada_piloto.png}
+\column{.32\textwidth}\centering\textbf{Piloto sin pérdidas}\par\medskip
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{piloto_sin.png}
+\column{.32\textwidth}\centering\textbf{Piloto con 25\,\%}\par\medskip
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{piloto_con.png}
+\end{columns}\medskip\textbf{Original frente a sin pérdidas:} efecto de la representación y reconstrucción.\par\medskip\textbf{Sin pérdidas frente a con pérdidas:} efecto adicional del borrado, con pesos fijos.
+\fuente{Demo original de validación 1.2. COCO 377583, CC BY-NC 2.0 según manifiesto.}
+\note{Ejemplo COCO 377583, primera imagen de validación interna. El redimensionamiento ya ocurrió en la primera imagen. En ambas reconstrucciones se usa el mismo modelo; sin pérdidas se refiere a paquetes recibidos y no garantiza igualdad con la original.}
 \end{frame}
 
-\begin{frame}{El siguiente paso es evaluar el efecto de la ubicación de las pérdidas}
-\begin{columns}[T]
-\column{.48\textwidth}
-\textbf{Resultados disponibles}
-\begin{itemize}
-\item Prototipo con correspondencia paquete-región y borrado exacto.
-\item Modelo piloto entrenado que reduce el MSE de validación.
-\item Evidencias reproducibles de ejecución y selección del modelo.
-\end{itemize}
-\column{.48\textwidth}
-\textbf{Trabajo pendiente}
-\begin{itemize}
-\item Preparar máscaras y anotaciones para regiones objeto/fondo.
-\item Comparar escenarios espaciales con igual $K$ e imágenes elegibles comunes.
-\item Evaluar PSNR, SSIM, mAP y Recall, y realizar el análisis estadístico pareado.
-\end{itemize}
-\end{columns}
-\medskip
-\begin{block}{Alcance de la evidencia}
-El piloto respalda la implementación y el aprendizaje de reconstrucción. El estudio completo de conservación semántica sigue abierto.
-\end{block}
-\fuente{Informe 1.1, sección 6. Informe 1.2, sección 8.}
+% Versión actual
+\begin{frame}{Detalle cambia la representación, con 256 bytes por paquete}
+\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{p{.22\textwidth}p{.32\textwidth}p{.32\textwidth}}\toprule
+Componente & Piloto 1.2 & Detalle\\\midrule
+Codificación & Dos convoluciones y capa lineal por parche & Análisis convolucional local de bloques 4 por 4\\
+Representación & 64 valores float32 & 384 índices cuantizados, con 4 a 8 bits\\
+Carga útil & 256 bytes por paquete & 256 bytes por paquete\\
+Reconstrucción & Convoluciones transpuestas & Síntesis, PixelShuffle y CNN residual\\
+\bottomrule\end{tabular}\par\medskip Ambos mantienen 256 paquetes y la misma correspondencia espacial. Sus formatos requieren el decodificador correspondiente.
+\fuente{MODELO\_DETALLE.md; detail.py; bitstream.py.}
+\note{Más coeficientes no significa más bytes: Detalle asigna menos bits por índice y empaqueta realmente los valores en 2048 bits. La comparación conserva el presupuesto de carga útil. No se pueden intercambiar los paquetes de una variante con el decodificador de otra.}
 \end{frame}
 
-\appendix
-\begin{frame}{Fuentes y reproducción}
-\small
-\textbf{Documentación del repositorio}
-\begin{itemize}
-\item \texttt{Algoritmo/INFORME\_ENTREGABLE\_1\_1.md}
-\item \texttt{Algoritmo/INFORME\_ENTREGABLE\_1\_2.md}
-\item \texttt{Algoritmo/modelos/entregable\_1\_2/}\\
-Resumen, historial, configuración y pesos seleccionados.
-\item \texttt{Algoritmo/resultados/}\\
-Demostraciones, validación del modelo y pruebas de ingeniería.
-\end{itemize}
-\textbf{Datos originales}\par
-COCO 2017, según el manifiesto conservado en el proyecto.\\
-\url{https://cocodataset.org/#download}
-\medskip\par
-\textbf{Compilación:} ejecutar dos veces \texttt{pdflatex entregables\_1\_2.tex} desde esta carpeta, conservando la subcarpeta \texttt{figuras}.
+% Versión actual
+\begin{frame}{Detalle cambia la arquitectura y el entrenamiento}
+\begin{columns}[T]\column{.48\textwidth}\textbf{Arquitectura posterior}\begin{itemize}
+\item Bloques locales de 4 por 4 y base coseno/color YCoCg.
+\item 384 índices cuantizados por parche, empaquetados en 256 bytes.
+\item Estimación de medias ausentes, síntesis, CNN residual y PixelShuffle.
+\end{itemize}\column{.48\textwidth}\textbf{Entrenamiento propio}\begin{itemize}
+\item 8 épocas sin pérdidas y 10 con lotes mixtos, hasta 30\,\% de borrado.
+\item Adam, lote 8 y Smooth L1, beta 1/255.
+\item 576 pasos. Selección por MSE al 0\,\%: época 15.
+\end{itemize}\end{columns}\medskip\small Los mismos 256 train y 64 de validación; test reservado. El entrenamiento reduce un 11,15\,\% adicional el MSE sin pérdidas respecto a su propia inicialización.
+\fuente{modelos/detalle\_coco\_v1/resumen\_entrenamiento.json.}
+\note{No atribuir a Detalle las 30 épocas ni el criterio promedio del piloto. Se entrenaron 18 épocas. Frente a su propia inicialización, Detalle redujo el MSE sin pérdidas un 11,15 por ciento. La mejora frente al piloto combina arquitectura, representación y entrenamiento. La mejora frente al piloto combina arquitectura, representación e inicialización con entrenamiento. El cambio propio por aprendizaje es 11,15 por ciento; no atribuir toda la diferencia entre sistemas al entrenamiento. La red actual tiene registros distintos del piloto original.}
 \end{frame}
+
+% Versión actual
+\begin{frame}{La comparación usa las mismas imágenes y borrados}
+\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{rrrrrr}\toprule
+Pérdida & $K$ & PSNR piloto & PSNR Detalle & SSIM piloto & SSIM Detalle\\\midrule
+0\,\% & 0 & 20,25 & 38,41 & 0,4830 & 0,9768\\
+10\,\% & 26 & 19,94 & 27,96 & 0,4729 & 0,9166\\
+25\,\% & 64 & 19,34 & 24,16 & 0,4553 & 0,8307\\
+50\,\% & 128 & 17,84 & 20,63 & 0,4144 & 0,6827\\
+100\,\% & 256 & 10,55 & 11,41 & 0,2527 & 0,3336\\
+\bottomrule\end{tabular}\par\medskip\small Promedios por imagen sobre 64 imágenes de validación, con una realización por tasa e imagen. PSNR en dB.\par\medskip\small Al 0\,\%, las 64 imágenes mejoraron en ambas métricas. Con pérdida total, la salida es independiente de la escena.\par\medskip\small\textbf{Lectura:} PSNR mayor y SSIM más próximo a 1 indican mejor reconstrucción. Son promedios por imagen, no métricas de detección.
+\fuente{resultados/detalle\_v1/comparacion/resumen.json; MODELO\_DETALLE.md.}
+\note{Mantener los mismos IDs borrados en los dos modelos controla la dificultad del canal. Las tasas de 50 y 100 por ciento superan el máximo de entrenamiento. La comparación al 25 por ciento utiliza máscaras distintas de las fijas de selección del entrenamiento, de ahí pequeñas diferencias de MSE con el informe 1.2.}
+\end{frame}
+
+% Uso del programa
+\begin{frame}{Cómo cargar el modelo y comparar en la aplicación}
+\begin{columns}[T]\column{.63\textwidth}\begin{center}\includegraphics[width=.97\textwidth,height=.56\textheight,keepaspectratio]{interfaz_actual.png}\end{center}\column{.34\textwidth}\small\begin{itemize}
+\item Abrir abrir\_interfaz.cmd.
+\item Elegir Detalle o Piloto 1.2.
+\item Cargar imagen, tasa y semilla.
+\item Ejecutar y comparar original procesada, sin pérdidas y tras el canal.
+\item Abrir resultados o CSV para revisar evidencias.
+\end{itemize}\end{columns}\medskip\small El archivo .pt recupera configuración y pesos. Simular mantiene los pesos fijos. Para comparar modelos, conservar imagen, tasa y semilla.
+\fuente{gui.py; checkpoints.py; captura real Detalle. COCO 377583, CC BY-NC 2.0.}
+\note{Captura real guardada con Detalle, imagen COCO 377583, pérdida 25 por ciento y semilla 2026. Señalar entrada y parámetros a la izquierda, contadores arriba y pestañas Reconstrucción, Paquetes y Registro. La máscara es recepción. Usar la captura para guiar la demostración en vivo. La carga valida el formato, crea la arquitectura, asigna el state\_dict y activa evaluación. Cargar no reentrena. El panel Entrenar modelo inicia un proceso distinto. Cada ejecución guarda PNG, NPZ de paquetes, CSV de trazabilidad y JSON de parámetros. La GUI muestra controles e imágenes; las métricas de la diapositiva anterior proceden del comparador guardado, no de una tabla automática para cualquier foto.}
+\end{frame}
+
+% Continuidad
+\begin{frame}{Qué está comprobado y qué falta evaluar}
+\begin{columns}[T]\column{.48\textwidth}\textbf{Disponible y comprobado}\begin{itemize}
+\item Codificación, K exacto, recepción y reconstrucción.
+\item Pesos entrenados y resultados reproducibles.
+\item Validación 1.3: 320 casos conformes.
+\item Detalle: suite de 37 pruebas correctas.
+\end{itemize}\column{.48\textwidth}\textbf{Siguiente fase}\begin{itemize}
+\item Integrar etiquetas, cajas y máscaras semánticas.
+\item Comparar pérdidas en objeto, fondo y toda la imagen con igual K.
+\item Evaluar detección mediante mAP y Recall.
+\item Realizar repeticiones y análisis estadístico.
+\end{itemize}\end{columns}\medskip\small La máscara de recepción solo localiza paquetes ausentes. Las métricas de reconstrucción disponibles corresponden a validación interna.
+\fuente{Informes 1.1--1.3; MODELO\_DETALLE.md; registros de pruebas y comparación.}
+\note{No confundir el mapa blanco y negro del canal con una segmentación de objetos. El sistema actual aprende reconstrucción RGB sin etiquetas de clase. El estudio por regiones requiere correspondencia por ID entre imágenes, máscaras y anotaciones, manteniendo test reservado. Las 37 pruebas son una suite ampliada, no se suman a las 32 de la etapa anterior. Las métricas PSNR y SSIM ya existen para comparar los modelos, pero el estudio espacial y semántico completo sigue pendiente. Fuentes canónicas: informes 1.1, 1.2, 1.3 y MODELO\_DETALLE.md.}
+\end{frame}
+
 \end{document}

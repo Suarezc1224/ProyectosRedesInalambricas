@@ -1,0 +1,65 @@
+coco_id,split,n,k,objeto,fondo,mixto,invalido,k_maximo,comparable,motivo
+9408,val,256,64,5,176,11,64,5,0,"Se necesitan 64 paquetes en ambas regiones. Hay 5 de objeto y 176 de fondo. Para comparar, usa como máximo 1.95 % efectivo."
+16629,val,256,64,2,160,3,91,2,0,"Se necesitan 64 paquetes en ambas regiones. Hay 2 de objeto y 160 de fondo. Para comparar, usa como máximo 0.78 % efectivo."
+16735,val,256,64,4,216,4,32,4,0,"Se necesitan 64 paquetes en ambas regiones. Hay 4 de objeto y 216 de fondo. Para comparar, usa como máximo 1.56 % efectivo."
+22142,val,256,64,2,209,2,43,2,0,"Se necesitan 64 paquetes en ambas regiones. Hay 2 de objeto y 209 de fondo. Para comparar, usa como máximo 0.78 % efectivo."
+28924,val,256,64,16,207,7,26,16,0,"Se necesitan 64 paquetes en ambas regiones. Hay 16 de objeto y 207 de fondo. Para comparar, usa como máximo 6.25 % efectivo."
+30775,val,256,64,91,141,4,20,91,1,
+32907,val,256,64,17,196,8,35,17,0,"Se necesitan 64 paquetes en ambas regiones. Hay 17 de objeto y 196 de fondo. Para comparar, usa como máximo 6.64 % efectivo."
+44540,val,256,64,42,165,15,34,42,0,"Se necesitan 64 paquetes en ambas regiones. Hay 42 de objeto y 165 de fondo. Para comparar, usa como máximo 16.41 % efectivo."
+47008,val,256,64,93,127,15,21,93,1,
+68082,val,256,64,132,10,2,112,10,0,"Se necesitan 64 paquetes en ambas regiones. Hay 132 de objeto y 10 de fondo. Para comparar, usa como máximo 3.91 % efectivo."
+78137,val,256,64,15,220,4,17,15,0,"Se necesitan 64 paquetes en ambas regiones. Hay 15 de objeto y 220 de fondo. Para comparar, usa como máximo 5.86 % efectivo."
+95622,val,256,64,63,142,10,41,63,0,"Se necesitan 64 paquetes en ambas regiones. Hay 63 de objeto y 142 de fondo. Para comparar, usa como máximo 24.61 % efectivo."
+99073,val,256,64,0,245,0,11,0,0,"Se necesitan 64 paquetes en ambas regiones. Hay 0 de objeto y 245 de fondo. Para comparar, usa como máximo 0.00 % efectivo."
+109679,val,256,64,20,200,11,25,20,0,"Se necesitan 64 paquetes en ambas regiones. Hay 20 de objeto y 200 de fondo. Para comparar, usa como máximo 7.81 % efectivo."
+111406,val,256,64,18,196,10,32,18,0,"Se necesitan 64 paquetes en ambas regiones. Hay 18 de objeto y 196 de fondo. Para comparar, usa como máximo 7.03 % efectivo."
+125860,val,256,64,20,205,6,25,20,0,"Se necesitan 64 paquetes en ambas regiones. Hay 20 de objeto y 205 de fondo. Para comparar, usa como máximo 7.81 % efectivo."
+126638,val,256,64,76,107,16,57,76,1,
+133114,val,256,64,1,212,2,41,1,0,"Se necesitan 64 paquetes en ambas regiones. Hay 1 de objeto y 212 de fondo. Para comparar, usa como máximo 0.39 % efectivo."
+149890,val,256,64,1,233,6,16,1,0,"Se necesitan 64 paquetes en ambas regiones. Hay 1 de objeto y 233 de fondo. Para comparar, usa como máximo 0.39 % efectivo."
+195914,val,256,64,0,236,2,18,0,0,"Se necesitan 64 paquetes en ambas regiones. Hay 0 de objeto y 236 de fondo. Para comparar, usa como máximo 0.00 % efectivo."
+197407,val,256,64,56,87,27,86,56,0,"Se necesitan 64 paquetes en ambas regiones. Hay 56 de objeto y 87 de fondo. Para comparar, usa como máximo 21.88 % efectivo."
+210480,val,256,64,53,176,5,22,53,0,"Se necesitan 64 paquetes en ambas regiones. Hay 53 de objeto y 176 de fondo. Para comparar, usa como máximo 20.70 % efectivo."
+211526,val,256,64,247,0,1,8,0,0,"Se necesitan 64 paquetes en ambas regiones. Hay 247 de objeto y 0 de fondo. Para comparar, usa como máximo 0.00 % efectivo."
+217228,val,256,64,13,208,6,29,13,0,"Se necesitan 64 paquetes en ambas regiones. Hay 13 de objeto y 208 de fondo. Para comparar, usa como máximo 5.08 % efectivo."
+224149,val,256,64,51,122,4,79,51,0,"Se necesitan 64 paquetes en ambas regiones. Hay 51 de objeto y 122 de fondo. Para comparar, usa como máximo 19.92 % efectivo."
+228222,val,256,64,131,90,12,23,90,1,
+242885,val,256,64,126,79,0,51,79,1,
+251696,val,256,64,69,78,8,101,69,1,
+252391,val,256,64,40,0,0,216,0,0,"Se necesitan 64 paquetes en ambas regiones. Hay 40 de objeto y 0 de fondo. Para comparar, usa como máximo 0.00 % efectivo."
+257910,val,256,64,119,92,15,30,92,1,
+266273,val,256,64,76,135,13,32,76,1,
+280420,val,256,64,3,234,5,14,3,0,"Se necesitan 64 paquetes en ambas regiones. Hay 3 de objeto y 234 de fondo. Para comparar, usa como máximo 1.17 % efectivo."
+290889,val,256,64,60,143,6,47,60,0,"Se necesitan 64 paquetes en ambas regiones. Hay 60 de objeto y 143 de fondo. Para comparar, usa como máximo 23.44 % efectivo."
+292058,val,256,64,8,177,17,54,8,0,"Se necesitan 64 paquetes en ambas regiones. Hay 8 de objeto y 177 de fondo. Para comparar, usa como máximo 3.12 % efectivo."
+296353,val,256,64,152,55,13,36,55,0,"Se necesitan 64 paquetes en ambas regiones. Hay 152 de objeto y 55 de fondo. Para comparar, usa como máximo 21.48 % efectivo."
+301347,val,256,64,30,183,18,25,30,0,"Se necesitan 64 paquetes en ambas regiones. Hay 30 de objeto y 183 de fondo. Para comparar, usa como máximo 11.72 % efectivo."
+307426,val,256,64,82,117,9,48,82,1,
+321304,val,256,64,4,240,12,0,4,0,"Se necesitan 64 paquetes en ambas regiones. Hay 4 de objeto y 240 de fondo. Para comparar, usa como máximo 1.56 % efectivo."
+327572,val,256,64,77,60,5,114,60,0,"Se necesitan 64 paquetes en ambas regiones. Hay 77 de objeto y 60 de fondo. Para comparar, usa como máximo 23.44 % efectivo."
+329351,val,256,64,48,70,11,127,48,0,"Se necesitan 64 paquetes en ambas regiones. Hay 48 de objeto y 70 de fondo. Para comparar, usa como máximo 18.75 % efectivo."
+334958,val,256,64,1,248,1,6,1,0,"Se necesitan 64 paquetes en ambas regiones. Hay 1 de objeto y 248 de fondo. Para comparar, usa como máximo 0.39 % efectivo."
+335207,val,256,64,104,67,12,73,67,1,
+351159,val,256,64,79,108,33,36,79,1,
+352805,val,256,64,29,184,7,36,29,0,"Se necesitan 64 paquetes en ambas regiones. Hay 29 de objeto y 184 de fondo. Para comparar, usa como máximo 11.33 % efectivo."
+368116,val,256,64,0,228,6,22,0,0,"Se necesitan 64 paquetes en ambas regiones. Hay 0 de objeto y 228 de fondo. Para comparar, usa como máximo 0.00 % efectivo."
+377583,val,256,64,4,218,1,33,4,0,"Se necesitan 64 paquetes en ambas regiones. Hay 4 de objeto y 218 de fondo. Para comparar, usa como máximo 1.56 % efectivo."
+381037,val,256,64,115,84,5,52,84,1,
+385444,val,256,64,76,92,4,84,76,1,
+398622,val,256,64,57,165,11,23,57,0,"Se necesitan 64 paquetes en ambas regiones. Hay 57 de objeto y 165 de fondo. Para comparar, usa como máximo 22.27 % efectivo."
+401507,val,256,64,34,191,5,26,34,0,"Se necesitan 64 paquetes en ambas regiones. Hay 34 de objeto y 191 de fondo. Para comparar, usa como máximo 13.28 % efectivo."
+416279,val,256,64,0,239,5,12,0,0,"Se necesitan 64 paquetes en ambas regiones. Hay 0 de objeto y 239 de fondo. Para comparar, usa como máximo 0.00 % efectivo."
+416841,val,256,64,83,67,7,99,67,1,
+417528,val,256,64,80,139,8,29,80,1,
+437218,val,256,64,10,229,3,14,10,0,"Se necesitan 64 paquetes en ambas regiones. Hay 10 de objeto y 229 de fondo. Para comparar, usa como máximo 3.91 % efectivo."
+440000,val,256,64,2,246,1,7,2,0,"Se necesitan 64 paquetes en ambas regiones. Hay 2 de objeto y 246 de fondo. Para comparar, usa como máximo 0.78 % efectivo."
+458282,val,256,64,33,177,7,39,33,0,"Se necesitan 64 paquetes en ambas regiones. Hay 33 de objeto y 177 de fondo. Para comparar, usa como máximo 12.89 % efectivo."
+495996,val,256,64,204,8,2,42,8,0,"Se necesitan 64 paquetes en ambas regiones. Hay 204 de objeto y 8 de fondo. Para comparar, usa como máximo 3.12 % efectivo."
+519228,val,256,64,2,144,1,109,2,0,"Se necesitan 64 paquetes en ambas regiones. Hay 2 de objeto y 144 de fondo. Para comparar, usa como máximo 0.78 % efectivo."
+520546,val,256,64,5,185,5,61,5,0,"Se necesitan 64 paquetes en ambas regiones. Hay 5 de objeto y 185 de fondo. Para comparar, usa como máximo 1.95 % efectivo."
+521232,val,256,64,13,137,5,101,13,0,"Se necesitan 64 paquetes en ambas regiones. Hay 13 de objeto y 137 de fondo. Para comparar, usa como máximo 5.08 % efectivo."
+538006,val,256,64,49,50,2,155,49,0,"Se necesitan 64 paquetes en ambas regiones. Hay 49 de objeto y 50 de fondo. Para comparar, usa como máximo 19.14 % efectivo."
+541298,val,256,64,46,167,10,33,46,0,"Se necesitan 64 paquetes en ambas regiones. Hay 46 de objeto y 167 de fondo. Para comparar, usa como máximo 17.97 % efectivo."
+560242,val,256,64,79,86,6,85,79,1,
+572732,val,256,64,65,136,14,41,65,1,

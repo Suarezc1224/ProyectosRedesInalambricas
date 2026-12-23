@@ -1,0 +1,1067 @@
+# CONTEXTO COMPLETO DEL PROYECTO DE INVESTIGACIÓN
+
+## 1. IDENTIFICACIÓN DEL PROYECTO
+
+### Título aprobado
+
+**Impacto de las pérdidas de paquetes según su distribución espacial en la calidad de reconstrucción y conservación semántica de imágenes**
+
+### Área de investigación
+
+- Comunicaciones semánticas.
+- Codificación conjunta de fuente y canal (JSCC).
+- Redes neuronales convolucionales (CNN).
+- Transmisión de imágenes.
+- Pérdidas de paquetes.
+- Visión computacional.
+- Evaluación de calidad visual y conservación semántica.
+
+### Naturaleza del proyecto
+
+Investigación experimental y cuantitativa desarrollada mediante simulación computacional.
+
+El proyecto no requiere implementar un sistema inalámbrico físico.
+
+El propósito es determinar si la ubicación espacial de las pérdidas de paquetes influye en la calidad de reconstrucción y la conservación de información semántica, aun cuando se mantiene constante la cantidad de información perdida.
+
+---
+
+# 2. PROBLEMA DE INVESTIGACIÓN
+
+En los sistemas de comunicación semántica, la información visual puede transformarse en representaciones compactas mediante redes neuronales antes de transmitirse.
+
+Durante la transmisión, una parte de esa información puede perderse, lo que puede afectar la reconstrucción de la imagen y la capacidad de los algoritmos de visión computacional para reconocer objetos.
+
+Sin embargo, una misma tasa de pérdida no necesariamente produce la misma degradación.
+
+Por ejemplo, dos imágenes pueden perder el mismo número de paquetes, pero estos pueden corresponder a distintas regiones espaciales.
+
+Una distribución puede afectar principalmente al objeto de interés, otra al fondo y otra a diferentes posiciones aleatorias.
+
+Aunque la cantidad de información perdida sea equivalente, los resultados de reconstrucción y detección podrían ser diferentes.
+
+La investigación busca determinar si estas diferencias son relevantes y si las métricas tradicionales de reconstrucción permiten explicar la información semántica que se conserva.
+
+### Pregunta de investigación
+
+**¿Cómo influye la distribución espacial de las pérdidas de paquetes en la calidad de reconstrucción y conservación semántica de imágenes cuando se mantiene constante la tasa de pérdida?**
+
+### Pregunta complementaria
+
+¿En qué medida PSNR y SSIM permiten explicar la degradación del desempeño de detección de objetos provocada por diferentes distribuciones espaciales de pérdidas?
+
+### Hipótesis de trabajo propuesta
+
+La distribución espacial de las pérdidas de paquetes influye en la calidad de reconstrucción y la conservación de información semántica, incluso cuando la tasa de pérdida permanece constante.
+
+No se asumirá anticipadamente que las pérdidas sobre los objetos siempre producirán resultados peores que las pérdidas sobre el fondo.
+
+Esta relación deberá comprobarse experimentalmente.
+
+---
+
+# 3. OBJETIVOS DE LA INVESTIGACIÓN
+
+## 3.1. Objetivo general
+
+**Evaluar** el impacto de las pérdidas de paquetes según su distribución espacial en la calidad de reconstrucción y conservación de información semántica de imágenes, mediante un sistema de comunicación semántica simulado, manteniendo constante la tasa de pérdida y las demás condiciones de transmisión.
+
+## 3.2. Objetivos específicos
+
+### Objetivo específico 1
+
+**Implementar** un sistema de comunicación semántica de imágenes basado en redes neuronales convolucionales (CNN) y codificación conjunta de fuente y canal (JSCC), mediante una arquitectura de transmisión y reconstrucción que permita estudiar el efecto de las pérdidas de paquetes sobre la información visual y semántica.
+
+### Objetivo específico 2
+
+**Diseñar** escenarios experimentales de pérdidas de paquetes distribuidas aleatoriamente sobre regiones del objeto, del fondo y de la imagen en general, manteniendo constante la tasa de pérdida y las demás condiciones de transmisión, con el propósito de estudiar la influencia de su localización sobre la información recibida.
+
+### Objetivo específico 3
+
+**Analizar** las variaciones en la calidad de reconstrucción de imágenes y la conservación de información semántica mediante las métricas PSNR, SSIM, mAP y Recall, para identificar las diferencias de desempeño asociadas a los distintos patrones espaciales de pérdida.
+
+### Objetivo específico 4
+
+**Evaluar** la relación entre la calidad de reconstrucción y la conservación de información semántica mediante un análisis estadístico de los resultados obtenidos en tareas de detección de objetos, con la finalidad de determinar en qué medida las métricas visuales reflejan la degradación del desempeño semántico.
+
+### Taxonomía de Bloom
+
+| Objetivo | Verbo | Nivel cognitivo |
+|---|---|---|
+| General | Evaluar | Evaluar |
+| Específico 1 | Implementar | Aplicar |
+| Específico 2 | Diseñar | Crear |
+| Específico 3 | Analizar | Analizar |
+| Específico 4 | Evaluar | Evaluar |
+
+Los objetivos responden a qué se realizará, cómo se realizará y para qué se realizará.
+
+---
+
+# 4. ALCANCE Y DELIMITACIONES
+
+## 4.1. Incluido en el proyecto
+
+El proyecto se desarrollará exclusivamente mediante simulación computacional.
+
+Se incluyen:
+
+1. Uso del dataset COCO-Stuff.
+2. Procesamiento de imágenes RGB.
+3. Utilización de anotaciones semánticas.
+4. Implementación de un encoder basado en CNN.
+5. Implementación de un decoder basado en CNN.
+6. Enfoque de codificación conjunta de fuente y canal (JSCC).
+7. Generación de representaciones latentes.
+8. Paquetización de características codificadas.
+9. Canal de borrado de paquetes simulado (PEC).
+10. Distribuciones aleatorias de pérdidas espaciales.
+11. Escenarios de pérdidas sobre objeto, fondo y toda la imagen.
+12. Evaluación con PSNR y SSIM.
+13. Evaluación de detección mediante mAP y Recall.
+14. Análisis estadístico de los resultados.
+
+## 4.2. Excluido del proyecto
+
+Por cuestiones de tiempo y para mantener el estudio enfocado, se excluyen:
+
+- Equipos SDR.
+- HackRF One.
+- Transmisión inalámbrica real.
+- Wi-Fi.
+- Modulación BPSK.
+- Modulación QPSK.
+- Modulación QAM.
+- Simulaciones de canales AWGN.
+- Simulaciones de canales Rayleigh.
+- NVIDIA Sionna PHY.
+- NS-3.
+- GNU Radio.
+- Comparación experimental de CNN y Transformers.
+- Implementación de hardware.
+- Desarrollo de nuevos datasets.
+
+**Decisión definitiva:** no incorporar experimentos complementarios de modulación, propagación o transmisión física.
+
+La investigación utilizará un canal abstracto de borrado de paquetes simulado mediante Python/PyTorch.
+
+---
+
+# 5. ARQUITECTURA GENERAL DEL SISTEMA
+
+La arquitectura propuesta sigue el siguiente flujo:
+
+```text
+              DATASET COCO-STUFF
+                      |
+                      v
+              IMAGEN ORIGINAL
+                      |
+                      v
+              ENCODER CNN-JSCC
+                      |
+                      v
+            REPRESENTACIÓN LATENTE
+                      |
+                      v
+                PAQUETIZACIÓN
+                      |
+                      v
+          CANAL DE BORRADO PEC
+                      |
+              PAQUETES PERDIDOS
+                      |
+                      v
+             DECODER SEMÁNTICO
+                      |
+                      v
+              IMAGEN RECONSTRUIDA
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+         PSNR / SSIM      FASTER R-CNN
+                               |
+                               v
+                         mAP / RECALL
+             |                 |
+             +--------+--------+
+                      |
+                      v
+              ANÁLISIS ESTADÍSTICO
+```
+
+Los componentes deben permanecer separados y ser configurables.
+
+El sistema debe permitir ejecutar experimentos completos desde una imagen original hasta las métricas finales.
+
+---
+
+# 6. DATASET COCO-STUFF
+
+## Dataset seleccionado
+
+**COCO-Stuff 2017**, complementado con las anotaciones de detección de objetos de COCO 2017 correspondientes a las mismas imágenes.
+
+Sitio de referencia:
+
+https://github.com/nightrome/cocostuff
+
+## ¿Por qué se seleccionó?
+
+Porque contiene imágenes reales acompañadas de anotaciones a nivel de píxel.
+
+Estas anotaciones permiten identificar regiones correspondientes a objetos y elementos del entorno.
+
+Ejemplos de clases de objeto:
+
+- Personas.
+- Automóviles.
+- Perros.
+- Gatos.
+- Bicicletas.
+- Otros objetos.
+
+Ejemplos de regiones de contexto:
+
+- Cielo.
+- Césped.
+- Carreteras.
+- Vegetación.
+- Superficies y materiales.
+
+## Tipos de anotaciones
+
+### Segmentación semántica
+
+Asigna una categoría a cada píxel.
+
+Permite identificar las regiones espaciales de las imágenes.
+
+### Anotaciones de detección
+
+Incluyen categorías y cuadros delimitadores de los objetos.
+
+Se utilizarán como referencia para evaluar Faster R-CNN.
+
+## Procesamiento necesario
+
+El módulo de preparación de datos debe:
+
+1. Cargar imágenes RGB.
+2. Cargar anotaciones.
+3. Verificar correspondencia entre archivos.
+4. Redimensionar imágenes.
+5. Transformar correctamente las máscaras.
+6. Ajustar los bounding boxes.
+7. Identificar regiones de objeto y fondo.
+8. Separar conjuntos de entrenamiento, validación y prueba.
+
+Las máscaras semánticas deben redimensionarse mediante interpolación por vecino más cercano para no introducir categorías artificiales.
+
+Las imágenes pueden utilizar interpolación bilineal u otra apropiada.
+
+## Configuración inicial propuesta
+
+- Resolución: 256 × 256 píxeles.
+- Imagen RGB.
+- Parches: 16 × 16 píxeles.
+- Cuadrícula: 16 × 16.
+- Número de posiciones: 256.
+
+Estos valores son parámetros preliminares y deben validarse durante la implementación.
+
+No se han establecido porcentajes definitivos de pérdida.
+
+---
+
+# 7. ENCODER SEMÁNTICO
+
+## Enfoque seleccionado
+
+CNN inspirada en DeepJSCC.
+
+Referencia:
+
+**Bourtsoulatze, Kurka y Gündüz (2019).**
+
+*Deep Joint Source-Channel Coding for Wireless Image Transmission.*
+
+https://arxiv.org/abs/1809.01733
+
+## Consideración importante
+
+El DeepJSCC original transmite representaciones continuas sobre un canal modelado matemáticamente.
+
+Nuestro proyecto necesita paquetes identificables y una correspondencia espacial verificable.
+
+Por tanto, la arquitectura será una adaptación inspirada en DeepJSCC, no una reproducción idéntica.
+
+No se deben atribuir al modelo adaptado los resultados experimentales publicados del original.
+
+## Funcionamiento del encoder
+
+La imagen se divide inicialmente en parches.
+
+Cada parche se transforma mediante una CNN en un vector de características latentes.
+
+Representación conceptual:
+
+Z_i = E(P_i)
+
+Donde:
+
+- P_i representa un parche de imagen.
+- E representa el encoder CNN.
+- Z_i representa su vector latente.
+
+La arquitectura debe permitir conocer el origen espacial de cada vector.
+
+## CNN propuesta
+
+Puede utilizar capas:
+
+- Conv2D.
+- ReLU o PReLU.
+- Reducción espacial.
+- Capas de proyección de características.
+
+El diseño exacto de filtros, profundidad, stride y dimensionalidad latente debe seleccionarse y validarse experimentalmente.
+
+Se debe evitar introducir atención global antes de la paquetización si ello impide relacionar claramente los paquetes con su procedencia espacial.
+
+## Compresión
+
+La representación latente debe reducir la cantidad de información respecto a la representación RGB original.
+
+La relación de compresión deberá calcularse utilizando bits transmitidos, no únicamente la cantidad de valores del tensor.
+
+Si se incorpora cuantización, deben registrarse la resolución en bits y la carga útil de cada paquete.
+
+---
+
+# 8. PAQUETIZACIÓN
+
+El objetivo es transformar la representación latente en unidades que puedan descartarse individualmente.
+
+## Propuesta
+
+Cada paquete lógico contendrá:
+
+- Identificador de paquete.
+- Identificador espacial.
+- Características latentes.
+- Información necesaria para su reconstrucción.
+
+La cantidad de paquetes debe mantenerse constante entre las comparaciones.
+
+Se deben utilizar paquetes de igual tamaño o controlar explícitamente la cantidad de bytes perdidos.
+
+## Correspondencia espacial
+
+Debe existir una relación entre:
+
+```text
+Parche de imagen
+       |
+       v
+Vector latente
+       |
+       v
+Paquete lógico
+```
+
+Esta correspondencia es una condición fundamental de la investigación.
+
+Si la información de varias regiones se mezcla antes de la paquetización, no debe asumirse que perder un paquete afecta solamente a una región.
+
+---
+
+# 9. CANAL DE BORRADO DE PAQUETES
+
+## Modelo seleccionado
+
+**Packet Erasure Channel (PEC).**
+
+El canal será simulado directamente mediante Python/PyTorch.
+
+## Funcionamiento
+
+Cada paquete puede encontrarse en uno de dos estados:
+
+- Recibido.
+- Perdido.
+
+El canal no necesita generar ruido sobre los símbolos recibidos.
+
+Los paquetes marcados como perdidos no serán entregados al decoder.
+
+## Modelo matemático
+
+Para N paquetes y una tasa objetivo p:
+
+K = round(N × p)
+
+Donde:
+
+- N: total de paquetes.
+- p: tasa objetivo.
+- K: cantidad de paquetes descartados.
+
+El sistema seleccionará aleatoriamente K paquetes distintos sin reemplazo.
+
+Así se mantiene constante la cantidad de información perdida durante las comparaciones.
+
+## Importante
+
+El PEC propuesto no representa por sí mismo una simulación completa de la propagación electromagnética.
+
+Representa la pérdida de información a nivel de paquetes.
+
+Es adecuado para nuestro objetivo porque permite controlar el número y la ubicación espacial de las pérdidas.
+
+## Reproducibilidad
+
+Cada ejecución debe registrar:
+
+- Identificador de imagen.
+- Identificador de escenario.
+- Semilla aleatoria.
+- Número de paquetes.
+- Número de paquetes perdidos.
+- Máscara de pérdidas.
+- Ubicaciones afectadas.
+
+---
+
+# 10. ESCENARIOS EXPERIMENTALES
+
+Se realizarán tres escenarios principales.
+
+## Escenario A. Pérdidas en el objeto
+
+Los paquetes se seleccionarán aleatoriamente entre las posiciones asociadas con los objetos de interés.
+
+La selección no debe ser determinista.
+
+## Escenario B. Pérdidas en el fondo
+
+Los paquetes se seleccionarán aleatoriamente entre las posiciones asociadas con el fondo.
+
+## Escenario C. Pérdidas aleatorias generales
+
+Los paquetes se seleccionarán aleatoriamente entre todas las posiciones elegibles de la imagen.
+
+## Condición experimental
+
+En cada comparación se debe mantener:
+
+- La misma imagen.
+- El mismo encoder.
+- El mismo decoder.
+- El mismo detector.
+- El mismo número de paquetes.
+- La misma cantidad de paquetes perdidos.
+- Las mismas condiciones de evaluación.
+
+La variable principal que cambia es la ubicación espacial de los paquetes descartados.
+
+## Regiones mixtas
+
+Un parche puede contener píxeles pertenecientes tanto al objeto como al fondo.
+
+Se propone identificar las regiones mixtas mediante la proporción de píxeles de objeto.
+
+Los umbrales definitivos no se han establecido.
+
+## Restricción importante
+
+Una imagen podría no contener suficientes paquetes exclusivamente asociados al objeto o al fondo para alcanzar la tasa de pérdida seleccionada.
+
+El sistema debe detectar estas situaciones.
+
+No se deben forzar escenarios que incumplan las condiciones de comparación.
+
+---
+
+# 11. DECODER SEMÁNTICO
+
+El decoder será una CNN de reconstrucción.
+
+Recibirá:
+
+- Los vectores latentes disponibles.
+- Una máscara que indica los paquetes recibidos.
+- Las posiciones espaciales correspondientes.
+
+## Funcionamiento
+
+Los paquetes no recibidos se representarán inicialmente mediante una estrategia de relleno.
+
+La máscara permitirá distinguir los valores faltantes de los valores válidos.
+
+El decoder reconstruirá una imagen RGB utilizando la información disponible.
+
+## Arquitectura propuesta
+
+Puede incorporar:
+
+- Capas convolucionales.
+- Bloques residuales.
+- Sobremuestreo.
+- Capa final RGB.
+
+El diseño exacto debe adaptarse a las dimensiones de la representación latente.
+
+## Entrenamiento
+
+Se recomienda entrenar inicialmente el encoder y decoder para reconstrucción sin pérdidas.
+
+Posteriormente, incorporar pérdidas aleatorias simuladas durante el entrenamiento para desarrollar tolerancia a información faltante.
+
+No se deben utilizar imágenes de prueba durante el entrenamiento.
+
+El modelo deberá evaluarse tanto sin pérdidas como con pérdidas.
+
+## Limitación
+
+El decoder puede recuperar información visualmente plausible que no corresponda exactamente al objeto original.
+
+Por tanto, calidad visual y conservación semántica deben evaluarse separadamente.
+
+---
+
+# 12. MODELO DE VISIÓN COMPUTACIONAL
+
+## Modelo seleccionado
+
+**Faster R-CNN con ResNet-50/FPN.**
+
+Implementación disponible en Torchvision.
+
+## Función
+
+Evaluar si las imágenes reconstruidas conservan la información necesaria para detectar y localizar objetos.
+
+## Funcionamiento general
+
+1. ResNet-50 extrae características.
+2. FPN combina características a varias escalas.
+3. RPN propone regiones candidatas.
+4. RoI Align procesa las propuestas.
+5. El detector estima clases y bounding boxes.
+
+## Importante
+
+Faster R-CNN no forma parte del canal de comunicación.
+
+Se utiliza después del decoder para evaluar conservación semántica.
+
+Los pesos del detector deben mantenerse constantes durante las comparaciones.
+
+## Anotaciones
+
+Se utilizarán las anotaciones originales de COCO correspondientes a las imágenes evaluadas.
+
+Las clases y coordenadas deberán transformarse correctamente.
+
+---
+
+# 13. MÉTRICAS DE EVALUACIÓN
+
+## PSNR
+
+Peak Signal-to-Noise Ratio.
+
+Evalúa la diferencia numérica entre la imagen original y la reconstruida.
+
+Se expresa en decibelios.
+
+Un valor mayor indica menor error cuadrático.
+
+## SSIM
+
+Structural Similarity Index Measure.
+
+Evalúa similitud estructural considerando luminancia, contraste y estructura.
+
+Valores cercanos a uno representan mayor similitud.
+
+## mAP
+
+Mean Average Precision.
+
+Evalúa el desempeño global del detector de objetos considerando la relación entre precisión, exhaustividad y localización.
+
+Para COCO se puede utilizar mAP promediado sobre umbrales de IoU de 0,50 a 0,95.
+
+Debe calcularse sobre conjuntos de imágenes.
+
+No debe confundirse con una métrica individual por imagen.
+
+## Recall
+
+Mide la proporción de objetos reales que el detector identifica correctamente, bajo un protocolo de evaluación definido.
+
+## Referencias experimentales
+
+Se deben evaluar:
+
+1. Imágenes originales.
+2. Imágenes reconstruidas sin pérdidas.
+3. Imágenes reconstruidas con pérdidas.
+
+Esto permitirá separar los errores de compresión de los errores asociados con la pérdida de paquetes.
+
+---
+
+# 14. ANÁLISIS ESTADÍSTICO
+
+El análisis debe determinar si la distribución espacial de las pérdidas produce diferencias en los resultados.
+
+Además, debe investigar si PSNR y SSIM reflejan adecuadamente la conservación semántica.
+
+## Análisis propuesto
+
+- Estadísticos descriptivos.
+- Comparaciones pareadas.
+- Correlaciones.
+- Intervalos de confianza.
+- Análisis de casos representativos.
+
+Se pueden utilizar Pearson o Spearman según el comportamiento de los datos y la pregunta estadística.
+
+Debe evitarse considerar las múltiples reconstrucciones de una misma imagen como observaciones completamente independientes.
+
+Para relacionar métricas calculadas por imagen con mAP, se deberá definir una unidad de análisis compatible.
+
+## Resultado científico esperado
+
+Determinar si las distribuciones espaciales afectan de manera diferente:
+
+- La calidad de reconstrucción.
+- La detección de objetos.
+- La relación entre calidad visual y conservación semántica.
+
+No se deben inventar ni anticipar resultados.
+
+---
+
+# 15. ACTIVIDADES APROBADAS Y ENTREGABLES
+
+El proyecto contempla 12 actividades, distribuidas en cuatro objetivos.
+
+No se incluyen actividades de revisión bibliográfica, marco teórico o estado del arte.
+
+## Objetivo específico 1: Implementación
+
+### Actividad 1.1
+
+Desarrollar el codificador y decodificador basados en CNN-JSCC para transformar imágenes en representaciones latentes y reconstruirlas a partir de la información recibida.
+
+**Entregable:** Módulos funcionales de codificación y decodificación, con sus respectivos modelos entrenados.
+
+### Actividad 1.2
+
+Implementar el mecanismo de paquetización de características semánticas y el canal de borrado de paquetes simulado (PEC), incorporando el control de la tasa de pérdida.
+
+**Entregable:** Módulo de paquetización y simulador PEC configurables.
+
+### Actividad 1.3
+
+Integrar los componentes de transmisión, recepción y reconstrucción, verificando su funcionamiento con y sin pérdida de paquetes.
+
+**Entregable:** Prototipo funcional del sistema CNN-JSCC y reporte de pruebas de funcionamiento.
+
+## Objetivo específico 2: Dataset y diseño experimental
+
+### Actividad 2.1
+
+Preparar y preprocesar el dataset COCO-Stuff, incluyendo imágenes, anotaciones y máscaras semánticas para identificar las regiones correspondientes a los objetos y al fondo.
+
+**Entregable:** Dataset preprocesado, anotaciones organizadas y máscaras de segmentación verificadas.
+
+### Actividad 2.2
+
+Establecer la correspondencia entre los paquetes codificados y las regiones espaciales de las imágenes, diferenciando las regiones de objeto, fondo y zonas mixtas.
+
+**Entregable:** Mapas de correspondencia espacial y registro de clasificación de paquetes por región.
+
+### Actividad 2.3
+
+Configurar y validar los escenarios de pérdidas aleatorias sobre regiones del objeto, del fondo y de la imagen en general, manteniendo constante la tasa de pérdida y garantizando la reproducibilidad de los patrones espaciales.
+
+**Entregable:** Matriz de escenarios experimentales, patrones espaciales de pérdida y reporte de validación.
+
+## Objetivo específico 3: Evaluación del desempeño
+
+### Actividad 3.1
+
+Evaluar el funcionamiento del sistema de comunicación semántica en condiciones sin pérdidas, considerando la calidad de reconstrucción y el desempeño de la detección de objetos como referencias iniciales.
+
+**Entregable:** Resultados de referencia de PSNR, SSIM, mAP y Recall en condiciones sin pérdidas.
+
+### Actividad 3.2
+
+Evaluar la calidad de reconstrucción de las imágenes bajo los diferentes escenarios de pérdidas espaciales mediante las métricas PSNR y SSIM.
+
+**Entregable:** Base de resultados de reconstrucción y gráficas de calidad visual por escenario.
+
+### Actividad 3.3
+
+Evaluar la conservación de información semántica en las imágenes reconstruidas mediante un modelo de detección de objetos y las métricas mAP y Recall.
+
+**Entregable:** Base de resultados de detección y gráficas de desempeño semántico por escenario.
+
+## Objetivo específico 4: Comparación y análisis estadístico
+
+### Actividad 4.1
+
+Comparar los resultados de PSNR, SSIM, mAP y Recall entre los escenarios de pérdidas espaciales, identificando diferencias de desempeño bajo una misma tasa de pérdida.
+
+**Entregable:** Tablas y gráficas comparativas de calidad visual y conservación semántica.
+
+### Actividad 4.2
+
+Analizar estadísticamente la relación entre las métricas de reconstrucción y el desempeño de detección, considerando la variabilidad de las distribuciones espaciales de pérdida.
+
+**Entregable:** Reporte estadístico con coeficientes de asociación e intervalos de confianza.
+
+### Actividad 4.3
+
+Contrastar los resultados de reconstrucción y detección para identificar casos en los que la calidad visual no represente adecuadamente la información semántica conservada.
+
+**Entregable:** Informe comparativo de casos representativos, limitaciones de las métricas y conclusiones experimentales.
+
+---
+
+# 16. CRONOGRAMA DEL PROYECTO
+
+Cronograma establecido en OpenProject.
+
+Periodo:
+
+**24 de noviembre de 2026 al 4 de enero de 2027.**
+
+## Fase 1. Implementación
+
+Periodo: 24 de noviembre al 9 de diciembre de 2026.
+
+| Actividad | Fechas |
+|---|---|
+| Desarrollo del encoder y decoder | 24 nov.–1 dic. |
+| Paquetización y PEC | 2–4 dic. |
+| Integración y pruebas | 7–9 dic. |
+
+## Fase 2. Dataset y escenarios
+
+Periodo: 10 al 21 de diciembre de 2026.
+
+| Actividad | Fechas |
+|---|---|
+| Preparación de COCO-Stuff | 10–11 dic. |
+| Correspondencia espacial | 14–17 dic. |
+| Configuración de escenarios | 18–21 dic. |
+
+## Fase 3. Evaluación
+
+Periodo: 22 al 28 de diciembre de 2026.
+
+| Actividad | Fechas |
+|---|---|
+| Referencia sin pérdidas | 22–23 dic. |
+| Calidad de reconstrucción | 24–25 dic. |
+| Conservación semántica | 28 dic. |
+
+## Fase 4. Comparación y cierre
+
+Periodo: 29 de diciembre de 2026 al 4 de enero de 2027.
+
+| Actividad | Fechas |
+|---|---|
+| Comparación entre escenarios | 29–31 dic. |
+| Análisis estadístico | 1 ene. |
+| Informe y conclusiones | 4 ene. |
+
+Este cronograma debe mantenerse como referencia de planificación.
+
+La viabilidad temporal deberá evaluarse mediante pruebas piloto, especialmente por los tiempos de entrenamiento neuronal.
+
+---
+
+# 17. MATRIZ DE RIESGOS
+
+Se realizó una evaluación preliminar de riesgos mediante probabilidad e impacto.
+
+Modelo:
+
+R = P × I
+
+Donde P e I se valoran de 1 a 5.
+
+## Clasificación propuesta
+
+| Puntuación | Nivel |
+|---|---|
+| 1–4 | Bajo |
+| 5–9 | Moderado |
+| 10–16 | Alto |
+| 17–25 | Crítico |
+
+Estos umbrales son una propuesta de gestión del proyecto, no criterios oficiales de autorización universitaria.
+
+## Riesgos identificados
+
+| Riesgo | P | I | R |
+|---|---:|---:|---:|
+| Correspondencia espacial incorrecta | 4 | 5 | 20 |
+| Capacidad computacional insuficiente | 4 | 4 | 16 |
+| Tiempo insuficiente | 4 | 4 | 16 |
+| Errores en el canal PEC | 3 | 5 | 15 |
+| Reconstrucción deficiente | 3 | 4 | 12 |
+| Incompatibilidad de etiquetas | 3 | 4 | 12 |
+| Resultados estadísticos inconcluyentes | 3 | 3 | 9 |
+| Pérdida de archivos | 2 | 4 | 8 |
+| Fatiga visual y postural | 3 | 2 | 6 |
+
+## Riesgo metodológico principal
+
+La correspondencia espacial entre paquetes y regiones de la imagen.
+
+Si no puede verificarse, las comparaciones entre pérdidas sobre objeto y fondo podrían carecer de validez.
+
+## Controles propuestos
+
+- Validar la correspondencia paquete-región.
+- Implementar pruebas automáticas del PEC.
+- Verificar las anotaciones de COCO.
+- Ejecutar experimentos piloto.
+- Controlar las semillas aleatorias.
+- Mantener copias de seguridad.
+- Reducir inicialmente la carga computacional.
+- No iniciar experimentos definitivos si los componentes no han sido validados.
+
+## Conclusión preliminar
+
+El proyecto es viable desde el punto de vista de seguridad, porque no contempla transmisión física ni intervención con participantes humanos.
+
+Sin embargo, su viabilidad técnica está condicionada a validar los componentes fundamentales y disponer de recursos computacionales adecuados.
+
+Si un riesgo metodológico resulta inaceptable, deberá suspenderse la fase afectada hasta corregirlo.
+
+---
+
+# 18. HERRAMIENTAS DE DESARROLLO
+
+## Lenguaje principal
+
+Python.
+
+## Framework de aprendizaje profundo
+
+PyTorch.
+
+## Bibliotecas previstas
+
+- Torchvision.
+- NumPy.
+- OpenCV.
+- Pandas.
+- Matplotlib.
+- scikit-image.
+- scikit-learn.
+- SciPy.
+
+## Funciones principales
+
+PyTorch: entrenamiento e inferencia de CNN.
+
+Torchvision: modelos de detección.
+
+OpenCV: procesamiento de imágenes.
+
+NumPy: manipulación de arreglos y pérdidas.
+
+scikit-image: PSNR y SSIM.
+
+Pandas: registros experimentales.
+
+Matplotlib: visualización.
+
+SciPy y scikit-learn: análisis estadístico.
+
+## Entorno
+
+Se recomienda un entorno virtual Python con dependencias registradas.
+
+El proyecto debe poder ejecutarse con una GPU NVIDIA cuando esté disponible.
+
+También deberán documentarse las limitaciones de ejecución en CPU.
+
+No asumir que se dispone de una GPU determinada sin comprobarlo.
+
+---
+
+# 19. ESTRUCTURA PROPUESTA DEL REPOSITORIO
+
+```text
+semantic-packet-loss/
+│
+├── README.md
+├── requirements.txt
+├── config.yaml
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   ├── annotations/
+│   └── masks/
+│
+├── models/
+│   ├── encoder.py
+│   ├── decoder.py
+│   └── detection.py
+│
+├── communication/
+│   ├── packetizer.py
+│   ├── spatial_mapping.py
+│   └── erasure_channel.py
+│
+├── training/
+│   ├── train_autoencoder.py
+│   └── losses.py
+│
+├── experiments/
+│   ├── baseline.py
+│   ├── object_loss.py
+│   ├── background_loss.py
+│   ├── random_loss.py
+│   └── run_experiments.py
+│
+├── evaluation/
+│   ├── reconstruction_metrics.py
+│   ├── detection_metrics.py
+│   └── statistics.py
+│
+├── results/
+│   ├── reconstructions/
+│   ├── loss_maps/
+│   ├── metrics/
+│   ├── figures/
+│   └── reports/
+│
+└── tests/
+    ├── test_packetizer.py
+    ├── test_spatial_mapping.py
+    └── test_erasure_channel.py
+```
+
+Esta estructura es una recomendación inicial; puede adaptarse para simplificar la implementación.
+
+---
+
+# 20. CONDICIONES QUE DEBE RESPETAR CODEX
+
+Al continuar este proyecto, respetar las siguientes reglas:
+
+1. No modificar el título ni los objetivos aprobados sin solicitarlo.
+
+2. No ampliar el proyecto hacia transmisión física, modulaciones o simulaciones de propagación.
+
+3. Mantener como plataforma principal Python/PyTorch.
+
+4. Utilizar un PEC con control estricto del número de paquetes descartados.
+
+5. Preservar la procedencia espacial de los paquetes.
+
+6. No asumir que un mapa latente global tiene correspondencia directa con píxeles específicos.
+
+7. Mantener separadas las evaluaciones de calidad visual y semántica.
+
+8. Utilizar PSNR y SSIM para reconstrucción.
+
+9. Utilizar mAP y Recall para detección.
+
+10. No inventar resultados experimentales.
+
+11. Registrar parámetros, semillas, versiones y configuraciones.
+
+12. Comprobar la compatibilidad de etiquetas y clases.
+
+13. Implementar pruebas automáticas de los componentes críticos.
+
+14. Priorizar un prototipo mínimo funcional antes de aumentar la cantidad de imágenes.
+
+15. Mantener los experimentos alineados con los objetivos específicos.
+
+16. No agregar actividades de estado del arte o marco teórico al cronograma de implementación.
+
+17. Diferenciar claramente los parámetros definitivos de las propuestas aún pendientes de validación.
+
+18. No crear archivos ZIP o elementos innecesarios cuando los resultados puedan entregarse directamente.
+
+19. Explicar el funcionamiento de los algoritmos y justificar las decisiones técnicas.
+
+20. Antes de ejecutar entrenamientos costosos, verificar la capacidad computacional del entorno.
+
+---
+
+# 21. ESTADO ACTUAL DEL PROYECTO
+
+## Decisiones confirmadas
+
+- Título de investigación aprobado.
+- Objetivo general definido.
+- Cuatro objetivos específicos definidos.
+- Metodología exclusivamente simulada.
+- Uso de CNN y enfoque JSCC.
+- Dataset COCO-Stuff.
+- Canal PEC.
+- Escenarios objeto, fondo y aleatorio.
+- Evaluación PSNR, SSIM, mAP y Recall.
+- Detector Faster R-CNN.
+- Doce actividades definidas.
+- Cronograma establecido.
+- Matriz de riesgos preliminar.
+
+## Aspectos pendientes de implementación
+
+- Descargar y preparar COCO-Stuff.
+- Definir la arquitectura CNN exacta.
+- Seleccionar la dimensionalidad latente.
+- Implementar entrenamiento.
+- Construir la paquetización.
+- Validar la correspondencia espacial.
+- Implementar PEC.
+- Definir tasas de pérdida definitivas.
+- Determinar número de repeticiones.
+- Integrar el decoder.
+- Integrar Faster R-CNN.
+- Ejecutar experimentos.
+- Calcular métricas.
+- Aplicar análisis estadístico.
+- Elaborar resultados y conclusiones.
+
+## Estado de los resultados
+
+Actualmente no se han realizado experimentos dentro de este contexto.
+
+No existen resultados de PSNR, SSIM, mAP o Recall que puedan presentarse como obtenidos.
+
+Todos los resultados deberán generarse a partir de la ejecución real del sistema.
+
+---
+
+# 22. INSTRUCCIÓN FINAL PARA CODEX
+
+Actúa como un ingeniero investigador especializado en comunicaciones semánticas, aprendizaje profundo, simulación computacional y visión artificial.
+
+Utiliza todo el contexto anterior como especificación de referencia para el desarrollo del proyecto.
+
+Prioriza la reproducibilidad, validez experimental, claridad del código y cumplimiento de los objetivos aprobados.
+
+Cuando se solicite implementación, procede por etapas, comprueba el funcionamiento de cada componente y registra los resultados verificables.
+
+No introduzcas tecnologías fuera del alcance acordado ni presentes hipótesis como resultados confirmados.
+
+La prioridad será construir un sistema CNN-JSCC funcional con pérdidas espaciales controladas mediante PEC, evaluar PSNR, SSIM, mAP y Recall, y determinar estadísticamente cómo se relacionan la calidad visual y la conservación semántica.

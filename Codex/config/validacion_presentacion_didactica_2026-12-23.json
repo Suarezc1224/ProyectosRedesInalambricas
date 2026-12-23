@@ -1,0 +1,16 @@
+{
+  "diapositivas": 39,
+  "notas_en_beamer": 38,
+  "compilacion": "dos pasadas finales correctas",
+  "advertencias_latex": 0,
+  "figuras_existentes": true,
+  "tabla_detalle_contrastada": true,
+  "revision_visual": "39 diapositivas renderizadas; composición revisada en láminas de contacto y detalle de figuras, tablas y diagramas; reparada altura de comparaciones y numeración",
+  "entrenamiento_nuevo": false,
+  "inferencia_nueva": false,
+  "archivos": {
+    "entregables_1_2.tex": "f64696c9d5243b7be276caa3d29f7925ace94efb36fcecdbb71d0d934ef1155c",
+    "entregables_1_2.pdf": "14a009e292d65ef655fdfd9579deff8fd1474293896cc71bbd888e180ffdb2bb",
+    "guion_exposicion.txt": "291ebc76d469fb98588b41d038598f700872b676839cfcd5135bcb8c49686981"
+  }
+}

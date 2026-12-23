@@ -1,0 +1,28 @@
+{
+  "fecha_utc": "2026-12-23T15:41:59.903260+00:00",
+  "pyside6": "6.12.1",
+  "plataforma_qt": "offscreen",
+  "modelo_cargado_automaticamente": true,
+  "sha256_modelo": "085d293e88acb9ca0e76925a47c5f1f9f0b1c11f8771efed6387fddc813f5477",
+  "id_coco": "377583",
+  "semilla": 2026,
+  "emitidos": 256,
+  "borrados": 64,
+  "recibidos": 192,
+  "filas_tabla": 256,
+  "verificaciones": {
+    "paquetes_recibidos_sin_modificar": true,
+    "posiciones_ausentes_completadas_con_ceros": true,
+    "numero_exacto_de_borrados": true,
+    "mascara_coincide_con_borrados": true,
+    "salida_forma_correcta": true,
+    "salida_finita_en_rango": true
+  },
+  "mismos_ids_que_casos_csv": true,
+  "png_identicos_a_sistema_ejemplo": {
+    "entrada_procesada": true,
+    "reconstruccion_sin_perdidas": true,
+    "reconstruccion_con_perdidas": true,
+    "mascara_recepcion": true
+  }
+}

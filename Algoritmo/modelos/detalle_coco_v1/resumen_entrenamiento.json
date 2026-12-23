@@ -1,0 +1,65 @@
+{
+  "model_config": {
+    "image_height": 256,
+    "image_width": 256,
+    "patch_size": 16,
+    "latent_dim": 384,
+    "architecture": "detail_v1"
+  },
+  "manifest": "C:\\Users\\joels\\OneDrive\\Escritorio\\ProyectosRedesInalambricas\\Algoritmo\\datos\\coco_piloto\\manifiesto.json",
+  "manifest_sha256": "8b2c1c2a782f09dc607beb4e9e417366a95630709db761652e348a8ca03eb91b",
+  "data_counts": {
+    "train": 256,
+    "val": 64,
+    "test": 32
+  },
+  "warmup_epochs": 8,
+  "loss_epochs": 10,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "max_loss": 0.3,
+  "validation_loss": 0.25,
+  "seed": 2026,
+  "threads": 4,
+  "device": "cpu",
+  "scope": "Detalle · COCO 2017 - subconjunto piloto",
+  "test_used": false,
+  "code_sha256": {
+    "training.py": "2d317fd85556b632ae2e10f21df2971db5a77e7027a8bd1ccf9d6731894bfc6f",
+    "model.py": "27dbd71cb6ef473dbcb72f19e670bb01089dd4f4cf6cb84247867488c79c97fd",
+    "config.py": "293c6845f97776d984215cab2b761e5cafe6e3b1da47de2e7408f944c58002fd",
+    "detail.py": "54464e4667775cb1a18338e7ef2b15621ca2b4e7a08c0d907449bcf6f6bd36a6",
+    "bitstream.py": "0a5efb324c0bac4565b738e939c778d0f4cc7e510a3ee2b2f66cc57a8bfff88e"
+  },
+  "selection": "Mínimo MSE de validación sin borrados en la segunda etapa",
+  "loss_function": "Smooth L1 RGB, beta=1/255. Historial en MSE.",
+  "preprocessing": "EXIF, RGB, resize bicúbico, sin aumento",
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "started_utc": "2026-12-23T15:56:35.332026+00:00",
+  "mixed_stage": "Alternar imágenes sin pérdidas y con tasa aleatoria dentro de cada lote.",
+  "completed": true,
+  "selected_epoch": 15,
+  "optimizer_steps": 576,
+  "duration_seconds": 296.64637009999933,
+  "initial_validation": {
+    "mse_sin_perdidas": 0.00020277163275750354,
+    "mse_con_perdidas": 0.004718348383903503,
+    "criterio_seleccion": 0.00020277163275750354
+  },
+  "selected_validation": {
+    "mse_sin_perdidas": 0.00018016556532529648,
+    "mse_con_perdidas": 0.004539682500762865,
+    "criterio_seleccion": 0.00018016556532529648
+  },
+  "relative_mse_improvement": 0.11148535485356503,
+  "model_sha256": "af66c34e91e7b3a07201bc2d27ab9219cf5e210ee71a72a9025438f21928346e",
+  "encoder_changed": true,
+  "decoder_changed": true,
+  "finished_utc": "2026-12-23T16:01:27.391874+00:00",
+  "limitation": "Subconjunto piloto; la pérdida MSE sirve para entrenar y seleccionar, no es la evaluación semántica final."
+}

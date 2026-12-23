@@ -1,0 +1,66 @@
+{
+  "fecha_utc": "2026-12-23T16:06:28.584975+00:00",
+  "carga_automatica_detalle": true,
+  "casos": [
+    {
+      "modelo": "detalle",
+      "imagen": 377583,
+      "semilla": 2026,
+      "tasa_solicitada_pct": 0,
+      "recibidos": 256,
+      "bytes_emitidos": 65536,
+      "sha256": "af66c34e91e7b3a07201bc2d27ab9219cf5e210ee71a72a9025438f21928346e",
+      "coinciden_png": true,
+      "coinciden_ids": true,
+      "cargas_npz_intactas": true,
+      "verificaciones": {
+        "paquetes_recibidos_sin_modificar": true,
+        "posiciones_ausentes_completadas_con_ceros": true,
+        "numero_exacto_de_borrados": true,
+        "mascara_coincide_con_borrados": true,
+        "salida_forma_correcta": true,
+        "salida_finita_en_rango": true
+      }
+    },
+    {
+      "modelo": "detalle",
+      "imagen": 377583,
+      "semilla": 2026,
+      "tasa_solicitada_pct": 25,
+      "recibidos": 192,
+      "bytes_emitidos": 65536,
+      "sha256": "af66c34e91e7b3a07201bc2d27ab9219cf5e210ee71a72a9025438f21928346e",
+      "coinciden_png": true,
+      "coinciden_ids": true,
+      "cargas_npz_intactas": true,
+      "verificaciones": {
+        "paquetes_recibidos_sin_modificar": true,
+        "posiciones_ausentes_completadas_con_ceros": true,
+        "numero_exacto_de_borrados": true,
+        "mascara_coincide_con_borrados": true,
+        "salida_forma_correcta": true,
+        "salida_finita_en_rango": true
+      }
+    },
+    {
+      "modelo": "piloto",
+      "imagen": 377583,
+      "semilla": 2026,
+      "tasa_solicitada_pct": 0,
+      "recibidos": 256,
+      "bytes_emitidos": 65536,
+      "sha256": "085d293e88acb9ca0e76925a47c5f1f9f0b1c11f8771efed6387fddc813f5477",
+      "coinciden_png": true,
+      "coinciden_ids": true,
+      "cargas_npz_intactas": true,
+      "verificaciones": {
+        "paquetes_recibidos_sin_modificar": true,
+        "posiciones_ausentes_completadas_con_ceros": true,
+        "numero_exacto_de_borrados": true,
+        "mascara_coincide_con_borrados": true,
+        "salida_forma_correcta": true,
+        "salida_finita_en_rango": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-12-09",
+  "sections": [
+    "Introducción",
+    "Trabajos relacionados",
+    "Metodología"
+  ],
+  "no_subsections": true,
+  "objectives_in_prose": true,
+  "five_objective_meanings_preserved": true,
+  "results_removed": true,
+  "english_figures": [
+    "Figuras/Metodologia/experimental_workflow_en.pdf",
+    "Figuras/Metodologia/system_architecture_en.pdf"
+  ],
+  "all_resources_exist": true,
+  "references_resolve": true,
+  "paragraph_endings_valid": true,
+  "figures_visually_reviewed": true,
+  "document_compiled": false,
+  "archive": "Codex/references/informe_antes_simplificacion_2026-12-09.tex"
+}

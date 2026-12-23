@@ -17,7 +17,7 @@ from .gui import ROOT, STYLE
 class TrainingDialog(QDialog):
     def __init__(self, parent, output_root=None):
         super().__init__(parent)
-        self.setWindowTitle("Entregable 1.2 · Entrenamiento")
+        self.setWindowTitle("CNN-JSCC · Entrenamiento")
         self.setStyleSheet(STYLE)
         self.resize(760, 700)
         self.process = None
@@ -35,7 +35,8 @@ class TrainingDialog(QDialog):
         self.settings = QWidget()
         form = QFormLayout(self.settings)
         self.manifest = QLineEdit(str(ROOT / "datos/coco_piloto/manifiesto.json"))
-        self.config = QLineEdit(str(ROOT / "configuracion.json"))
+        config = "configuracion_detalle.json" if parent.config.detail else "configuracion.json"
+        self.config = QLineEdit(str(ROOT / config))
         for title, field in (("Manifiesto de datos", self.manifest), ("Configuración de la CNN", self.config)):
             row = QHBoxLayout()
             row.addWidget(field, 1)
@@ -45,10 +46,10 @@ class TrainingDialog(QDialog):
             form.addRow(title, row)
         self.warmup = QSpinBox()
         self.warmup.setRange(1, 500)
-        self.warmup.setValue(10)
+        self.warmup.setValue(8 if parent.config.detail else 10)
         self.loss_epochs = QSpinBox()
         self.loss_epochs.setRange(1, 500)
-        self.loss_epochs.setValue(20)
+        self.loss_epochs.setValue(10 if parent.config.detail else 20)
         self.batch = QSpinBox()
         self.batch.setRange(1, 64)
         self.batch.setValue(8)

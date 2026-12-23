@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-09",
+  "figuras": 9,
+  "recursos_presentes": true,
+  "etiquetas_unicas": true,
+  "referencias_resueltas": true,
+  "resto_informe_conservado": true,
+  "figura_revisada_visualmente": true,
+  "informe_compilado": false,
+  "fuente_tecnica": "Algoritmo/cnn_jscc/model.py y documentación de paquetización"
+}

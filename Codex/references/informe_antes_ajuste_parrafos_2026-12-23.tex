@@ -1,0 +1,277 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 249 2024-04-06 10:51:24Z rishi $
+%%
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[section]{placeins}
+\usepackage{array,booktabs,adjustbox}
+\usepackage[hidelinks]{hyperref}
+
+% Archivo principal para reemplazar en Overleaf.
+% Recursos utilizados: Figuras/Metodologia/*_en.pdf.
+% Las capturas y los registros históricos se conservan fuera del contenido de este informe.
+% Se distingue el prototipo inicial sin entrenar del modelo piloto entrenado.
+\begin{document}
+\begin{frontmatter}
+\title{Impacto de las pérdidas de paquetes según su distribución espacial en la calidad de reconstrucción y conservación semántica de imágenes}
+\author[ucuenca]{Sebastian Patricio Chunchi Castillo}
+\ead{patricio.chunchic@ucuenca.edu.ec}
+\author[ucuenca]{Edgar Joel Suárez Jaigua}
+\ead{joel.suarez@ucuenca.edu.ec}
+\affiliation[ucuenca]{organization={Universidad de Cuenca, Facultad de Ingeniería, Carrera de Ingeniería en Telecomunicaciones},
+city={Cuenca},country={Ecuador}}
+\end{frontmatter}
+
+\section{\textbf{Introducción}}
+
+Dos transmisiones de una misma imagen pueden tener idéntica tasa de pérdida de paquetes y dar lugar a reconstrucciones distintas. Cuando cada paquete representa una región de la imagen, los datos que faltan en la primera transmisión podrían describir el contorno de un objeto. En la segunda, podrían corresponder al fondo que lo rodea. \\
+
+La reconstrucción puede conservar el aspecto general de la escena y perder detalles relevantes para la detección de objetos \cite{liu_tosc}. A su vez, el fondo aporta indicios que pueden influir en el reconocimiento de un objeto, incluso cuando este permanece visible \cite{xiao_background}. Por ello, interesa medir por separado la fidelidad visual de la reconstrucción y la capacidad del detector para localizar e identificar los objetos. \\
+
+Para aislar el efecto de la ubicación de las pérdidas, es necesario identificar la región de origen de cada paquete y mantener constante la cantidad de información descartada. Ninguno de los trabajos revisados reúne ambas condiciones al comparar pérdidas sobre el objeto, el fondo y toda la imagen. ¿Cómo influye, entonces, la distribución espacial de los paquetes perdidos en la calidad de reconstrucción y en la detección de objetos cuando la tasa de pérdida se mantiene constante? \\
+
+La simulación permite controlar cuántos paquetes se pierden y repetir cada escenario en las mismas condiciones. El diseño se apoya en el modelado del canal de DeepJSCC \cite{deepjscc} y en el estudio del borrado de bloques codificados \cite{esfahanizadeh_erasure}. A partir de estos antecedentes, se propone un sistema de codificación conjunta de fuente y canal basado en redes neuronales convolucionales (CNN-JSCC) con un canal de borrado de paquetes (PEC). \\
+
+La evaluación prevista utilizará imágenes y máscaras de COCO-Stuff 2017 junto con las anotaciones de detección de COCO 2017. En este estudio, la conservación semántica se limita a la detección de objetos con Faster R-CNN. El alcance excluye la transmisión por un enlace físico, la implementación en hardware y la comparación experimental entre CNN y \emph{Transformers}. \\
+
+El objetivo general de la investigación es evaluar el efecto de la distribución espacial de las pérdidas de paquetes sobre la calidad de reconstrucción y la detección de objetos en imágenes, mediante simulación a tasa de pérdida constante. \\
+
+Para ello, se plantea implementar un sistema CNN-JSCC de transmisión y reconstrucción de imágenes con un canal de borrado de paquetes simulado, que preserve la correspondencia entre los paquetes y sus regiones de origen. Sobre esta base, se propone diseñar escenarios reproducibles de pérdidas aleatorias sobre regiones de objeto, fondo y toda la imagen, con igual número de paquetes perdidos de igual tamaño entre los escenarios comparados. \\
+
+La comparación permitirá cuantificar las variaciones en la calidad de reconstrucción y el desempeño de detección de objetos mediante PSNR, SSIM, mAP y Recall, considerando imágenes originales, reconstrucciones sin pérdidas y reconstrucciones bajo los escenarios propuestos. Finalmente, se busca determinar la relación estadística entre la calidad de reconstrucción y el desempeño de detección de objetos ante distintas distribuciones espaciales de pérdida de paquetes, considerando las mediciones repetidas por imagen. \\
+
+\section{\textbf{Trabajos relacionados}}
+
+Bourtsoulatze et al. \cite{deepjscc} propusieron \emph{Deep Joint Source-Channel Coding} (DeepJSCC) para la transmisión inalámbrica de imágenes. En este sistema, dos redes neuronales convolucionales aprenden de forma conjunta a codificar y reconstruir imágenes a partir de representaciones continuas transmitidas por un canal con ruido. En determinadas condiciones de ruido y ancho de banda, DeepJSCC superó a los esquemas digitales de referencia. Además, la calidad de reconstrucción disminuyó de forma gradual al empeorar las condiciones del canal. El presente estudio adapta este principio de codificación conjunta a un sistema en el que cada paquete se asocia con una región de la imagen. \\
+
+La utilidad de una imagen reconstruida también depende de la tarea a la que se destina. Liu et al. \cite{liu_tosc} abordaron este problema mediante un esquema de comunicación semántica basado en la teoría de tasa-distorsión. Su propuesta considera tanto la distorsión de los píxeles como la pérdida de información relevante para la tarea. En sus experimentos, la mayor fidelidad visual no siempre coincidió con la mayor exactitud de clasificación. Este hallazgo respalda la evaluación conjunta de la reconstrucción y el desempeño en tareas de visión. \\
+
+Lokumarambage et al. \cite{lokumarambage_semantic} emplearon mapas de segmentación semántica para transmitir el contenido de una escena. En el receptor, una red generativa preentrenada reconstruyó la imagen a partir del mapa recibido. Con datos de COCO-Stuff, los autores estudiaron cómo afectaban a la reconstrucción las distorsiones del canal y el ruido de cuantización. La transmisión de mapas redujo los recursos necesarios para comunicar la escena. En el presente estudio, las máscaras semánticas servirán para identificar la región de origen de los paquetes que se descartarán en cada escenario. \\
+
+Kang et al. \cite{kang_task} estudiaron qué bloques de una imagen aérea conviene transmitir para clasificar una escena a distancia. Su método utiliza aprendizaje por refuerzo profundo para seleccionar los bloques según el contenido de la imagen, las condiciones del canal y la latencia de transmisión. Esta selección mejoró la exactitud de clasificación frente a las estrategias fijas evaluadas. En ese trabajo, la selección determina qué bloques se envían. En el presente estudio, el canal descarta paquetes que ya contienen información codificada. \\
+
+La información útil para reconocer un objeto también puede encontrarse en su entorno. Xiao et al. \cite{xiao_background} separaron el primer plano del fondo en imágenes de ImageNet y estudiaron cómo variaban las predicciones al modificar el contexto. Algunos cambios en el fondo indujeron errores de clasificación incluso cuando el objeto permanecía visible. Este resultado justifica estudiar las pérdidas en ambas regiones sin presuponer cuál tendrá mayor efecto sobre la detección. \\
+
+Naseer et al. \cite{naseer_vit} analizaron cómo responden los modelos de reconocimiento visual cuando se ocultan o alteran partes de una imagen. Los experimentos con \emph{Vision Transformers} y redes neuronales convolucionales revelaron diferencias de robustez ante oclusiones y perturbaciones, asociadas al uso de información contextual. En esos experimentos se modificó directamente la imagen. En el sistema propuesto, la información se pierde durante la transmisión de los paquetes y el detector recibe la imagen reconstruida. \\
+
+Choi y Seo \cite{choi_roi} incorporaron la ubicación de las regiones de interés al diseño de un sistema de codificación conjunta de fuente y canal denominado ROI-JSCC. La posición de cada región orienta el procesamiento de características, la función de pérdida y la asignación del ancho de banda. Los autores mejoraron la reconstrucción de las regiones prioritarias y mantuvieron una calidad global competitiva. En el presente estudio se mantiene fija la cantidad de información perdida para examinar el efecto de los borrados en distintas regiones. \\
+
+El trabajo de Esfahanizadeh et al. \cite{esfahanizadeh_erasure}, difundido como prepublicación en 2026, aborda directamente el borrado de bloques codificados. Su sistema divide la representación de imágenes y videos en bloques e incorpora borrados durante el entrenamiento de un autocodificador JSCC. Los autores observaron una mayor robustez frente a los métodos de referencia cuando el receptor disponía de información incompleta. Este enfoque fundamenta el uso de un canal de borrado de paquetes, aunque deja abierta la cuestión de cómo varía la detección según la procedencia espacial de los bloques perdidos. \\
+
+En conjunto, estos trabajos muestran cómo evaluar la reconstrucción y la utilidad de una imagen para una tarea de visión \cite{deepjscc,liu_tosc,lokumarambage_semantic}. También aportan evidencia sobre la importancia del contexto y de las regiones seleccionadas \cite{kang_task,xiao_background,naseer_vit,choi_roi}, así como sobre la recuperación de información ante el borrado de bloques \cite{esfahanizadeh_erasure}. El presente estudio reúne estos aportes en una comparación que mantiene fija la cantidad de información perdida y varía la región de la que procede. \\
+
+La Tabla~\ref{tab:comparacion-trabajos} resume los objetivos, métodos y resultados de los ocho trabajos. La comparación es cualitativa porque los estudios emplean distintos datos, tareas y protocolos de evaluación. \\
+
+% Tabla vertical indivisible de una página, integrada para sustituir el archivo en Overleaf.
+% El límite de tamaño reserva espacio para el título y la nota explicativa.
+\begin{table}[p]
+\centering
+\caption{Síntesis comparativa de los trabajos relacionados.}
+\label{tab:comparacion-trabajos}
+\begingroup
+\fontsize{9}{10.5}\selectfont
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{adjustbox}{max totalsize={\linewidth}{0.78\textheight}}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{\dimexpr0.16\linewidth-2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr0.14\linewidth-2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr0.15\linewidth-2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr0.20\linewidth-2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr0.16\linewidth-2\tabcolsep\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr0.19\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Referencia} & \textbf{Objetivo} & \textbf{Enfoque} & \textbf{Evaluación} & \textbf{Resultado} & \textbf{Relación con el estudio} \\
+\midrule
+Bourtsou\-latze et al. \cite{deepjscc}
+& Reconstrucción robusta
+& CNN DeepJSCC
+& CIFAR-10/Kodak; PSNR y SSIM
+& Degradación gradual ante ruido
+& Base CNN; aquí, borrado espacial \\
+\addlinespace[0.3em]
+Liu et al. \cite{liu_tosc}
+& Fidelidad visual y utilidad semántica
+& TOSC-SR; tasa-distorsión
+& STL-10/VOC; PSNR, exactitud y mAP
+& Equilibrio visual/tarea y generalización
+& Evaluación visual y de detección \\
+\addlinespace[0.3em]
+Lokumaram\-bage et al. \cite{lokumarambage_semantic}
+& Reducir recursos de transmisión
+& Segmentación y GAN
+& COCO-Stuff; PSNR y recursos
+& Ahorro; sensibilidad a bordes
+& Regiones semánticas; aquí, máscaras de pérdida \\
+\addlinespace[0.3em]
+Kang et al. \cite{kang_task}
+& Equilibrar exactitud y latencia
+& Selección de bloques por refuerzo
+& Clasificación aérea; exactitud y latencia
+& Mayor exactitud frente a referencias
+& Selección previa; aquí, pérdidas posteriores \\
+\addlinespace[0.3em]
+Xiao et al. \cite{xiao_background}
+& Medir influencia del fondo
+& Separación objeto/fondo
+& ImageNet; exactitud de clasificación
+& El fondo condiciona las predicciones
+& Fundamenta escenarios de objeto y fondo \\
+\addlinespace[0.3em]
+Naseer et al. \cite{naseer_vit}
+& Robustez ante oclusión
+& Comparación ViT/CNN
+& ImageNet; exactitud top-1
+& Robustez ViT ante oclusiones severas
+& Ausencia espacial; sin canal de paquetes \\
+\addlinespace[0.3em]
+Choi y Seo \cite{choi_roi}
+& Priorizar regiones de interés
+& ROI-JSCC; recursos guiados por ROI
+& DIV2K; PSNR/SSIM regionales y globales
+& Mejora ROI con compromiso global
+& Prioriza ROI; aquí, compara borrados \\
+\addlinespace[0.3em]
+Esfahani\-zadeh et al. \cite{esfahanizadeh_erasure}
+& Reconstruir ante borrados
+& Autoencoder JSCC por bloques
+& CIFAR-10/UVG; PSNR
+& Mayor robustez y degradación gradual
+& Base PEC; aquí, regiones y detección \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\endgroup
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+En los tres escenarios se descartará el mismo número de paquetes de igual tamaño. La evaluación final está pendiente. \\
+\end{minipage}
+\end{table}
+
+\section{\textbf{Metodología}}
+
+La investigación adopta un diseño experimental cuantitativo basado en simulaciones. La variable independiente es la distribución espacial de las pérdidas de paquetes. Las variables dependientes son la calidad de reconstrucción y el desempeño en la detección de objetos. Para estimar el efecto de la ubicación de las pérdidas, se compararán los tres escenarios a una misma tasa de pérdida. La Figura~\ref{fig:metodologia-general} distingue las etapas del piloto de las que aún están pendientes. \\
+
+Cada imagen constituye una unidad experimental, por lo que las distintas realizaciones aleatorias se tratarán como mediciones repetidas de esa imagen. Las comparaciones serán pareadas. Para cada imagen se utilizará la misma representación latente en los tres escenarios y se mantendrán fijos los pesos del codificador, del decodificador y del detector. \\
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Figuras/Metodologia/experimental_workflow_en.pdf}
+\caption{Flujo experimental del estudio. La partición de los datos y el entrenamiento corresponden al piloto. Los contornos discontinuos señalan las etapas pendientes de comparación y evaluación de las pérdidas espaciales. Las cuadrículas son ejemplos esquemáticos.}
+\label{fig:metodologia-general}
+\end{figure}
+
+La Figura~\ref{fig:bloques-sistema} muestra cómo se transforma la imagen desde su división en parches hasta la reconstrucción en formato RGB. Las pilas de características y las cuadrículas ilustran la codificación de los parches, la pérdida de paquetes y el ensamblado de los vectores latentes en el receptor. El decodificador recibe la cuadrícula latente y la máscara de recepción. La imagen original se utiliza únicamente como referencia en la evaluación. \\
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{Figuras/Metodologia/system_architecture_en.pdf}
+\caption{Arquitectura CNN-JSCC. Cada parche se codifica en un paquete y el canal descarta un número exacto de paquetes. El receptor ensambla la cuadrícula latente y la decodifica con ayuda de la máscara de recepción. Los símbolos son esquemáticos y la rama discontinua representa la evaluación prevista con la imagen original como referencia.}
+\label{fig:bloques-sistema}
+\end{figure}
+
+El sistema implementado permite rastrear cada paquete hasta su región de origen e inspeccionar la información que llega al receptor después de los borrados. Tanto las comprobaciones con los pesos iniciales como el entrenamiento piloto posterior utilizaron la misma arquitectura CNN-JSCC. \\
+
+El sistema admite como entrada una imagen proporcionada por el usuario o un patrón geométrico de prueba. Primero convierte la entrada a RGB, ajusta su tamaño a \(256\times256\) píxeles y normaliza sus valores al intervalo de cero a uno. A continuación, divide la imagen en 256 parches de \(16\times16\) píxeles sin solapamiento y los ordena por filas. El codificador procesa cada parche de forma independiente para conservar la correspondencia con su región de origen. \\
+
+El codificador aplica dos capas convolucionales con activación ReLU. Una capa lineal proyecta las características de cada parche en un vector latente de 64 valores de precisión simple. El sistema normaliza cada vector y lo incorpora a un paquete lógico con una carga útil de 256 bytes. \\
+
+La cabecera contiene el identificador del paquete, la fila y la columna del parche. Estos tres campos se representan mediante enteros de 32 bits y ocupan 12 bytes adicionales. Las cifras corresponden al formato lógico de cada paquete. El tamaño del archivo de almacenamiento y el grado de compresión requieren mediciones independientes. \\
+
+El canal de borrado de paquetes (PEC) calcula cuántos paquetes debe descartar a partir de la tasa solicitada. Para ello, multiplica la tasa por el número total de paquetes y redondea al entero más próximo, con los empates hacia arriba. Por ejemplo, una tasa del 25\,\% sobre 256 paquetes equivale a 64 descartes. \\
+
+Una vez fijada esa cantidad, el canal selecciona los paquetes de manera uniforme y sin reemplazo a partir de una semilla registrada. Elimina los paquetes seleccionados y conserva intactas las cargas útiles de los demás. La simulación se limita al borrado de paquetes y excluye el ruido y la propagación física de la señal. \\
+
+El receptor ubica cada paquete en la cuadrícula latente mediante su identificador, con independencia del orden de llegada. Completa con ceros las posiciones ausentes y genera una máscara binaria que indica qué paquetes recibió. El decodificador convolucional combina la información de la cuadrícula y la máscara, y aplica sobremuestreo hasta reconstruir una imagen RGB del tamaño de la entrada. Para obtener la referencia sin pérdidas, el sistema utiliza los mismos pesos y vectores latentes con todos los paquetes disponibles. \\
+
+La interfaz permite cargar una imagen, configurar la tasa de pérdida y la semilla, y ejecutar la simulación. El usuario puede comparar la imagen de entrada con las reconstrucciones y consultar el mapa de recepción. También puede inspeccionar el identificador, las coordenadas, el tamaño y el estado de cada paquete. Para reproducir las condiciones de cada ejecución, el sistema guarda la configuración, los índices descartados, las versiones del software y los archivos de trazabilidad. \\
+
+Tras comprobar el funcionamiento del sistema con los pesos iniciales, el 7 de diciembre de 2026 se entrenaron conjuntamente el codificador y el decodificador. El entrenamiento piloto se realizó antes del periodo previsto en el cronograma, del 15 al 17 de diciembre. Se mantuvo la arquitectura de 124\,963 parámetros, con imágenes RGB de \(256\times256\) píxeles, parches de \(16\times16\) píxeles y vectores latentes de 64 valores. Se conservaron los pesos entrenados y los registros de aprendizaje. \\
+
+Para el piloto se seleccionaron 352 imágenes de COCO 2017 con la semilla 2026. De la partición \texttt{train2017} se tomaron 256 imágenes para entrenamiento y 64 para validación interna, sin identificadores compartidos. Se reservaron 32 imágenes de \texttt{val2017} para la prueba. Estas imágenes quedaron excluidas del ajuste y la selección del modelo, así como de la elección de ejemplos de validación. \\
+
+Esta división corresponde al subconjunto piloto y difiere de las particiones oficiales completas de COCO. El manifiesto de datos conserva los identificadores, la procedencia, las licencias y las huellas digitales de los archivos. \\
+
+El preprocesamiento incluyó la corrección de la orientación de cada imagen según sus metadatos EXIF y la conversión a RGB. Después se ajustó su tamaño mediante interpolación bicúbica y se normalizaron los valores al intervalo de cero a uno. No se aplicó aumento de datos. \\
+
+El entrenamiento utilizó el optimizador Adam y lotes de ocho imágenes. La función de pérdida fue el error cuadrático medio (MSE) entre la imagen de entrada y su reconstrucción. Durante las diez primeras épocas se entrenó sin pérdidas de paquetes, con una tasa de aprendizaje de 0,001. \\
+
+La segunda etapa comenzó con los mejores pesos de la primera y el estado correspondiente del optimizador. El entrenamiento continuó durante veinte épocas con una tasa de aprendizaje de 0,0005 y con borrados aleatorios. Para cada imagen se eligió una tasa de pérdida al azar, con distribución uniforme entre el 0 y el 30\,\%. El sistema descartó el número exacto de paquetes correspondiente a esa tasa mediante una selección sin reemplazo. \\
+
+La validación utilizó las mismas 64 imágenes en dos condiciones, una sin pérdidas y otra con un 25\,\% de paquetes borrados. Las máscaras de borrado se generaron una sola vez con la semilla derivada 2029 y se mantuvieron fijas entre épocas. Para seleccionar el modelo se promedió el MSE de ambas condiciones en cada época de la segunda etapa. Se eligió la época con el menor promedio, sin utilizar el conjunto de prueba. \\
+
+En total, el entrenamiento piloto completó 30 épocas y 960 pasos de optimización en CPU con cuatro hilos. La duración registrada para esta ejecución fue de aproximadamente 282 segundos. \\
+
+Para la evaluación espacial prevista, cada imagen RGB se vinculará por su identificador con la máscara semántica de COCO-Stuff y las anotaciones de detección de COCO. Se aplicarán las mismas transformaciones geométricas a la imagen, la máscara y los cuadros delimitadores. Las máscaras se redimensionarán mediante interpolación por vecino más cercano para conservar las etiquetas de clase. \\
+
+Las particiones de entrenamiento, validación y prueba permanecerán separadas. En la partición de validación se fijarán los umbrales que permiten clasificar cada parche según la proporción de píxeles de objeto. También se definirán los criterios para tratar los parches mixtos y los píxeles sin anotación válida. \\
+
+En el primer escenario, los paquetes se seleccionarán al azar entre los que corresponden a regiones de objeto. En el segundo, la selección se limitará al fondo. En el tercero, todos los parches de la imagen serán elegibles, incluidos los mixtos. En los tres casos se descartará el mismo número de paquetes de igual tamaño, de modo que la cantidad de datos perdidos sea constante. \\
+
+Para cada tasa se comprobará que haya suficientes paquetes asociados al objeto y al fondo por separado. Si alguna de las dos regiones no alcanza el número de descartes requerido, la imagen se excluirá de los tres escenarios para esa tasa. Las tasas y el número de repeticiones se fijarán antes de evaluar el conjunto de prueba. Se registrarán las semillas, los índices descartados, la tasa efectiva y las exclusiones. \\
+
+La comparación entre la imagen original y la reconstrucción sin pérdidas permitirá medir la degradación propia del sistema de codificación y decodificación. Al comparar esta última con las reconstrucciones obtenidas tras los borrados, se podrá estimar el efecto adicional de la pérdida de paquetes. La calidad de cada reconstrucción se medirá mediante PSNR y SSIM con respecto a la imagen original preprocesada. \\
+
+Para la detección de objetos se utilizará Faster R-CNN con ResNet-50/FPN y pesos fijos. Antes de evaluar se verificarán las categorías, las coordenadas de los cuadros delimitadores y la procedencia de los pesos. \\
+
+La mAP se calculará sobre el conjunto de imágenes de cada escenario, tasa y repetición. Se seguirá el protocolo COCO con umbrales de intersección sobre unión (IoU) de 0,50 a 0,95. El \emph{Recall} se calculará por imagen solo cuando existan objetos evaluables. Los criterios de confianza, clase y emparejamiento se fijarán de antemano. \\
+
+El análisis estimará las diferencias pareadas entre escenarios y sus intervalos de confianza mediante remuestreo \emph{bootstrap} por imagen. Cada imagen se remuestreará junto con todas sus condiciones y realizaciones. La mAP se volverá a calcular sobre cada conjunto remuestreado. \\
+
+Para estudiar la relación entre reconstrucción y detección, se calcularán los cambios de PSNR, SSIM y \emph{Recall} con respecto a la reconstrucción sin pérdidas. Para cada tasa y escenario, se promediarán los cambios observados en las distintas repeticiones de cada imagen. A partir de estos promedios se estimarán dos correlaciones de Spearman entre imágenes. Una relacionará los cambios de PSNR con los de \emph{Recall} y la otra, los de SSIM con los de \emph{Recall}. La mAP quedará fuera de este análisis porque se calcula sobre el conjunto. Las correlaciones describirán asociaciones sin establecer relaciones causales. \\
+
+\begin{thebibliography}{99}
+
+\bibitem{deepjscc}
+E.~Bourtsoulatze, D.~B.~Kurka y D.~Gündüz,
+\emph{Deep Joint Source-Channel Coding for Wireless Image Transmission},
+IEEE Trans. Cogn. Commun. Netw., 2019.
+\href{https://doi.org/10.1109/TCCN.2019.2919300}{doi: 10.1109/TCCN.2019.2919300}.
+
+\bibitem{liu_tosc}
+F.~Liu, W.~Tong, Y.~Yang, Z.~Sun y C.~Guo, \emph{Task-Oriented Image Semantic Communication Based on Rate-Distortion Theory}, arXiv:2201.10929, 2022. \url{https://arxiv.org/abs/2201.10929}.
+
+\bibitem{lokumarambage_semantic}
+M.~U.~Lokumarambage et al., \emph{Wireless End-to-End Image Transmission System Using Semantic Communications}, IEEE Access, vol.~11, pp.~37149--37163, 2023. \href{https://doi.org/10.1109/ACCESS.2023.3266656}{doi: 10.1109/ACCESS.2023.3266656}.
+
+\bibitem{kang_task}
+X.~Kang, B.~Song, J.~Guo, Z.~Qin y F.~R.~Yu, \emph{Task-Oriented Image Transmission for Scene Classification in Unmanned Aerial Systems}, arXiv:2112.10948, 2021. \url{https://arxiv.org/abs/2112.10948}.
+
+\bibitem{xiao_background}
+K.~Xiao, L.~Engstrom, A.~Ilyas y A.~Madry, \emph{Noise or Signal: The Role of Image Backgrounds in Object Recognition}, International Conference on Learning Representations (ICLR), 2021. \url{https://openreview.net/forum?id=gl3D-xY7wLq}.
+
+\bibitem{naseer_vit}
+M.~Naseer et al., \emph{Intriguing Properties of Vision Transformers}, Advances in Neural Information Processing Systems (NeurIPS), 2021. \url{https://arxiv.org/abs/2105.10497}.
+
+\bibitem{choi_roi}
+H.~Choi y D.~Seo, \emph{Region-of-Interest-Guided Deep Joint Source-Channel Coding for Image Transmission}, arXiv:2506.01269, 2025. \url{https://arxiv.org/abs/2506.01269}.
+
+\bibitem{esfahanizadeh_erasure}
+H.~Esfahanizadeh, N.~Fayaz, J.~Du y H.~Viswanathan, \emph{Block Erasure-Aware Semantic Multimedia Compression via JSCC Autoencoder}, preprint, arXiv:2601.20707, 2026. \url{https://arxiv.org/abs/2601.20707}.
+
+\end{thebibliography}
+
+\end{document}

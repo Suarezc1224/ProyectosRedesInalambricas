@@ -1,0 +1,27 @@
+{
+  "fecha_utc": "2026-12-08T04:37:17.814717+00:00",
+  "correcto": true,
+  "alcance": "Lectura e integridad; no prueba funcional completa ni migración en otro equipo",
+  "comprobaciones": {
+    "documentos_requeridos": 14,
+    "enlaces_locales": 59,
+    "modelo_sha256": "085d293e88acb9ca0e76925a47c5f1f9f0b1c11f8771efed6387fddc813f5477",
+    "piloto_completado": true,
+    "particiones": {
+      "train": 256,
+      "val": 64,
+      "test": 32
+    },
+    "datos": {
+      "faltantes": [],
+      "hashes_verificados": true,
+      "modificados": []
+    },
+    "originales": {
+      "verificados": 689,
+      "faltantes": [],
+      "modificados": []
+    }
+  },
+  "errores": []
+}

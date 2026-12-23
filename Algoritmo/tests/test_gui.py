@@ -9,7 +9,6 @@ import time
 import unittest
 
 AVAILABLE = importlib.util.find_spec("PySide6") is not None
-ROOT = Path(__file__).resolve().parents[1]
 
 if AVAILABLE:
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -84,8 +83,55 @@ class GuiTests(unittest.TestCase):
         self.window.synthetic_button.click()
         self.assertIsNone(self.window.source)
 
+    def test_custom_mask_activates_comparison_and_is_reset_with_source(self):
+        from PIL import Image
+        root = Path(self.temp.name)
+        photo = root / "imagen de usuario.png"
+        mask = root / "etiquetas.png"
+        Image.new("RGB", (128, 64), "navy").save(photo)
+        binary = Image.new("L", (128, 64), 0)
+        binary.paste(255, (0, 0, 32, 64))
+        binary.save(mask)
+        w = self.window
+        w.set_source(photo)
+        self.assertFalse(w.scenario_combo.isEnabled())
+        w.set_source(photo, mask)
+        self.assertTrue(w.tabs.isTabEnabled(w.region_tab))
+        self.assertTrue(w.scenario_combo.isEnabled())
+        w.scenario_combo.setCurrentIndex(w.scenario_combo.findData("fondo"))
+        w.loss_spin.setValue(26)
+        self.assertFalse(w.run_button.isEnabled())
+        self.assertIn("ambas regiones", w.eligibility.text())
+        w.loss_spin.setValue(25)
+        self.assertTrue(w.run_button.isEnabled())
+        w.run_button.click()
+        self.wait_for_run()
+        self.assertIsNotNone(w.report, w.log.toPlainText())
+        self.assertEqual(w.report["escenario"], "fondo")
+        self.assertTrue(w.tabs.isTabEnabled(w.compare_tab))
+        self.assertTrue((w.last_output / "comparacion" / "vista.png").is_file())
+        self.assertEqual(w.packet_table.item(0, 7).text(), "Objeto")
+        self.assertEqual(w.packet_table.item(4, 7).text(), "Fondo")
+        cases = w.report["comparacion"]
+        self.assertEqual(cases["fondo"]["indices_borrados"], w.report["indices_borrados"])
+        self.assertEqual(set(cases), {"general", "objeto", "fondo"})
+        for scenario, detail in cases.items():
+            self.assertEqual(len(set(detail["indices_borrados"])), 64)
+            if scenario != "general":
+                self.assertTrue(all(w.regions.labels[i] == scenario for i in detail["indices_borrados"]))
+        w.tabs.setCurrentIndex(w.compare_tab)
+        w.comparison_mode.setCurrentIndex(1)
+        self.assertTrue(w.compare_panels["objeto"][1].isHidden())
+        w.use_synthetic()
+        self.assertFalse(w.tabs.isTabEnabled(w.compare_tab))
+        self.assertFalse(w.tabs.isTabEnabled(w.region_tab))
+        self.assertIsNone(w.regions)
+        self.assertIsNone(w.custom_mask)
+        self.assertEqual(w.scenario_combo.currentData(), "general")
+
     def test_end_to_end_synthetic_run_keeps_interface_responsive(self):
-        self.window.output_root = ROOT / "resultados" / "verificacion" / "interfaz_e2e"
+        # Al ejecutar unittest sin verificar.py, las capturas son temporales.
+        evidence = Path(os.environ.get("CNN_JSCC_TEST_OUTPUT", self.temp.name))
         ticks = []
         timer = QTimer()
         timer.setInterval(20)
@@ -108,7 +154,7 @@ class GuiTests(unittest.TestCase):
         self.assertTrue(self.window.run_button.isEnabled())
         self.assertTrue(all(panel.pixmap is not None for panel in self.window.panels))
         self.assertFalse(self.window.report["entrenamiento_realizado"])
-        screenshot = ROOT / "resultados" / "verificacion" / "interfaz.png"
+        screenshot = evidence / "interfaz.png"
         self.assertTrue(self.window.grab().save(str(screenshot)))
         self.window.tabs.setCurrentIndex(1)
         self.app.processEvents()

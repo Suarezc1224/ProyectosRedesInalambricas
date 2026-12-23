@@ -1,0 +1,12 @@
+{
+  "paginas": 20,
+  "incluye_portada": true,
+  "notas_de_contenido": 19,
+  "compilacion": "dos pasadas correctas, sin advertencias ni desbordes",
+  "revision": "20 diapositivas renderizadas y revisadas; diapositiva 18 ajustada para evitar desborde",
+  "archivos": {
+    "entregables_1_2.tex": "368298014ec94208b059415d49d0cbc03d4ac5887f4fa431133932c8b8f19fe3",
+    "entregables_1_2.pdf": "4e3e1158f642d6d8a6c397a54d3765277f3f701310f36e8bc1d4803659405351",
+    "guion_exposicion.txt": "241b0d0a6119888641e696a503f905a7eb8900c17695cb398d5835959ef466d7"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "val_aptas_25": 17,
+  "igualdad_de_emisiones_y_reconstrucciones_entre_tres_ejecuciones": true,
+  "escenarios_25": {
+    "general": {
+      "objeto": 30,
+      "fondo": 25,
+      "mixto": 4,
+      "inválido": 5
+    },
+    "objeto": {
+      "objeto": 64,
+      "fondo": 0,
+      "mixto": 0,
+      "inválido": 0
+    },
+    "fondo": {
+      "objeto": 0,
+      "fondo": 64,
+      "mixto": 0,
+      "inválido": 0
+    }
+  },
+  "cero_igual_a_sin_perdidas_en_los_tres": true,
+  "total_solo_general": true,
+  "exclusion_con_motivo_si_k_supera_capacidad_comun": true
+}

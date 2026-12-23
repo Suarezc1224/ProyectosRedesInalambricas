@@ -1,0 +1,3 @@
+abrir_interfaz.cmd --comprobar
+Interfaz y modelo piloto verificados.
+Salida: 0

@@ -1,0 +1,105 @@
+{
+  "fecha_utc": "2026-12-23T16:05:06.973456+00:00",
+  "particion": "val",
+  "imagenes": 64,
+  "pares": 320,
+  "ejemplo": "377583",
+  "manifiesto_sha256": "8b2c1c2a782f09dc607beb4e9e417366a95630709db761652e348a8ca03eb91b",
+  "piloto": {
+    "sha256": "085d293e88acb9ca0e76925a47c5f1f9f0b1c11f8771efed6387fddc813f5477",
+    "epoca": 29,
+    "configuracion": {
+      "image_height": 256,
+      "image_width": 256,
+      "patch_size": 16,
+      "latent_dim": 64
+    }
+  },
+  "detalle": {
+    "sha256": "af66c34e91e7b3a07201bc2d27ab9219cf5e210ee71a72a9025438f21928346e",
+    "epoca": 15,
+    "configuracion": {
+      "image_height": 256,
+      "image_width": 256,
+      "patch_size": 16,
+      "latent_dim": 384,
+      "architecture": "detail_v1"
+    }
+  },
+  "paquetes_por_imagen": 256,
+  "bytes_por_paquete": 256,
+  "test_usado": false,
+  "metricas": "Media por imagen RGB [0,1] antes de exportar a PNG. SSIM gaussiana 11x11, sigma 1,5, sin borde.",
+  "condiciones": [
+    {
+      "objetivo_pct": 0,
+      "k": 0,
+      "tasa_efectiva": 0.0,
+      "mse_piloto": 0.011148303918162128,
+      "psnr_db_piloto": 20.24857668134716,
+      "ssim_piloto": 0.48299292428418994,
+      "mse_detalle": 0.00018016556305155973,
+      "psnr_db_detalle": 38.40690488312248,
+      "ssim_detalle": 0.9767988286912441,
+      "reduccion_mse_pct": 98.38391952377576,
+      "mejora_psnr": 64,
+      "mejora_ssim": 64
+    },
+    {
+      "objetivo_pct": 10,
+      "k": 26,
+      "tasa_efectiva": 0.1015625,
+      "mse_piloto": 0.011885964711837005,
+      "psnr_db_piloto": 19.942031680711494,
+      "ssim_piloto": 0.47289917641319335,
+      "mse_detalle": 0.0018756329754978651,
+      "psnr_db_detalle": 27.955080436128156,
+      "ssim_detalle": 0.9166069431230426,
+      "reduccion_mse_pct": 84.2197665820936,
+      "mejora_psnr": 64,
+      "mejora_ssim": 64
+    },
+    {
+      "objetivo_pct": 25,
+      "k": 64,
+      "tasa_efectiva": 0.25,
+      "mse_piloto": 0.013528191415389301,
+      "psnr_db_piloto": 19.33551561511199,
+      "ssim_piloto": 0.45525662135332823,
+      "mse_detalle": 0.0046104643697617576,
+      "psnr_db_detalle": 24.158004588894578,
+      "ssim_detalle": 0.8306669592857361,
+      "reduccion_mse_pct": 65.91958061358432,
+      "mejora_psnr": 64,
+      "mejora_ssim": 64
+    },
+    {
+      "objetivo_pct": 50,
+      "k": 128,
+      "tasa_efectiva": 0.5,
+      "mse_piloto": 0.018524486258684192,
+      "psnr_db_piloto": 17.835275187222916,
+      "ssim_piloto": 0.4144193211104721,
+      "mse_detalle": 0.010202125755313318,
+      "psnr_db_detalle": 20.630377695059046,
+      "ssim_detalle": 0.6827276451513171,
+      "reduccion_mse_pct": 44.92626887004432,
+      "mejora_psnr": 64,
+      "mejora_ssim": 64
+    },
+    {
+      "objetivo_pct": 100,
+      "k": 256,
+      "tasa_efectiva": 1.0,
+      "mse_piloto": 0.09738520573591813,
+      "psnr_db_piloto": 10.548982525037898,
+      "ssim_piloto": 0.2526825541863218,
+      "mse_detalle": 0.07885692498530261,
+      "psnr_db_detalle": 11.409315542382515,
+      "ssim_detalle": 0.33364364493172616,
+      "reduccion_mse_pct": 19.025765372267244,
+      "mejora_psnr": 43,
+      "mejora_ssim": 62
+    }
+  ]
+}

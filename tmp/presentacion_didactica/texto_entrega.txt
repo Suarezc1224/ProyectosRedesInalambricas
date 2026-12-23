@@ -1,0 +1,714 @@
+Transmisión y reconstrucción de imágenes con CNN-JSCC
+      Qué se hizo, para qué sirve y cómo funciona el programa
+
+
+                Sebastian Patricio Chunchi Castillo
+                    Edgar Joel Suárez Jaigua
+
+
+          Entregables 1.1 y 1.2 y evolución del programa
+              Evidencias hasta el 23 de diciembre de 2026
+Qué se hizo y para qué sirve
+
+
+
+     Etapa            Qué se hizo                                       Para qué
+
+     1.1 Prototipo    CNN, paquetes espaciales y ca-                    Controlar de dónde procede ca-
+                      nal PEC                                           da paquete perdido
+     1.2 Piloto       Entrenamiento del codificador y                   Aprender a reconstruir con re-
+                      decodificador                                     cepción completa y parcial
+     Versión actual   Validación 1.3 y modelo Detalle                   Comprobar el flujo y mejorar la
+                                                                        reconstrucción
+
+
+                               Fuente: Informes 1.1, 1.2 y 1.3; MODELO_DETALLE.md.
+
+
+
+
+                                                                                                          2 / 39
+La investigación compara la ubicación de las pérdidas
+
+
+  Pregunta
+  ¿Qué cambia al perder la misma cantidad de paquetes en regiones de objeto, fondo o
+  toda la imagen?
+
+        Una imagen contiene regiones con distinto contenido.
+        Cada paquete debe conservar su región de origen.
+        La comparación debe mantener iguales los tamaños de paquete y el número de
+        borrados.
+
+  Estado: el PEC general funciona. La comparación por regiones y la detección siguen
+  pendientes.
+  Fuente: Codex/CONTEXTO.md; PROGRESO.md.
+
+
+
+                                                                                       3 / 39
+El programa tiene dos modos de trabajo
+
+
+
+
+  Entrenar                                         Simular con un modelo
+
+         Procesa imágenes de entrenamiento.            Carga pesos ya aprendidos.
+         Calcula el error y modifica los pesos.        Borra paquetes y reconstruye.
+         Selecciona y guarda un modelo.                Guarda evidencias con pesos fijos.
+  Cargar otra imagen o cambiar la semilla del canal no vuelve a entrenar la red.
+
+
+  Fuente: cnn_jscc/training.py; demo.py; gui.py.
+
+
+
+
+                                                                                            4 / 39
+Una simulación recorre ocho etapas
+
+
+
+          1. Preparar                       2. Separar       3. Codificar     4. Formar
+         imagen RGB                          parches         con la CNN       paquetes
+
+
+
+
+           8. Mostrar                      7. Decodificar      6. Recibir     5. Borrar K
+           y guardar                        con la CNN      y crear máscara    paquetes
+
+
+  Referencia: los mismos latentes también producen una reconstrucción sin borrados.
+
+  Fuente: demo.py; cnn_jscc/pipeline.py.
+
+
+
+
+                                                                                            5 / 39
+La imagen se prepara y se divide en 256 parches
+
+
+         Corregir orientación EXIF y convertir a
+         RGB.
+         Redimensionar a 256 por 256 píxeles.
+         Normalizar valores a [0,1].
+         Separar parches de 16 por 16 sin solaparlos.
+
+
+
+                                                             16 × 16 = 256 posiciones
+                                                        Un parche corresponde a un paquete.
+
+  Fuente: Informe 1.1, sección 3.1; model.py.
+
+
+
+
+                                                                                         6 / 39
+La arquitectura y los pesos cumplen funciones distintas
+
+
+       Concepto             Qué contiene
+
+       Arquitectura         Capas, conexiones y dimensiones programadas en model.py
+       Pesos                Valores numéricos que aprende cada capa durante el entre-
+                            namiento
+       Configuración        Resolución, tamaño de parche, dimensión y variante de red
+       Modelo guardado      Pesos, configuración y procedencia en un archivo .pt
+
+    La misma arquitectura admite distintos entrenamientos. Una arquitectura nueva puede
+                                 requerir pesos diferentes.
+
+                                 Fuente: model.py; config.py; checkpoints.py.
+
+
+
+
+                                                                                          7 / 39
+Por qué se utiliza una CNN por parches
+
+
+         Las convoluciones aprenden características locales de color y estructura.
+         Compartir filtros reduce la cantidad de parámetros necesarios.
+         Codificar cada parche por separado conserva el origen espacial de su paquete.
+         Entrenar ambas redes con el error final ajusta la representación a la reconstrucción.
+
+  CNN-JSCC
+  CNN: red neuronal convolucional. JSCC: codificación conjunta de fuente y canal. El
+  piloto adapta esta idea a un canal de borrado de paquetes.
+
+
+  Fuente: Informe 1.1; model.py; Codex/RESTRICCIONES.md.
+
+
+
+
+                                                                                             8 / 39
+El codificador del piloto genera 64 valores por parche
+
+
+           Capa del codificador                                                Salida por parche
+
+           Entrada RGB                                                         3 × 16 × 16
+           Conv. 3 → 16, núcleo 3, paso 2 + ReLU                               16 × 8 × 8
+           Conv. 16 → 32, núcleo 3, paso 2 + ReLU                              32 × 4 × 4
+           Aplanado y capa lineal                                              512 → 64
+           Normalización de potencia por vector                                64 valores float32
+
+     Los mismos filtros procesan todos los parches. No hay mezcla entre parches antes de
+                                     crear sus paquetes.
+
+                                    Fuente: cnn_jscc/model.py, PatchEncoder.
+
+
+
+
+                                                                                                    9 / 39
+Cada paquete permite localizar su parche de origen
+
+
+
+  Contenido del paquete piloto                    Ejemplo de identificación
+         ID, fila y columna.                      ID = 16 × fila + columna
+         64 valores float32.
+                                                  Fila 2, columna 3: ID 35.
+         256 bytes de carga útil.
+                                                  Su parche comienza en x = 48, y = 32
+         12 bytes de cabecera lógica.
+                                                  píxeles, contando desde cero.
+  Los metadatos del archivo NPZ añaden información al contenedor. La carga útil no
+  equivale al tamaño completo del archivo.
+
+  Fuente: packets.py; Informe 1.1, sección 3.3.
+
+
+
+
+                                                                                         10 / 39
+El canal PEC borra exactamente K paquetes
+
+
+                         K = ⌊256p + 0,5⌋,               pefectiva = K /256
+
+                 Pérdida solicitada   Borrados           Recibidos         Tasa efectiva
+
+                               0%                  0                 256            0%
+                              10 %               26                  230    10,15625 %
+                              25 %               64                  192           25 %
+                             100 %             256                     0          100 %
+
+    Selección uniforme sin reemplazo. La semilla reproduce los ID borrados; los paquetes
+                              recibidos mantienen sus valores.
+                                      Fuente: cnn_jscc/channel.py.
+
+
+
+                                                                                           11 / 39
+La máscara informa al receptor qué paquetes faltan
+
+
+        Reubicar por ID, aunque cambie el orden de
+        llegada.
+        Validar coordenadas, tamaño y duplicados.
+        Completar los latentes ausentes con ceros.
+        Crear máscara: 1 recibido y 0 perdido.
+
+
+
+                                                               Blanco: recibido. Negro: perdido.
+  La máscara distingue un paquete ausente de un cero válido. Indica recepción, no
+  categorías de objetos.
+  Fuente: packets.py; demo_validacion/mascara_recepcion.png.
+
+
+
+                                                                                              12 / 39
+El decodificador del piloto recupera la resolución RGB
+
+
+          Operación                                                           Resolución espacial
+
+          Cuadrícula de 64 latentes + 1 máscara                               16 × 16
+          Conv. 1 × 1 de 65 a 64 y conv. 3 × 3                                16 × 16
+          Conv. transpuesta, 32 canales + ReLU                                32 × 32
+          Conv. transpuesta, 16 canales + ReLU                                64 × 64
+          Conv. transpuesta, 16 canales + ReLU                                128 × 128
+          Conv. transpuesta, 3 canales + Sigmoid                              256 × 256
+
+    El piloto suma 124 963 parámetros. El decodificador combina posiciones, por lo que un
+                           borrado puede afectar regiones vecinas.
+                                 Fuente: cnn_jscc/model.py, SpatialDecoder.
+
+
+
+                                                                                                    13 / 39
+Los pesos iniciales verifican el flujo del prototipo
+
+
+
+
+   Por qué aparece una salida uniforme: la red todavía no aprendió a representar ni
+   reconstruir la entrada.
+   El entregable 1.1 verificó forma, rango, paquetes y borrados. Registró 17 pruebas del
+   algoritmo y después 23 al incorporar la interfaz.
+   Fuente: Informe 1.1, secciones 4 y 7; demo original.
+
+                                                                                           14 / 39
+El entregable 1.2 convierte el prototipo en un modelo aprendido
+
+
+      Pregunta         Respuesta del entregable 1.2
+
+      Qué              Entrenar conjuntamente codificador y decodificador del piloto
+      Para qué         Reducir el error de reconstrucción con y sin paquetes ausentes
+      Cómo             Imágenes COCO, dos etapas de entrenamiento, Adam y error
+                       MSE
+      Qué entrega      Pesos seleccionados, historial, curvas y evidencias reproducibles
+
+    El objetivo de entrenamiento compara la reconstrucción con la propia imagen RGB de
+                                         entrada.
+
+                                   Fuente: Informe 1.2, secciones 1 y 3.
+
+
+
+
+                                                                                           15 / 39
+Los datos se separan antes de ajustar el modelo
+
+
+        Partición              Imágenes            COCO oficial               Uso
+
+        Entrenamiento                    256       train2017                  Actualizar pesos
+        Validación interna                 64      train2017                  Seleccionar el modelo
+        Prueba reservada                   32      val2017                    Evaluación posterior
+       Selección reproducible con semilla 2026 y sin solapamiento.
+       Manifiesto con ID, licencia, ruta y huella de integridad.
+       Mismo preprocesamiento RGB, sin aumento de datos.
+                    Las 32 imágenes de prueba permanecen reservadas.
+
+                             Fuente: Informe 1.2, sección 2; datos/coco_piloto/manifiesto.json.
+
+
+
+
+                                                                                                      16 / 39
+Un lote recorre codificación, error y actualización
+
+
+               8 imágenes
+                                                  Codificador   Decodificador   Comparar con
+                de entre-
+                                                y máscara PEC    reconstruye     la entrada
+                namiento
+
+
+
+
+                  Retropropagación y Adam actualizan ambas redes
+
+   Un paso actualiza los pesos con un lote.
+   Una época recorre las 256 imágenes: 256/8 = 32 pasos.
+
+   Fuente: cnn_jscc/training.py, bucle de entrenamiento.
+
+
+
+
+                                                                                               17 / 39
+MSE indica cuánto difieren los valores de los píxeles
+
+
+                                                            M
+                                                         1 X
+                                                 MSE =         (xi − x̂i )2
+                                                         M i=1
+
+          xi : valor original de un canal de color; x̂i : valor reconstruido.
+          Se elevan al cuadrado las diferencias y se promedian.
+          La retropropagación calcula cómo cambiar los pesos para reducir ese error.
+          Adam realiza la actualización; la tasa de aprendizaje controla su magnitud.
+
+  Interpretación
+  Un MSE menor indica mayor coincidencia de píxeles. MSE = 0,01 no significa
+  automáticamente 1 % de error ni mide detección de objetos.
+  Fuente: training.py; Informe 1.2, sección 3.
+
+                                                                                        18 / 39
+El piloto aprende en dos etapas
+
+
+
+  1. Recepción completa                                         2. Borrados aleatorios
+  10 épocas                                                     20 épocas
+
+         Todos los paquetes disponibles.                            Tasa por imagen entre 0 y 30 %.
+         Adam con tasa 0,001.                                       Adam con tasa 0,0005.
+         Aprender la reconstrucción básica.                         Ajustarse a información ausente.
+  La segunda etapa recupera el mejor estado sin pérdidas y su optimizador. Total:
+  30 × 32 = 960 actualizaciones.
+
+  Fuente: Informe 1.2, sección 3; resumen_entrenamiento.json.
+
+
+
+
+                                                                                                       19 / 39
+La validación seleccionó los pesos de la época 29
+
+
+
+          Después de cada época se evalúan las mismas 64 imágenes.
+          Se calculan MSE sin pérdidas y con 25 % de pérdidas.
+          Las máscaras de validación son fijas, con semilla derivada 2029.
+       Durante validación no se actualizan los pesos.
+                                       MSE0 % + MSE25 %
+                                  C=
+                                                 2
+  Selección: menor C entre épocas de la segunda etapa. La época 29 superó a la 30 según
+  ese criterio.
+
+  Fuente: Informe 1.2, sección 4; training.py.
+
+
+
+
+                                                                                     20 / 39
+Las curvas muestran aprendizaje y adaptación al borrado
+
+                                                                           Cómo leerla
+                                                                                Horizontal: época.
+                                                                                Vertical: MSE, menor
+                                                                                es mejor.
+                                                                                Verde: entrenamiento.
+                                                                                Azul: validación al
+                                                                                0 %.
+                                                                                Naranja: validación al
+                                                                                25 %.
+                                                                               Línea vertical: inicio
+                                                                               de borrados.
+  El cambio de condición explica el repunte inicial de entrenamiento. Ejecución histórica: unos 282
+  segundos en CPU, con 4 hilos.
+  Fuente: Historial del piloto; curva_entrenamiento.png.
+                                                                                                      21 / 39
+El piloto redujo el MSE promedio un 84,52 %
+
+
+                    Validación interna                         Inicial           Época 29
+
+                    Sin pérdidas                       0,07968376             0,01114830
+                    Con 25 % de pérdidas               0,07968416             0,01351989
+                    Promedio                         0,07968396             0,01233410
+
+
+                                     0,01233410
+                                                              
+                             100 1 −                               ≈ 84,52 %
+                                     0,07968396
+    Alcance: reducción del error en validación del piloto. No equivale a un porcentaje de
+                              mejora perceptual o semántica.
+                           Fuente: modelos/entregable_1_2/resumen_entrenamiento.json.
+
+
+
+                                                                                            22 / 39
+El piloto permite separar dos fuentes de deterioro
+
+
+      Entrada procesada                                  Piloto sin pérdidas             Piloto con 25 %
+
+
+
+
+  Original frente a sin pérdidas: efecto de la representación y reconstrucción.
+  Sin pérdidas frente a con pérdidas: efecto adicional del borrado, con pesos fijos.
+  Fuente: Demo original de validación 1.2. COCO 377583, CC BY-NC 2.0 según manifiesto.
+
+
+
+                                                                                                           23 / 39
+El archivo .pt conserva lo que aprendió la red
+
+
+         Guardar configuración, pesos y metadatos del entrenamiento.
+         Leer el archivo con torch.load y weights_only=True.
+         Crear la arquitectura indicada por su configuración.
+         Asignar los pesos con load_state_dict y activar modo de evaluación.
+
+  Archivo del piloto
+  modelos/entregable_1_2/modelo_entrenado.pt
+
+  Los estados iniciales o incompletos se rechazan al cargar como modelos entrenados.
+
+  Fuente: cnn_jscc/checkpoints.py.
+
+
+
+
+                                                                                       24 / 39
+La versión actual añade validación y otro modelo
+
+
+
+       Elemento              Estado observado en el proyecto
+
+       Piloto 1.2            Modelo original, 30 épocas, seleccionado en la 29
+       Validación 1.3        320 casos funcionales con cinco condiciones de pérdida
+       Detalle               Variante cuantizada posterior, seleccionada en la época 15
+       Interfaz actual       Carga Detalle y permite alternar a Piloto 1.2
+
+   Los resultados históricos de 1.2 y 1.3 corresponden al piloto original. La mejora Detalle
+                                   tiene registros separados.
+
+                               Fuente: Informe 1.3; MODELO_DETALLE.md; gui.py.
+
+
+
+
+                                                                                           25 / 39
+Detalle cambia la representación, con 256 bytes por paquete
+
+
+      Componente          Piloto 1.2                                    Detalle
+
+      Codificación        Dos convoluciones y capa li-                  Análisis convolucional local
+                          neal por parche                               de bloques 4 por 4
+      Representación      64 valores float32                            384 índices cuantizados, con
+                                                                        4 a 8 bits
+      Carga útil          256 bytes por paquete                         256 bytes por paquete
+      Reconstrucción      Convoluciones transpuestas                    Síntesis, PixelShuffle y CNN
+                                                                        residual
+
+     Ambos mantienen 256 paquetes y la misma correspondencia espacial. Sus formatos
+                      requieren el decodificador correspondiente.
+                            Fuente: MODELO_DETALLE.md; detail.py; bitstream.py.
+
+
+                                                                                                       26 / 39
+Arquitectura de Detalle: análisis, cuantización y síntesis
+
+
+
+           Dividir cada parche en 16 bloques de 4 por 4 píxeles.
+           Aplicar 24 filtros por bloque, inicializados con base coseno y color YCoCg.
+           Cuantizar y empaquetar 384 índices en 256 bytes por parche.
+           Al recibir, estimar medias de bloques ausentes usando vecinos disponibles.
+           Reconstruir con síntesis convolucional, una CNN residual y PixelShuffle(4).
+
+   La inicialización ya aporta una representación útil; el entrenamiento ajusta el análisis y la
+   reconstrucción.
+
+   Fuente: cnn_jscc/detail.py, DetailEncoder y DetailDecoder.
+
+
+
+
+                                                                                              27 / 39
+Detalle tiene su propio entrenamiento y selección
+
+       Parámetro                                  Ejecución documentada
+
+       Datos                                      Los mismos 256 train y 64 de validación
+       Etapa inicial                              8 épocas con recepción completa
+       Etapa con borrados                         10 épocas, mezclando imágenes al 0 % y has-
+                                                  ta 30 %
+       Optimización                               Adam, lote 8, Smooth L1 con beta = 1/255
+       Selección                                  Menor MSE sin pérdidas en segunda etapa
+       Resultado                                  576 pasos; época seleccionada 15
+
+   La derivada usa una aproximación para atravesar el redondeo. El historial conserva MSE
+                       aunque la función optimizada sea Smooth L1.
+                            Fuente: modelos/detalle_coco_v1/resumen_entrenamiento.json.
+
+
+                                                                                                28 / 39
+Detalle mejora la reconstrucción del ejemplo sin borrados
+
+     Entrada procesada                                   Piloto 1.2            Detalle
+
+
+
+
+  Ejemplo COCO 377583: PSNR de 23,74 dB con el piloto y 41,39 dB con Detalle.
+  Se distinguen mejor juntas y tiradores. Es un ejemplo de validación interna, no una
+  medición de detección.
+  Fuente: MODELO_DETALLE.md; comparación/ejemplo. COCO 377583, CC BY-NC 2.0.
+
+
+                                                                                         29 / 39
+La comparación usa las mismas imágenes y borrados
+
+        Pérdida      K     PSNR piloto           PSNR Detalle             SSIM piloto          SSIM Detalle
+
+             0%       0              20,25                    38,41              0,4830             0,9768
+           10 %     26               19,94                    27,96              0,4729             0,9166
+           25 %     64               19,34                    24,16              0,4553             0,8307
+           50 %    128               17,84                    20,63              0,4144             0,6827
+          100 %    256               10,55                    11,41              0,2527             0,3336
+
+   Promedios por imagen sobre 64 imágenes de validación, con una realización por tasa e imagen.
+                                        PSNR en dB.
+    Al 0 %, las 64 imágenes mejoraron en ambas métricas. Con pérdida total, la salida es
+                                independiente de la escena.
+                      Fuente: resultados/detalle_v1/comparacion/resumen.json; MODELO_DETALLE.md.
+
+
+                                                                                                              30 / 39
+La aplicación reúne entrada, resultados y trazabilidad
+
+
+
+
+  Fuente: resultados/detalle_v1/controles/gui_25.png. Imagen COCO 377583, CC BY-NC 2.0.
+
+                                                                                          31 / 39
+Cómo ejecutar una comparación en la aplicación
+
+
+         Abrir abrir_interfaz.cmd y comprobar el nombre del modelo cargado.
+         Elegir una imagen real o el patrón sintético de ingeniería.
+         Fijar una pérdida, por ejemplo 25 %, y una semilla, por ejemplo 2026.
+         Ejecutar: se generan la referencia sin pérdidas y la salida tras el canal.
+         Para comparar modelos, alternar Detalle y Piloto 1.2 manteniendo imagen, tasa y
+         semilla.
+
+  Pesos iniciales permite observar el control sin aprendizaje del piloto. Cada ejecución
+  guarda su propia carpeta de resultados.
+
+  Fuente: gui.py; abrir_interfaz.cmd; MODELO_DETALLE.md.
+
+
+
+
+                                                                                           32 / 39
+Cómo interpretar las tres imágenes y su máscara
+
+      Original procesada                                   Detalle al 0 %            Detalle al 25 %
+
+
+
+
+  Comparar original con 0 % revela el error de representación. Comparar con 25 % añade el
+  efecto del canal.
+  La máscara informa el origen de los paquetes ausentes; la CNN puede extender su efecto
+  a posiciones vecinas.
+  Fuente: Comparación Detalle, ejemplo COCO 377583, CC BY-NC 2.0 según manifiesto.
+
+                                                                                                       33 / 39
+MSE, PSNR y SSIM describen aspectos distintos
+
+
+        Métrica   Qué mide                                                            Mejor dirección
+
+        MSE       Diferencia cuadrática de los píxeles                                Menor
+        PSNR      Error expresado en decibelios                                       Mayor
+        SSIM      Similitud de estructura y contraste                                 Más cercano a 1
+
+     Medición disponible: comparación guardada de Piloto y Detalle sobre validación.
+  Interfaz: muestra imágenes y controles del flujo; no presenta una tabla de estas métricas
+                                para cada imagen propia.
+  Detectar objetos exige además el detector, las anotaciones y métricas como mAP y Recall.
+                            Fuente: comparar_detalle.py; MODELO_DETALLE.md; gui.py.
+
+
+
+
+                                                                                                        34 / 39
+Cada ejecución deja archivos para comprobar lo ocurrido
+
+      Archivo o recurso                         Para qué sirve
+
+      Entrada, reconstrucciones y más-          Inspeccionar las imágenes y el mapa de re-
+      cara PNG                                  cepción
+      Paquetes emitidos y recibidos NPZ         Revisar y conservar las cargas del canal
+      Trazabilidad CSV                          Localizar ID, fila, columna y estado de cada
+                                                paquete
+      Registro JSON y configuración             Recuperar semilla, tasa efectiva, modelo y
+                                                controles
+      Pesos e historiales del entrena-          Identificar de dónde procede cada modelo
+      miento
+
+      En la interfaz, Abrir resultados y Abrir CSV permiten acceder a las evidencias.
+                              Fuente: demo.py; README.md; resultados/interfaz/.
+
+                                                                                               35 / 39
+El código separa arquitectura, canal e interfaz
+
+
+       Módulo                                       Responsabilidad
+
+       model.py, detail.py                          Arquitecturas del piloto y de Detalle
+       packets.py, bitstream.py                     Formato, validación y empaquetado
+       channel.py, pipeline.py                      Borrado exacto y recorrido del receptor
+       training.py, checkpoints.py                  Aprendizaje y recuperación de pesos
+       demo.py, gui.py                              Ejecución, evidencias y controles de es-
+                                                    critorio
+
+        Una nueva ejecución de entrenamiento puede usar la misma arquitectura. Una
+              arquitectura diferente requiere revisar formatos y compatibilidad.
+                                   Fuente: Código actual de Algoritmo/.
+
+
+
+                                                                                               36 / 39
+Las pruebas verifican funcionamiento y consistencia
+
+
+          1.1: 17 pruebas de algoritmo, ampliadas a 23 con interfaz.
+          1.2: suite ampliada de 32 pruebas y MSE recalculado desde los pesos.
+          1.3: 320 casos conformes, 64 imágenes por cinco condiciones de pérdida.
+          Detalle: suite de 37 pruebas y cotejo de interfaz al 0 % y 25 %.
+
+  Qué respaldan
+  Origen y tamaño de paquetes, K exacto, integridad, máscara y concordancia entre rutas.
+  Los conteos corresponden a suites sucesivas y no se suman.
+
+
+  Fuente: Informes 1.1–1.3; detalle_v1/pruebas/pruebas.json; controles/pruebas_gui.json.
+
+
+
+
+                                                                                           37 / 39
+Las etiquetas de objetos pertenecen a la fase siguiente
+
+
+       Recurso                       Estado y significado
+
+       Imagen RGB                    Disponible; es entrada y referencia del entrenamiento
+       Máscara de recepción          Disponible; localiza paquetes recibidos y perdidos
+       Categorías y cajas COCO       Pendiente su integración para visualizar y evaluar de-
+                                     tecciones
+       Máscaras objeto/fondo         Pendientes para definir regiones y escenarios de pér-
+                                     dida
+
+     Después se compararán objeto, fondo y toda la imagen con igual K , y se evaluarán
+                   reconstrucción y detección con un protocolo común.
+                       Fuente: Codex/PROGRESO.md; CONTEXTO.md; MODELO_DETALLE.md.
+
+
+
+                                                                                              38 / 39
+Fuentes y alcance de la exposición
+
+
+          Informes técnicos 1.1, 1.2 y 1.3: implementación, entrenamiento y validación.
+          MODELO_DETALLE.md: variante actual, comparación y límites.
+          Resúmenes JSON e historiales: resultados numéricos y selección de pesos.
+          Código cnn_jscc: arquitectura, carga de modelos y comportamiento de la interfaz.
+
+  Imágenes reales: ejemplo COCO 377583 de validación interna, con licencia CC BY-NC
+  2.0 según manifiesto.
+  Corte de evidencias: registros disponibles hasta el 23 de diciembre de 2026. Las
+  conclusiones semánticas y por región siguen pendientes.
+
+  Fuente: Documentos y registros locales indicados en cada diapositiva.
+
+
+
+
+                                                                                             39 / 39
+

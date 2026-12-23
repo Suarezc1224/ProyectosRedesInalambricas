@@ -1,0 +1,30 @@
+{
+  "imagen": "C:\\Users\\joels\\OneDrive\\Escritorio\\ProyectosRedesInalambricas\\Algoritmo\\datos\\coco_piloto\\imagenes\\val\\000000257910.jpg",
+  "tasa_objetivo": 0.4,
+  "total_paquetes": 256,
+  "k": 102,
+  "escenarios_excluidos": [
+    "general",
+    "objeto",
+    "fondo"
+  ],
+  "regiones": {
+    "formato": "COCO-Stuff 164K",
+    "coco_id": "257910",
+    "particion": "val",
+    "mascara": "C:\\Users\\joels\\OneDrive\\Escritorio\\ProyectosRedesInalambricas\\Algoritmo\\datos\\coco_regiones\\mascaras\\000000257910.png",
+    "sha256": "710b7f0426028e08c1be6ac3375222981ee8faa9a072148c16010c6dc7842a60",
+    "remuestreo": "vecino más cercano",
+    "umbral_provisional": 0.75,
+    "invalidos": "excluir del muestreo regional si hay píxeles sin etiqueta",
+    "paquetes": {
+      "objeto": 119,
+      "fondo": 92,
+      "mixto": 15,
+      "inválido": 30
+    },
+    "k_maximo_comun": 92,
+    "comparable": false,
+    "motivo_exclusion": "Se necesitan 102 paquetes en ambas regiones. Hay 119 de objeto y 92 de fondo. Para comparar, usa como máximo 35.94 % efectivo."
+  }
+}

@@ -14,7 +14,7 @@ def load_checkpoint(path):
     except (OSError, RuntimeError, ValueError, EOFError, pickle.UnpicklingError) as exc:
         raise ValueError(f"No se pudo leer el modelo: {exc}") from exc
     if not isinstance(value, dict) or value.get("format_version") != 1:
-        raise ValueError("El archivo no es un modelo entrenado del entregable 1.2.")
+        raise ValueError("El archivo no es un modelo entrenado compatible con el entregable 1.2 o Detalle.")
     if not isinstance(value.get("model_config"), dict) or not isinstance(value.get("training"), dict):
         raise ValueError("El archivo no contiene la configuración y procedencia del modelo.")
     config = ModelConfig(**value["model_config"])

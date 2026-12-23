@@ -1,0 +1,21 @@
+{
+  "date_local": "2026-12-09",
+  "scope": "Edición del informe Elsevier; sin compilación ni entrenamiento",
+  "sections": [
+    "Introducción",
+    "Trabajos relacionados",
+    "Metodología",
+    "Resultados preliminares"
+  ],
+  "figure_count": 8,
+  "all_figure_paths_exist": true,
+  "labels_unique": true,
+  "cross_references_resolve": true,
+  "citations_resolve": true,
+  "objective_count": 4,
+  "methodology_figure_within_section": true,
+  "section_float_barriers": true,
+  "document_compiled": false,
+  "diagram_rendered_and_visually_reviewed": true,
+  "model_training_repeated": false
+}

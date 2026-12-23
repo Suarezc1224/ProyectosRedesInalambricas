@@ -20,9 +20,11 @@ ANNOTATIONS_URL = BUCKET + "/annotations/annotations_trainval2017.zip"
 class RemoteZip(io.RawIOBase):
     """Archivo seekable con HTTP Range: lee solo las entradas de metadatos necesarias."""
 
-    def __init__(self, url):
+    def __init__(self, url, headers=None):
         self.url = url
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"Range": "bytes=0-0"}), timeout=60) as r:
+        self.headers = headers or {}
+        initial = urllib.request.Request(url, headers={**self.headers, "Range": "bytes=0-0"})
+        with urllib.request.urlopen(initial, timeout=60) as r:
             if r.status != 206:
                 raise OSError("El servidor no admite HTTP Range. No se descargará el archivo completo.")
             self.size = int(r.headers["Content-Range"].split("/")[-1])
@@ -49,7 +51,7 @@ class RemoteZip(io.RawIOBase):
         if size <= 0:
             return b""
         start = self.position
-        request = urllib.request.Request(self.url, headers={"Range": f"bytes={start}-{start + size - 1}"})
+        request = urllib.request.Request(self.url, headers={**self.headers, "Range": f"bytes={start}-{start + size - 1}"})
         with urllib.request.urlopen(request, timeout=120) as r:
             if r.status != 206 or not r.headers["Content-Range"].startswith(f"bytes {start}-"):
                 raise OSError("Respuesta Range incompatible; descarga interrumpida.")
@@ -58,6 +60,11 @@ class RemoteZip(io.RawIOBase):
             raise OSError("Descarga incompleta de metadatos.")
         self.position += size
         return content
+
+    def readinto(self, buffer):
+        data = self.read(len(buffer))
+        buffer[:len(data)] = data
+        return len(data)
 
 
 def write_json(path, value):

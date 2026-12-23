@@ -1,0 +1,7 @@
+{
+  "image_height": 256,
+  "image_width": 256,
+  "patch_size": 16,
+  "latent_dim": 384,
+  "architecture": "detail_v1"
+}

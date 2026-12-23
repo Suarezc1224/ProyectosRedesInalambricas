@@ -1,0 +1,8 @@
+{
+  "pruebas_ejecutadas": 37,
+  "fallos": 0,
+  "errores": 0,
+  "omitidas": 0,
+  "correcto": true,
+  "alcance": "Controles de componentes, entrenamiento sintético e interfaz para la validación funcional."
+}

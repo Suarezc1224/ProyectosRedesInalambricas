@@ -2,19 +2,16 @@
 
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image
 import torch
 from .model import CNNJSCC
 from .packets import PacketBundle, packetize, receive
+from .regions import processed_rgb
 
 
 def load_image(path: Path, model: CNNJSCC) -> tuple[Image.Image, torch.Tensor]:
     """Corrige EXIF y redimensiona a H,W; el original de comparación es el procesado."""
-    c = model.config
-    with Image.open(path) as opened:
-        image = ImageOps.exif_transpose(opened).convert("RGB").resize(
-            (c.image_width, c.image_height), Image.Resampling.BICUBIC
-        )
+    image = processed_rgb(path, model.config)
     pixels = np.asarray(image, dtype=np.float32) / 255.0
     tensor = torch.from_numpy(pixels.copy()).permute(2, 0, 1).unsqueeze(0)
     return image, tensor

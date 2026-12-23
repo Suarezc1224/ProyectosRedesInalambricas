@@ -95,7 +95,7 @@ def validation(model, dataset, masks, batch_size, device):
                 error += (output - images).square().flatten(1).mean(1).sum().item()
             scores.append(error / total)
     return {"mse_sin_perdidas": scores[0], "mse_con_perdidas": scores[1],
-            "criterio_seleccion": (scores[0] + scores[1]) / 2}
+            "criterio_seleccion": scores[0] if model.config.detail else (scores[0] + scores[1]) / 2}
 
 
 def curve_image(history, path):
@@ -123,7 +123,11 @@ def train(manifest_path, output_dir, config=None, warmup_epochs=10, loss_epochs=
     code = output_dir / "codigo"
     code.mkdir()
     code_hashes = {}
-    for source in (Path(__file__), Path(__file__).with_name("model.py"), Path(__file__).with_name("config.py")):
+    sources = ["training.py", "model.py", "config.py"]
+    if config.detail:
+        sources += ["detail.py", "bitstream.py"]
+    for name in sources:
+        source = Path(__file__).with_name(name)
         content = source.read_bytes()
         (code / source.name).write_bytes(content)
         code_hashes[source.name] = hashlib.sha256(content).hexdigest()
@@ -155,6 +159,11 @@ def train(manifest_path, output_dir, config=None, warmup_epochs=10, loss_epochs=
                 "software": {"python": platform.python_version(), "torch": str(torch.__version__),
                              "numpy": np.__version__, "platform": platform.platform()},
                 "started_utc": datetime.now(timezone.utc).isoformat()}
+    if config.detail:
+        scope = "Detalle · " + scope
+        settings.update(scope=scope, selection="Mínimo MSE de validación sin borrados en la segunda etapa",
+                        loss_function="Smooth L1 RGB, beta=1/255. Historial en MSE.",
+                        mixed_stage="Alternar imágenes sin pérdidas y con tasa aleatoria dentro de cada lote.")
     write_json(output_dir / "configuracion_entrenamiento.json", settings)
     write_json(output_dir / "particiones_utilizadas.json", manifest)
     model = CNNJSCC(config).to(device)
@@ -201,16 +210,19 @@ def train(manifest_path, output_dir, config=None, warmup_epochs=10, loss_epochs=
             for images in loader:
                 images = images.to(device)
                 rates = torch.zeros(len(images)) if stage == "sin_perdidas" else torch.rand(len(images), generator=generator) * max_loss
+                if config.detail and stage == "con_borrados":
+                    rates[1::2] = 0
                 mask, discarded = exact_masks(rates, config.packet_count, generator)
                 optimizer.zero_grad(set_to_none=True)
                 prediction = model(images, mask.to(device))
-                loss = nn.functional.mse_loss(prediction, images)
+                mse = nn.functional.mse_loss(prediction, images)
+                loss = nn.functional.smooth_l1_loss(prediction, images, beta=1/255) if config.detail else mse
                 if not torch.isfinite(loss):
                     raise RuntimeError("Pérdida no finita. Entrenamiento interrumpido.")
                 loss.backward()
                 nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
                 optimizer.step()
-                total_error += loss.item() * len(images)
+                total_error += mse.item() * len(images)
                 count += len(images)
                 losses.extend(discarded.tolist())
                 steps += 1

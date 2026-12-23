@@ -1,0 +1,77 @@
+{
+  "entregable": "Variante Detalle",
+  "version_prototipo": "0.1.0",
+  "estado_modelo": "MODELO ENTRENADO; Detalle · COCO 2017 - subconjunto piloto",
+  "entrenamiento_realizado": true,
+  "checkpoint": "C:\\Users\\joels\\OneDrive\\Escritorio\\ProyectosRedesInalambricas\\Algoritmo\\modelos\\detalle_coco_v1\\modelo_entrenado.pt",
+  "checkpoint_sha256": "af66c34e91e7b3a07201bc2d27ab9219cf5e210ee71a72a9025438f21928346e",
+  "training_metadata": {
+    "trained": true,
+    "completed": true,
+    "epoch": 15,
+    "stage": "con_borrados",
+    "seed": 2026,
+    "steps": 480,
+    "scope": "Detalle · COCO 2017 - subconjunto piloto",
+    "manifest_sha256": "8b2c1c2a782f09dc607beb4e9e417366a95630709db761652e348a8ca03eb91b",
+    "data_counts": {
+      "train": 256,
+      "val": 64,
+      "test": 32
+    },
+    "test_used": false,
+    "validation": {
+      "mse_sin_perdidas": 0.00018016556532529648,
+      "mse_con_perdidas": 0.004539682500762865,
+      "criterio_seleccion": 0.00018016556532529648
+    }
+  },
+  "fecha_ejecucion_utc": "2026-12-23T16:05:00.301948+00:00",
+  "imagen_origen": "C:\\Users\\joels\\OneDrive\\Escritorio\\ProyectosRedesInalambricas\\Algoritmo\\datos\\coco_piloto\\imagenes\\val\\000000377583.jpg",
+  "tipo_entrada": "imagen proporcionada por el usuario",
+  "sha256_entrada": "40e45a2ba31a8f00a192ca6916fa4dcd9fa9aab32b1807d190429c9ad851d7e6",
+  "semilla_modelo": 2026,
+  "semilla_canal": 2026,
+  "escenario": "general: selección uniforme sin reemplazo sobre todos los paquetes",
+  "configuracion": {
+    "image_height": 256,
+    "image_width": 256,
+    "patch_size": 16,
+    "latent_dim": 384,
+    "architecture": "detail_v1"
+  },
+  "total_paquetes": 256,
+  "paquetes_recibidos": 256,
+  "paquetes_borrados": 0,
+  "indices_borrados": [],
+  "tasa_objetivo": 0.0,
+  "tasa_efectiva": 0.0,
+  "redondeo_K": "floor(N * p + 0.5), empates hacia arriba",
+  "formato_payload": "detail_v1: 384 índices de 4 a 8 bits en 256 bytes uint8",
+  "payload_bytes_por_paquete": 256,
+  "payload_bits_por_paquete": 2048,
+  "payload_bytes_emitidos": 65536,
+  "payload_bytes_perdidos": 0,
+  "metadatos_logicos_bytes_por_paquete": 12,
+  "metadatos_logicos": "packet_id, fila y columna: tres uint32; configuración e image_id por imagen",
+  "archivo_emitido_bytes": 70102,
+  "nota_tamano": "NPZ incluye estructura del contenedor; no se afirma una tasa de compresión de red.",
+  "parametros_entrenables": 43112,
+  "verificaciones": {
+    "paquetes_recibidos_sin_modificar": true,
+    "posiciones_ausentes_completadas_con_ceros": true,
+    "numero_exacto_de_borrados": true,
+    "mascara_coincide_con_borrados": true,
+    "salida_forma_correcta": true,
+    "salida_finita_en_rango": true
+  },
+  "entorno": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "dispositivo": "cpu"
+  },
+  "limite": "Modelo piloto; esta ejecución no es una evaluación semántica final."
+}

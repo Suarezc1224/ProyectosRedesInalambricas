@@ -1,0 +1,81 @@
+{
+  "fecha_utc": "2026-12-23T15:40:13.334931+00:00",
+  "correcto": true,
+  "alcance": "Validación funcional de CNN-JSCC y PEC general. Sin ajuste ni inferencia sobre test.",
+  "modelo_sha256": "085d293e88acb9ca0e76925a47c5f1f9f0b1c11f8771efed6387fddc813f5477",
+  "epoca": 29,
+  "manifiesto_sha256": "8b2c1c2a782f09dc607beb4e9e417366a95630709db761652e348a8ca03eb91b",
+  "particion": "val",
+  "imagenes": 64,
+  "configuracion": {
+    "image_height": 256,
+    "image_width": 256,
+    "patch_size": 16,
+    "latent_dim": 64
+  },
+  "semilla_base_mas_indice_desde_cero": 2026,
+  "ejemplo_id": "377583",
+  "casos_correctos": 320,
+  "por_condicion": [
+    {
+      "objetivo_pct": 0,
+      "tasa_efectiva": 0.0,
+      "borrados": 0,
+      "recibidos": 256,
+      "casos": 64
+    },
+    {
+      "objetivo_pct": 10,
+      "tasa_efectiva": 0.1015625,
+      "borrados": 26,
+      "recibidos": 230,
+      "casos": 64
+    },
+    {
+      "objetivo_pct": 25,
+      "tasa_efectiva": 0.25,
+      "borrados": 64,
+      "recibidos": 192,
+      "casos": 64
+    },
+    {
+      "objetivo_pct": 50,
+      "tasa_efectiva": 0.5,
+      "borrados": 128,
+      "recibidos": 128,
+      "casos": 64
+    },
+    {
+      "objetivo_pct": 100,
+      "tasa_efectiva": 1.0,
+      "borrados": 256,
+      "recibidos": 0,
+      "casos": 64
+    }
+  ],
+  "max_error_absoluto_ruta": 0.0,
+  "salidas_distintas_con_perdida_total": 1,
+  "entorno": {
+    "python": "3.12.14",
+    "pytorch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "so": "Windows-11-10.0.26300-SP0",
+    "dispositivo": "cpu",
+    "hilos": 1
+  },
+  "codigo_sha256": {
+    "validar_fase_1.py": "c12547175afd99d80e0903683be13fa20d6b75e7212d1fa1bde55193e78c7c6b",
+    "cnn_jscc/__init__.py": "7cddbeb7f88b70fc95c18f49a1a301e19cf2f182214b97abdad8e3863a3da72e",
+    "cnn_jscc/channel.py": "8e446769cc23345e926f83bed2f352836fada683b3ae4a2bd9e3c7601ac6a610",
+    "cnn_jscc/checkpoints.py": "0f18b25486b4fba4e7b790995bb81b7020b811b26c77ebbc89752bfb45dd7a4e",
+    "cnn_jscc/config.py": "d3373511ebc338a515b5475042640dd3f0a4af031f91ba3a580a1135b6d1c30b",
+    "cnn_jscc/gui.py": "bf797db34387b385c823430773e09c6ac9fc9d9718fe8be65ebba3b05fca30c3",
+    "cnn_jscc/model.py": "0cd6f9fc1d7661566c1b6c2d25e6ca1dab521af27e358d09a87cf4b481ab0211",
+    "cnn_jscc/packets.py": "5fd18c8cb425acfe175591d9d4ebcd250f1505c4296e30911ecff3ca5bfaf24d",
+    "cnn_jscc/pipeline.py": "521a68be82874894f2c24baa5e6c71982f47774138f195dd4f0d228c6c6fcd81",
+    "cnn_jscc/plots.py": "2423eec12d1d2caf0fb0fecbb34e6618eda8467b0e5e5e2186dfc4f5c02ec88a",
+    "cnn_jscc/training.py": "6e924e49c03ef915ea27ebffd44f5bae96718bd847dc0993321c3b6c337e6e93",
+    "cnn_jscc/training_gui.py": "770e0c04858df7298f243dfe95bc14b244ba3f5521d11d38887d77b7ba7c8154"
+  }
+}

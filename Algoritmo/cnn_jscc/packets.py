@@ -1,10 +1,16 @@
-"""Paquetes lógicos float32 y recepción por identificador, no por orden de llegada."""
+"""Paquetes de tamaño fijo y recepción por identificador, no por orden de llegada."""
 
 from dataclasses import dataclass
 from pathlib import Path
 import json
 import numpy as np
 from .config import ModelConfig
+from .bitstream import pack_codes, unpack_codes
+
+
+def payload_format(config):
+    """Tipo y elementos por paquete en el canal y en el archivo de intercambio."""
+    return (np.uint8, config.payload_bytes) if config.detail else (np.float32, config.latent_dim)
 
 
 @dataclass(frozen=True)
@@ -23,11 +29,12 @@ class PacketBundle:
 
     @property
     def payload_bytes_per_packet(self):
-        return self.config.latent_dim * np.dtype("float32").itemsize
+        return self.config.payload_bytes
 
     def validate(self, *, complete=False):
         seen = set()
         c = self.config
+        dtype, length = payload_format(c)
         if not isinstance(self.image_id, str) or not self.image_id:
             raise ValueError("Se requiere un identificador de imagen.")
         for packet in self.packets:
@@ -41,8 +48,8 @@ class PacketBundle:
             if packet.packet_id in seen:
                 raise ValueError("Paquete duplicado.")
             seen.add(packet.packet_id)
-            if packet.payload.dtype != np.float32 or packet.payload.shape != (c.latent_dim,):
-                raise ValueError("Cada carga útil debe ser un vector float32 de tamaño fijo.")
+            if packet.payload.dtype != dtype or packet.payload.shape != (length,):
+                raise ValueError("Tipo o longitud de la carga útil incompatible con el formato.")
             if not np.isfinite(packet.payload).all():
                 raise ValueError("La carga útil contiene valores no finitos.")
         if complete and len(seen) != c.packet_count:
@@ -54,9 +61,8 @@ class PacketBundle:
         headers = np.asarray([
             (p.packet_id, p.row, p.col) for p in self.packets
         ], dtype=np.uint32).reshape(-1, 3)
-        payloads = np.asarray([p.payload for p in self.packets], dtype=np.float32).reshape(
-            len(self.packets), self.config.latent_dim
-        )
+        dtype, length = payload_format(self.config)
+        payloads = np.asarray([p.payload for p in self.packets], dtype=dtype).reshape(len(self.packets), length)
         np.savez(
             path, headers=headers, payloads=payloads,
             image_id=np.asarray(self.image_id),
@@ -71,7 +77,8 @@ class PacketBundle:
             headers, payloads = data["headers"], data["payloads"]
             if headers.dtype != np.uint32 or headers.ndim != 2 or headers.shape[1] != 3:
                 raise ValueError("Cabeceras inválidas: se requieren tres enteros uint32.")
-            if payloads.dtype != np.float32 or payloads.shape != (len(headers), config.latent_dim):
+            dtype, length = payload_format(config)
+            if payloads.dtype != dtype or payloads.shape != (len(headers), length):
                 raise ValueError("Cargas útiles incompatibles con las cabeceras.")
             packets = tuple(
                 Packet(int(h[0]), int(h[1]), int(h[2]), z.copy())
@@ -85,9 +92,10 @@ class PacketBundle:
 def packetize(latents: np.ndarray, config: ModelConfig, image_id: str) -> PacketBundle:
     if latents.shape != (config.packet_count, config.latent_dim) or latents.dtype != np.float32:
         raise ValueError("Se espera una matriz float32 de tamaño [N,D].")
+    payloads = pack_codes(latents) if config.detail else latents
     bundle = PacketBundle(image_id, config, tuple(
         Packet(i, i // config.grid_width, i % config.grid_width, z.copy())
-        for i, z in enumerate(latents)
+        for i, z in enumerate(payloads)
     ))
     bundle.validate(complete=True)
     return bundle
@@ -97,9 +105,10 @@ def receive(bundle: PacketBundle) -> tuple[np.ndarray, np.ndarray]:
     """Reconstruye la cuadrícula; los ausentes valen cero y tienen máscara cero."""
     bundle.validate()
     c = bundle.config
-    latents = np.zeros((c.packet_count, c.latent_dim), dtype=np.float32)
+    dtype, length = payload_format(c)
+    payloads = np.zeros((c.packet_count, length), dtype=dtype)
     mask = np.zeros(c.packet_count, dtype=np.float32)
     for packet in bundle.packets:
-        latents[packet.packet_id] = packet.payload
+        payloads[packet.packet_id] = packet.payload
         mask[packet.packet_id] = 1.0
-    return latents, mask
+    return (unpack_codes(payloads) if c.detail else payloads), mask

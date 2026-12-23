@@ -1,0 +1,356 @@
+# RESPALDO INTEGRAL, MEMORIA PERSISTENTE Y MIGRACIÓN DE CODEX
+
+Actúa como arquitecto de software, especialista en gestión del conocimiento, documentación técnica y continuidad de proyectos mediante Codex.
+
+## 1. Objetivo principal
+
+Necesito preparar este proyecto para migrar entre ChatGPT Plus, ChatGPT Business y nuevamente ChatGPT Plus, o entre diferentes cuentas, sesiones, modelos, equipos e instalaciones de Codex, minimizando la pérdida de contexto, instrucciones, conocimientos, configuraciones y avances.
+
+Debes transformar el contexto relevante de nuestras conversaciones y del estado actual del proyecto en una memoria persistente, portable, organizada y actualizable, almacenada localmente dentro del propio proyecto.
+
+El objetivo es que una nueva instancia de Codex, sin acceso a nuestras conversaciones anteriores, pueda comprender el proyecto y continuar trabajando desde el punto actual.
+
+## 2. Análisis integral del proyecto
+
+Antes de realizar modificaciones, analiza:
+
+- El historial de conversaciones disponible en la sesión.
+- Las instrucciones que te he proporcionado.
+- La estructura actual de archivos y carpetas.
+- Los objetivos generales y específicos.
+- El alcance y las restricciones.
+- Las metodologías utilizadas.
+- El código existente y su funcionamiento.
+- Las decisiones técnicas, metodológicas y estratégicas.
+- Las correcciones que he solicitado.
+- Las preferencias de trabajo aplicables al proyecto.
+- Los resultados obtenidos.
+- Los errores solucionados y pendientes.
+- Las herramientas, modelos, librerías y dependencias.
+- Los entornos virtuales, contenedores y configuraciones.
+- Los repositorios y ramas de Git, si existen.
+- Las habilidades, agentes, scripts y automatizaciones existentes.
+- Las referencias bibliográficas y fuentes utilizadas, cuando corresponda.
+- Las tareas completadas, pendientes y planificadas.
+- Las alternativas descartadas y las razones de su exclusión.
+
+Diferencia claramente entre información confirmada, estimada, inferida, pendiente de verificar y no disponible.
+
+No inventes información de conversaciones anteriores a las que no tengas acceso.
+
+## 3. Creación de la carpeta Codex
+
+Crea una carpeta denominada exactamente `Codex` dentro de la raíz del proyecto actual.
+
+Esta carpeta será el centro de documentación, memoria, respaldo y continuidad de Codex para este proyecto.
+
+Adapta la estructura según la naturaleza y complejidad del proyecto.
+
+Como estructura inicial, considera:
+
+- `README.md`
+- `CONTEXTO.md`
+- `PROGRESO.md`
+- `DECISIONES.md`
+- `ARQUITECTURA.md`
+- `ENTORNO.md`
+- `RESTRICCIONES.md`
+- `PENDIENTES.md`
+- `HISTORIAL.md`
+- `MIGRACION.md`
+- `INVENTARIO.md`
+- `VALIDACION.md`
+- `skills/`
+- `agents/`
+- `prompts/`
+- `config/`
+- `references/`
+- `sessions/`
+- `scripts/`
+
+Evita generar archivos vacíos, redundantes o innecesarios. Cada archivo debe aportar información útil y verificable.
+
+## 4. Documentación del contexto
+
+### README.md
+
+Incluye el índice general de la carpeta Codex, la finalidad de cada archivo y el orden recomendado para recuperar el contexto del proyecto.
+
+### CONTEXTO.md
+
+Conserva toda la información relevante necesaria para comprender el proyecto:
+
+- Antecedentes.
+- Problemática.
+- Justificación.
+- Objetivos.
+- Alcance.
+- Metodología.
+- Contexto técnico y conceptual.
+- Instrucciones previas.
+- Requisitos.
+- Preferencias del usuario.
+- Estado general del proyecto.
+
+### PROGRESO.md
+
+Documenta el estado actual del proyecto, actividades realizadas, entregables, resultados, avances verificados y punto exacto desde el cual debe continuar una nueva sesión.
+
+### DECISIONES.md
+
+Registra las decisiones importantes, incluyendo su justificación, alternativas descartadas, fecha conocida y consecuencias para el proyecto.
+
+### ARQUITECTURA.md
+
+Describe la estructura y funcionamiento del proyecto, sus componentes, relaciones, flujos de trabajo, entradas, salidas y dependencias.
+
+Incluye diagramas cuando aporten valor.
+
+### ENTORNO.md
+
+Documenta sistemas operativos, versiones, librerías, herramientas, entornos virtuales, contenedores, rutas relevantes, comandos de ejecución, instalación y reproducción.
+
+Utiliza rutas relativas cuando sea posible para facilitar la portabilidad.
+
+### RESTRICCIONES.md
+
+Conserva todas las reglas que deben respetarse, incluyendo archivos protegidos, carpetas autorizadas, procedimientos prohibidos, límites metodológicos y requisitos de seguridad.
+
+### PENDIENTES.md
+
+Organiza las tareas pendientes según prioridad, dependencias, criterios de aceptación y próximos pasos.
+
+### HISTORIAL.md
+
+Registra cronológicamente los cambios, correcciones, acontecimientos y avances relevantes del proyecto.
+
+### INVENTARIO.md
+
+Identifica los archivos, recursos, repositorios, scripts, configuraciones, resultados y dependencias importantes, indicando su ubicación y propósito.
+
+### VALIDACION.md
+
+Incluye procedimientos para verificar que el proyecto continúa funcionando correctamente, así como pruebas existentes, resultados esperados y problemas conocidos.
+
+### MIGRACION.md
+
+Documenta el procedimiento completo para recuperar el proyecto desde una nueva sesión, cuenta, equipo o espacio de trabajo de Codex.
+
+## 5. Instrucciones persistentes mediante AGENTS.md
+
+Revisa si existe un archivo `AGENTS.md` en la raíz del proyecto.
+
+Si no existe, créalo.
+
+Si existe, conserva sus instrucciones originales e integra cuidadosamente las nuevas indicaciones sin eliminar contenido válido.
+
+Este archivo debe contener:
+
+- Una descripción breve del proyecto.
+- Las instrucciones principales de trabajo.
+- Las restricciones obligatorias.
+- Las convenciones del proyecto.
+- Las condiciones de seguridad.
+- Las referencias a los documentos de la carpeta `Codex`.
+- El procedimiento para recuperar el contexto.
+- Las reglas para mantener actualizada la memoria del proyecto.
+
+Mantén este archivo conciso. La información detallada debe permanecer dentro de la carpeta `Codex` y consultarse cuando sea pertinente.
+
+Respeta cualquier archivo AGENTS.md adicional existente en los subdirectorios.
+
+## 6. Habilidades o skills
+
+Identifica los procedimientos repetitivos y conocimientos especializados que puedan convertirse en habilidades reutilizables.
+
+Revisa las habilidades existentes antes de crear nuevas.
+
+Según las características del proyecto, considera habilidades para:
+
+- Recuperar el contexto.
+- Analizar el proyecto.
+- Continuar tareas pendientes.
+- Revisar código.
+- Detectar y solucionar errores.
+- Ejecutar simulaciones.
+- Analizar resultados.
+- Realizar pruebas.
+- Elaborar documentación.
+- Gestionar referencias.
+- Generar informes.
+- Actualizar la memoria persistente.
+- Preparar futuras migraciones.
+
+Crea únicamente habilidades justificadas por las necesidades reales del proyecto.
+
+Cada habilidad debe incluir su correspondiente `SKILL.md`, descripción, condiciones de activación, instrucciones, restricciones, entradas y resultados esperados.
+
+Utiliza el formato y las ubicaciones nativas compatibles con la versión instalada de Codex, como `.agents/skills/`, cuando corresponda.
+
+Mantén un inventario y las referencias correspondientes dentro de `Codex/skills/`. Evita duplicaciones innecesarias y documenta cualquier copia o enlace utilizado.
+
+## 7. Agentes especializados
+
+Identifica si el proyecto se beneficiaría de agentes especializados.
+
+Considera, únicamente cuando corresponda:
+
+- Agente coordinador.
+- Agente investigador.
+- Agente desarrollador.
+- Agente de revisión de código.
+- Agente de validación.
+- Agente de simulación.
+- Agente de análisis de resultados.
+- Agente de documentación.
+- Agente de mantenimiento del contexto.
+
+Define para cada agente:
+
+- Nombre.
+- Propósito.
+- Responsabilidades.
+- Restricciones.
+- Herramientas necesarias.
+- Información de entrada.
+- Resultados esperados.
+- Coordinación con otros agentes.
+
+Utiliza los formatos nativos de agentes personalizados o subagentes que sean compatibles con la instalación actual de Codex.
+
+Si no están disponibles, conserva sus definiciones como instrucciones reutilizables dentro de `Codex/agents/`.
+
+No simules la existencia de agentes que no hayan sido configurados realmente.
+
+## 8. Configuraciones y portabilidad
+
+Documenta las configuraciones necesarias para continuar el proyecto en diferentes instalaciones de Codex.
+
+Identifica, cuando existan:
+
+- Configuraciones propias de Codex.
+- Servidores MCP.
+- Plugins.
+- Herramientas externas.
+- Permisos necesarios.
+- Dependencias globales.
+- Integraciones.
+- Configuraciones de ejecución.
+- Variables de entorno requeridas.
+- Modelos y parámetros relevantes.
+
+Diferencia las configuraciones locales del proyecto de las que dependen de una cuenta, equipo o espacio de trabajo.
+
+No copies contraseñas, tokens, claves API, credenciales, cookies ni otros secretos.
+
+Documenta únicamente sus nombres, requisitos y procedimientos seguros de configuración.
+
+No modifiques configuraciones globales sin mi autorización.
+
+## 9. Conservación del historial de sesiones
+
+Dentro de `Codex/sessions/`, crea un registro de las sesiones relevantes disponibles.
+
+Cada registro debe incluir:
+
+- Fecha.
+- Objetivo de la sesión.
+- Solicitudes del usuario.
+- Decisiones tomadas.
+- Archivos modificados.
+- Procedimientos ejecutados.
+- Resultados obtenidos.
+- Errores encontrados.
+- Soluciones aplicadas.
+- Tareas pendientes.
+- Punto de continuación.
+
+Conserva las instrucciones originales textualmente cuando su redacción exacta sea importante.
+
+No inventes conversaciones a las que no tengas acceso.
+
+## 10. Sistema de actualización permanente
+
+Establece un mecanismo para que futuras sesiones de Codex mantengan actualizada esta documentación.
+
+Antes de iniciar una tarea importante:
+
+1. Consulta AGENTS.md.
+2. Revisa el índice de la carpeta Codex.
+3. Recupera únicamente el contexto relevante.
+4. Verifica las restricciones y el estado actual.
+
+Después de finalizar una tarea importante:
+
+1. Actualiza PROGRESO.md.
+2. Registra nuevas decisiones.
+3. Actualiza las tareas pendientes.
+4. Documenta los cambios realizados.
+5. Guarda un resumen de la sesión.
+6. Actualiza las habilidades o configuraciones afectadas.
+7. Registra los resultados de las validaciones realizadas.
+
+Evita repetir información entre documentos.
+
+## 11. Seguridad y conservación del proyecto original
+
+Durante este proceso:
+
+- No elimines archivos originales.
+- No modifiques código funcional innecesariamente.
+- No alteres resultados existentes.
+- No ejecutes nuevamente simulaciones, entrenamientos o experimentos costosos.
+- No reinstales dependencias innecesariamente.
+- No elimines entornos virtuales ni contenedores.
+- No cambies repositorios externos.
+- No modifiques otros proyectos.
+- No mezcles contextos de proyectos diferentes.
+- No sobrescribas instrucciones existentes sin conservar su contenido válido.
+- No realices commits ni pushes automáticamente.
+- No publiques información privada.
+- No copies datos sensibles a servicios externos.
+
+Trabaja exclusivamente dentro del alcance autorizado para este proyecto.
+
+## 12. Prueba de recuperación del contexto
+
+Una vez creada la estructura, realiza una revisión desde la perspectiva de una nueva instancia de Codex que no dispone del historial de conversaciones.
+
+Comprueba si la documentación permite:
+
+- Comprender la finalidad del proyecto.
+- Identificar sus restricciones.
+- Conocer las decisiones previas.
+- Identificar archivos y recursos relevantes.
+- Comprender el entorno de ejecución.
+- Reproducir los procedimientos documentados.
+- Identificar tareas pendientes.
+- Continuar desde el estado actual.
+- Evitar repetir trabajo previamente realizado.
+
+Identifica cualquier información faltante y documéntala explícitamente.
+
+No declares que la migración es completamente reproducible si todavía existen dependencias, permisos o información que no han podido verificarse.
+
+## 13. Entrega final
+
+No te limites a proponer una estructura o mostrar ejemplos.
+
+Utiliza las herramientas disponibles para crear realmente los archivos y carpetas dentro del proyecto actual.
+
+Al finalizar, presenta:
+
+- Árbol definitivo de carpetas y archivos.
+- Resumen de la información conservada.
+- Habilidades creadas.
+- Agentes configurados o documentados.
+- Configuraciones necesarias.
+- Archivos originales modificados y justificación.
+- Información que no pudo recuperarse.
+- Dependencias de la cuenta o espacio de trabajo.
+- Riesgos asociados a la migración.
+- Instrucciones exactas para continuar desde otra instancia de Codex.
+
+El resultado debe ser una memoria persistente, modular, portable, verificable y actualizable del proyecto, que reduzca al mínimo la dependencia del historial de conversaciones de ChatGPT o Codex.
+
+Comienza analizando el proyecto actual y procede con la implementación dentro de los límites establecidos.

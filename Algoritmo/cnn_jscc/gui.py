@@ -3,24 +3,33 @@
 import csv
 from datetime import datetime
 import json
-import math
 import os
 from pathlib import Path
 import sys
 import uuid
 
-from PySide6.QtCore import QEvent, QProcess, QProcessEnvironment, Qt, QUrl
-from PySide6.QtGui import QColor, QDesktopServices, QFont, QFontDatabase, QPixmap
+from PySide6.QtCore import QEvent, QProcess, QProcessEnvironment, QSize, Qt, QUrl
+from PySide6.QtGui import QColor, QDesktopServices, QFont, QFontDatabase, QIcon, QPixmap
 from PySide6.QtWidgets import (
-    QApplication, QDoubleSpinBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
+    QApplication, QComboBox, QDoubleSpinBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
     QHeaderView, QLabel, QLineEdit, QMainWindow, QMessageBox, QPlainTextEdit,
     QProgressBar, QPushButton, QScrollArea, QSizePolicy, QSlider, QTableWidget,
     QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget, QAbstractItemView,
 )
 
 from .config import ModelConfig
+from .channel import loss_count
+from .regions import (COLORS, PILOT, REFERENCE_ID, SCENARIOS, THRESHOLD,
+                      catalog, coco_image, load_regions, processed_rgb)
 
 ROOT = Path(__file__).resolve().parents[1]
+DETAIL_MODEL = ROOT / "modelos" / "detalle_coco_v1" / "modelo_entrenado.pt"
+PILOT_MODEL = ROOT / "modelos" / "entregable_1_2" / "modelo_entrenado.pt"
+
+
+def available_models():
+    return [path for path in (DETAIL_MODEL, PILOT_MODEL)
+            if path.is_file() and path.with_name("resumen_entrenamiento.json").is_file()]
 
 STYLE = """
 QMainWindow, QWidget#surface { background: #f3f6fa; color: #20334a; }
@@ -42,7 +51,8 @@ QPushButton:disabled { color: #8f9cac; background: #f0f3f6; border-color: #e0e5e
 QPushButton#primary { background: #087e80; color: white; border: none; padding: 12px; }
 QPushButton#primary:hover { background: #06686b; }
 QPushButton#primary:disabled { background: #abc3c7; color: white; }
-QLineEdit, QDoubleSpinBox { background: white; border: 1px solid #c9d6e3; border-radius: 6px; padding: 8px; }
+QLineEdit, QDoubleSpinBox, QComboBox { background: white; border: 1px solid #c9d6e3; border-radius: 6px; padding: 7px; }
+QComboBox QAbstractItemView { background: white; selection-background-color: #087e80; selection-color: white; }
 QSlider::groove:horizontal { height: 5px; background: #dce7ed; border-radius: 2px; }
 QSlider::sub-page:horizontal { background: #087e80; border-radius: 2px; }
 QSlider::handle:horizontal { width: 16px; height: 16px; margin: -6px 0; border-radius: 8px; background: #087e80; }
@@ -80,14 +90,16 @@ def configure_fonts():
 
 
 class ImagePanel(QFrame):
-    def __init__(self, title, subtitle):
+    def __init__(self, title, subtitle=None):
         super().__init__()
         self.setObjectName("card")
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 10, 12, 10)
         layout.setSpacing(5)
-        layout.addWidget(label(title, "section"))
-        layout.addWidget(label(subtitle, "muted"))
+        if title:
+            layout.addWidget(label(title, "section"))
+        if subtitle:
+            layout.addWidget(label(subtitle, "muted"))
         self.image = label("Ejecuta una simulación", "imageArea")
         self.image.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.image.setMinimumSize(100, 64)
@@ -98,7 +110,7 @@ class ImagePanel(QFrame):
         self.nearest = False
 
     def set_image(self, path, nearest=False):
-        pixmap = QPixmap(str(path))
+        pixmap = QPixmap(str(path)) if isinstance(path, (str, Path)) else QPixmap.fromImage(path.toqimage())
         if pixmap.isNull():
             raise ValueError(f"No se pudo leer la imagen: {path}")
         self.pixmap = pixmap
@@ -133,24 +145,33 @@ class MainWindow(QMainWindow):
         self.checkpoint_path = None
         self.model_info = None
         self.source = None
+        self.custom_mask = None
+        self.regions = None
+        self.reference_rgb = None
         self.last_output = None
         self.report = None
         self.process = None
         self.run_output = None
         self.cancelled = False
-        self.setWindowTitle("Laboratorio CNN-JSCC · Entregables 1.1 y 1.2")
+        self.setWindowTitle("Laboratorio CNN-JSCC · Transmisión por parches")
         self.resize(1320, 880)
         self.setMinimumSize(1000, 720)
         self.setStyleSheet(STYLE)
         self._build()
         self._parameters_changed()
         self._show_source()
-        recommended = ROOT / "modelos" / "entregable_1_2"
-        if auto_load_model and (recommended / "resumen_entrenamiento.json").is_file():
-            try:
-                self.set_checkpoint(recommended / "modelo_entrenado.pt")
-            except (OSError, ValueError, RuntimeError, KeyError) as exc:
-                self.log.appendPlainText(f"No se cargó el modelo recomendado: {exc}")
+        if auto_load_model:
+            for path in available_models():
+                try:
+                    self.set_checkpoint(path)
+                    break
+                except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+                    self.log.appendPlainText(f"No se cargó {path.parent.name}. {exc}")
+            if self.coco_combo.findData(REFERENCE_ID) >= 0:
+                try:
+                    self.set_source(coco_image(REFERENCE_ID))
+                except (OSError, ValueError) as exc:
+                    self.log.appendPlainText(f"No se cargó la referencia COCO. {exc}")
 
     @property
     def busy(self):
@@ -171,7 +192,8 @@ class MainWindow(QMainWindow):
         titles.addWidget(label("Laboratorio de transmisión", "heading"))
         titles.addWidget(label("CNN-JSCC por parches  ·  Canal de borrado de paquetes", "subtitle"))
         row.addLayout(titles, 1)
-        row.addWidget(label("CNN-JSCC · 1.2", "badge"))
+        self.model_badge = label("Pesos iniciales", "badge")
+        row.addWidget(self.model_badge)
         page.addWidget(header)
         self.notice = label(
             "Modelo sin entrenar: las reconstrucciones muestran el flujo del sistema. La calidad se evaluará después del entrenamiento.",
@@ -184,7 +206,7 @@ class MainWindow(QMainWindow):
 
         sidebar = QFrame()
         sidebar.setObjectName("card")
-        sidebar.setFixedWidth(278)
+        sidebar.setFixedWidth(298)
         left = QVBoxLayout(sidebar)
         left.setContentsMargins(18, 18, 18, 18)
         left.setSpacing(10)
@@ -192,18 +214,48 @@ class MainWindow(QMainWindow):
         self.controls.setObjectName("settings")
         controls = QVBoxLayout(self.controls)
         controls.setContentsMargins(0, 0, 0, 0)
-        controls.setSpacing(10)
+        controls.setSpacing(7)
         controls.addWidget(label("01  Imagen de entrada", "section"))
+        self.coco_combo = QComboBox()
+        self.coco_combo.setPlaceholderText("Elegir foto de COCO…")
+        self.coco_combo.setIconSize(QSize(30, 30))
+        self.coco_combo.setMaxVisibleItems(9)
+        self.coco_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        try:
+            entries = catalog()
+        except (OSError, ValueError, KeyError) as exc:
+            self.coco_combo.setToolTip(str(exc))
+            entries = {}
+        for key in sorted(entries, key=lambda x: (x != REFERENCE_ID, int(x))):
+            rgb = PILOT / entries[key]["image"]
+            if rgb.is_file():
+                title = f"COCO {key}" + (" · Jirafa" if key == REFERENCE_ID else "")
+                self.coco_combo.addItem(QIcon(str(rgb)), title, key)
+        self.coco_combo.setEnabled(self.coco_combo.count() > 0)
+        self.coco_combo.activated.connect(self.choose_coco)
+        controls.addWidget(self.coco_combo)
         self.source_label = label("Patrón geométrico de prueba", "muted", True)
         controls.addWidget(self.source_label)
+        sources = QHBoxLayout()
         self.choose_button = QPushButton("Cargar imagen…")
         self.choose_button.clicked.connect(self.choose_image)
-        controls.addWidget(self.choose_button)
+        sources.addWidget(self.choose_button)
+        self.mask_button = QPushButton("Máscara…")
+        self.mask_button.setToolTip("PNG del tamaño de la foto original. Objeto en blanco y fondo en negro.")
+        self.mask_button.clicked.connect(self.choose_mask)
+        sources.addWidget(self.mask_button)
+        controls.addLayout(sources)
         self.synthetic_button = QPushButton("Usar patrón de prueba")
         self.synthetic_button.clicked.connect(self.use_synthetic)
         controls.addWidget(self.synthetic_button)
-        controls.addSpacing(12)
+        controls.addSpacing(4)
         controls.addWidget(label("02  Pérdida de paquetes", "section"))
+        self.scenario_combo = QComboBox()
+        for title, name in zip(("General · toda la imagen", "Objeto", "Fondo"), SCENARIOS):
+            self.scenario_combo.addItem(title, name)
+        self.scenario_combo.setToolTip("Selección aleatoria sin repetir paquetes dentro del escenario elegido.")
+        self.scenario_combo.currentIndexChanged.connect(self._parameters_changed)
+        controls.addWidget(self.scenario_combo)
         self.loss_spin = QDoubleSpinBox()
         self.loss_spin.setRange(0, 100)
         self.loss_spin.setDecimals(2)
@@ -220,7 +272,9 @@ class MainWindow(QMainWindow):
         controls.addWidget(self.loss_slider)
         self.estimate = label("", "muted", True)
         controls.addWidget(self.estimate)
-        controls.addSpacing(10)
+        self.eligibility = label("", "muted", True)
+        controls.addWidget(self.eligibility)
+        controls.addSpacing(4)
         controls.addWidget(label("03  Reproducibilidad", "section"))
         controls.addWidget(label("Semilla", "muted"))
         self.seed_input = QLineEdit("2026")
@@ -238,6 +292,13 @@ class MainWindow(QMainWindow):
         controls.addWidget(label("04  Modelo de reconstrucción", "section"))
         self.model_label = label("Pesos iniciales sin entrenar", "muted", True)
         controls.addWidget(self.model_label)
+        models = QHBoxLayout()
+        for title, path in (("Detalle", DETAIL_MODEL), ("Piloto 1.2", PILOT_MODEL)):
+            button = QPushButton(title)
+            button.setEnabled(path in available_models())
+            button.clicked.connect(lambda checked=False, target=path: self.load_selected_model(target))
+            models.addWidget(button)
+        controls.addLayout(models)
         self.model_button = QPushButton("Cargar modelo entrenado…")
         self.model_button.clicked.connect(self.choose_checkpoint)
         controls.addWidget(self.model_button)
@@ -292,7 +353,7 @@ class MainWindow(QMainWindow):
         for i, (title, subtitle) in enumerate((
             ("Entrada", "Imagen RGB procesada"),
             ("Reconstrucción sin pérdidas", "Referencia · pesos iniciales"),
-            ("Reconstrucción con pérdidas", "Salida del receptor · pesos iniciales"),
+            ("Reconstrucción tras el canal", "Salida del receptor · pesos iniciales"),
             ("Mapa de recepción", "Blanco: recibido · negro: perdido"),
         )):
             panel = ImagePanel(title, subtitle)
@@ -302,8 +363,8 @@ class MainWindow(QMainWindow):
             grid.setRowStretch(i, 1)
             grid.setColumnStretch(i, 1)
         self.tabs.addTab(images, "Reconstrucción")
-        self.packet_table = QTableWidget(0, 7)
-        self.packet_table.setHorizontalHeaderLabels(["ID", "Fila", "Columna", "Y origen", "X origen", "Bytes", "Estado"])
+        self.packet_table = QTableWidget(0, 8)
+        self.packet_table.setHorizontalHeaderLabels(["ID", "Fila", "Columna", "Y origen", "X origen", "Bytes", "Estado", "Región"])
         self.packet_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.packet_table.verticalHeader().hide()
         self.packet_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
@@ -313,6 +374,7 @@ class MainWindow(QMainWindow):
         self.log = QPlainTextEdit()
         self.log.setReadOnly(True)
         self.tabs.addTab(self.log, "Registro")
+        self._build_region_tabs()
         actions = QHBoxLayout()
         self.saved_label = label("Las imágenes aparecerán al terminar la simulación.", "muted", True)
         actions.addWidget(self.saved_label, 1)
@@ -333,14 +395,80 @@ class MainWindow(QMainWindow):
         self.status = label("Listo para simular.", "muted", True)
         page.addWidget(self.status)
 
+    def _build_region_tabs(self):
+        legend = "&nbsp;&nbsp;&nbsp;".join(
+            f'<span style="color:{color}">■</span> {name.capitalize()}' for name, color in COLORS.items()
+        ) + "&nbsp;&nbsp;&nbsp; × Perdido"
+        regions = QWidget()
+        layout = QVBoxLayout(regions)
+        self.count_label = label("", "section", True)
+        layout.addWidget(self.count_label)
+        pair = QHBoxLayout()
+        self.seg_panel = ImagePanel("Etiquetas por píxel", "Máscara alineada con la entrada")
+        self.grid_panel = ImagePanel("Región de cada paquete", "Una celda por parche")
+        pair.addWidget(self.seg_panel, 1)
+        pair.addWidget(self.grid_panel, 1)
+        layout.addLayout(pair, 1)
+        layout.addWidget(label(legend, wrap=True))
+        layout.addWidget(label(
+            f"Criterio piloto de {THRESHOLD:.0%} de cobertura mínima por región. Un píxel sin etiqueta "
+            "invalida el parche para objeto y fondo. En general participan todos.", "muted", True))
+        self.region_tab = self.tabs.addTab(regions, "Regiones")
+        compare = QWidget()
+        grid = QGridLayout(compare)
+        self.comparison_title = label("", "section", True)
+        toolbar = QHBoxLayout()
+        toolbar.addWidget(self.comparison_title, 1)
+        self.comparison_mode = QComboBox()
+        self.comparison_mode.addItems(["Ambas vistas", "Reconstrucciones", "Mapas de pérdidas"])
+        self.comparison_mode.currentIndexChanged.connect(self._comparison_mode_changed)
+        toolbar.addWidget(self.comparison_mode)
+        open_figure = QPushButton("Abrir figura")
+        open_figure.clicked.connect(self.open_figure)
+        toolbar.addWidget(open_figure)
+        grid.addLayout(toolbar, 0, 0, 1, 3)
+        self.compare_panels = {}
+        for col, scenario in enumerate(SCENARIOS):
+            view = ImagePanel(None)
+            locations = ImagePanel(None)
+            self.compare_panels[scenario] = (view, locations)
+            grid.addWidget(label(scenario.capitalize(), "section"), 1, col, Qt.AlignmentFlag.AlignCenter)
+            grid.addWidget(view, 2, col)
+            grid.addWidget(locations, 3, col)
+            grid.setColumnStretch(col, 1)
+        self.comparison_grid = grid
+        self._comparison_mode_changed(0)
+        grid.addWidget(label(legend, wrap=True), 4, 0, 1, 3)
+        self.compare_tab = self.tabs.addTab(compare, "Comparar")
+        self.tabs.setTabToolTip(self.compare_tab, "Ejecuta una simulación con suficientes paquetes de objeto y fondo.")
+
+    def _comparison_mode_changed(self, mode):
+        for view, locations in self.compare_panels.values():
+            view.setVisible(mode != 2)
+            locations.setVisible(mode != 1)
+        self.comparison_grid.setRowStretch(2, int(mode != 2))
+        self.comparison_grid.setRowStretch(3, int(mode != 1))
+
     def _parameters_changed(self, *_):
         self.loss_slider.blockSignals(True)
         self.loss_slider.setValue(round(self.loss_spin.value()))
         self.loss_slider.blockSignals(False)
         c = self.config
-        k = math.floor(c.packet_count * self.loss_spin.value() / 100 + 0.5)
-        self.estimate.setText(f"Se borrarán {k} de {c.packet_count} paquetes.\nPérdida efectiva: {100 * k / c.packet_count:.2f} %.")
-        self.config_label.setText(f"{c.image_width} × {c.image_height} px · parches de {c.patch_size} × {c.patch_size}\n{c.latent_dim} valores latentes por paquete")
+        k = loss_count(c.packet_count, self.loss_spin.value() / 100)
+        self.estimate.setText(f"{k} de {c.packet_count} paquetes · {100 * k / c.packet_count:.2f} % efectivo")
+        regional = self.scenario_combo.currentData() != "general"
+        problem = None
+        if self.regions is None:
+            problem = "Elige una foto COCO o carga una foto y su máscara para usar objeto y fondo."
+        else:
+            problem = self.regions.exclusion(k)
+        self.eligibility.setText(problem or "Incluye comparación de los tres escenarios.")
+        self.eligibility.setStyleSheet("color: #994124" if problem and regional else "color: #526a80")
+        self.run_button.setEnabled(not (problem and regional))
+        self.tabs.setTabEnabled(self.region_tab, self.regions is not None)
+        encoding = "índices" if c.detail else "float32"
+        self.config_label.setText(f"{c.image_width} × {c.image_height} px · parches de {c.patch_size} × {c.patch_size}\n"
+                                  f"{c.latent_dim} {encoding} · {c.payload_bytes} bytes por paquete")
         self._invalidate()
 
     def _invalidate(self, *_):
@@ -355,29 +483,78 @@ class MainWindow(QMainWindow):
             value.setText("—")
         for panel in self.panels[1:]:
             panel.clear()
+        self.tabs.setTabEnabled(self.compare_tab, False)
+        for pair in self.compare_panels.values():
+            for panel in pair:
+                panel.clear()
+        if self.regions is not None:
+            self.grid_panel.set_image(self.regions.grid(self.reference_rgb))
+            self.grid_panel.layout().itemAt(1).widget().setText("Una celda por parche")
+        else:
+            self.grid_panel.clear()
+            self.seg_panel.clear()
         self.saved_label.setText("Las imágenes aparecerán al terminar la simulación.")
         self.progress.setValue(0)
-        self.status.setText("Listo para simular con los parámetros seleccionados.")
+        self.status.setText("Listo para simular con los parámetros seleccionados."
+                            if self.run_button.isEnabled() else self.eligibility.text())
 
     def _show_source(self):
         source = self.source if self.source is not None else ROOT / "resultados" / "demo" / "entrada_sintetica.png"
-        if source.is_file():
+        if self.reference_rgb is not None:
+            self.panels[0].set_image(self.reference_rgb)
+        elif source.is_file():
             self.panels[0].set_image(source)
         else:
             self.panels[0].clear("Se generará un patrón de prueba al ejecutar")
-        self.source_label.setText(self.source.name if self.source is not None else "Patrón geométrico de prueba")
+        key = self.regions.coco_id if self.regions else None
+        self.coco_combo.setCurrentIndex(self.coco_combo.findData(key) if key else -1)
+        self.mask_button.setEnabled(self.source is not None and not key)
+        self.source_label.setText("Validación · etiquetas COCO-Stuff" if key else
+                                  self.source.name if self.source is not None else "Patrón geométrico de prueba")
+        if self.regions:
+            if self.custom_mask:
+                self.source_label.setText(f"{self.source.name} · {self.custom_mask.name}")
+            self.seg_panel.set_image(self.regions.segmentation(self.reference_rgb))
+            self.count_label.setText("   ·   ".join(f"{name.capitalize()} {n}" for name, n in self.regions.counts.items()))
+        else:
+            self.scenario_combo.setCurrentIndex(0)
+        self.scenario_combo.setEnabled(self.regions is not None)
         self.source_label.setToolTip(str(self.source) if self.source is not None else "Entrada sintética incluida; no requiere una imagen externa.")
 
-    def set_source(self, path):
+    def set_source(self, path, mask=None):
         """Carga y verifica una selección antes de cambiar el estado visible."""
         if self.busy:
             return
         candidate = Path(path).resolve()
         if QPixmap(str(candidate)).isNull():
             raise ValueError("No se pudo abrir la imagen. Selecciona un archivo PNG, JPG, BMP o TIFF válido.")
+        rgb = processed_rgb(candidate, self.config)
+        regions = load_regions(candidate, self.config, mask)
         self.source = candidate
-        self._invalidate()
+        self.custom_mask = Path(mask).resolve() if mask else None
+        self.regions = regions
+        self.reference_rgb = rgb
         self._show_source()
+        self._parameters_changed()
+
+    def choose_coco(self, index):
+        try:
+            self.set_source(coco_image(self.coco_combo.itemData(index)))
+        except (OSError, ValueError) as exc:
+            self._show_source()
+            QMessageBox.warning(self, "Referencia no disponible", str(exc))
+
+    def choose_mask(self):
+        if self.source is None:
+            return
+        path, _ = QFileDialog.getOpenFileName(self, "PNG del tamaño original · blanco = objeto, negro = fondo",
+                                             str(self.source.parent), "Máscara binaria (*.png)")
+        if path:
+            try:
+                self.set_source(self.source, path)
+                self.tabs.setCurrentIndex(self.region_tab)
+            except (OSError, ValueError) as exc:
+                QMessageBox.warning(self, "Máscara no válida", str(exc))
 
     def choose_image(self):
         path, _ = QFileDialog.getOpenFileName(self, "Seleccionar imagen", str(ROOT),
@@ -385,25 +562,36 @@ class MainWindow(QMainWindow):
         if path:
             try:
                 self.set_source(path)
-            except ValueError as exc:
+            except (OSError, ValueError) as exc:
                 QMessageBox.warning(self, "Imagen no válida", str(exc))
 
     def use_synthetic(self):
         if not self.busy:
             self.source = None
-            self._invalidate()
+            self.regions = self.reference_rgb = self.custom_mask = None
             self._show_source()
+            self._parameters_changed()
+
+    def _set_config(self, config):
+        if self.source is not None:
+            rgb = processed_rgb(self.source, config)
+            regions = load_regions(self.source, config, self.custom_mask)
+            if self.regions and self.regions.coco_id and regions is None:
+                raise ValueError("La foto elegida cambió. Vuelve a seleccionar la referencia COCO.")
+            self.regions, self.reference_rgb = regions, rgb
+            self._show_source()
+        self.config = config
 
     def choose_config(self):
         path, _ = QFileDialog.getOpenFileName(self, "Seleccionar configuración", str(ROOT), "Configuración JSON (*.json)")
         if path:
             try:
                 config = ModelConfig.from_json(Path(path))
+                self._set_config(config)
             except (OSError, ValueError, TypeError) as exc:
                 QMessageBox.warning(self, "Configuración no válida", str(exc))
                 return
             self.config_path = Path(path).resolve()
-            self.config = config
             self._parameters_changed()
 
     def set_checkpoint(self, path):
@@ -411,9 +599,11 @@ class MainWindow(QMainWindow):
             return
         from .checkpoints import load_checkpoint
         model, info = load_checkpoint(Path(path))
-        self.config = model.config
+        self._set_config(model.config)
         self.checkpoint_path = Path(path).resolve()
         self.model_info = info
+        badge = "Detalle" if self.config.detail else "Piloto 1.2" if self.checkpoint_path == PILOT_MODEL else "CNN-JSCC"
+        self.model_badge.setText(f"{badge} · época {info['epoch']}")
         self.model_label.setText(f"Modelo entrenado · época {info['epoch']}\n{info['scope']}")
         self.model_label.setToolTip(str(self.checkpoint_path))
         self.notice.setText(f"Modelo entrenado: {info['scope']}. Las conclusiones experimentales requieren la evaluación posterior.")
@@ -426,18 +616,26 @@ class MainWindow(QMainWindow):
     def choose_checkpoint(self):
         path, _ = QFileDialog.getOpenFileName(self, "Seleccionar modelo entrenado", str(ROOT / "modelos"), "Modelo PyTorch (*.pt)")
         if path:
-            try:
-                self.set_checkpoint(path)
-            except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
-                QMessageBox.warning(self, "Modelo no válido", str(exc))
+            self.load_selected_model(path)
+
+    def load_selected_model(self, path):
+        try:
+            self.set_checkpoint(path)
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+            QMessageBox.warning(self, "Modelo no válido", str(exc))
 
     def use_initial_weights(self):
         if self.busy:
             return
+        try:
+            self._set_config(ModelConfig.from_json(self.config_path))
+        except (OSError, ValueError, TypeError) as exc:
+            QMessageBox.warning(self, "Revisa la entrada", str(exc))
+            return
         self.checkpoint_path = None
         self.model_info = None
-        self.config = ModelConfig.from_json(self.config_path)
         self.model_label.setText("Pesos iniciales sin entrenar")
+        self.model_badge.setText("Pesos iniciales")
         self.config_button.setEnabled(True)
         self.notice.setText("Modelo sin entrenar: las reconstrucciones muestran el flujo del sistema. La calidad se evaluará después del entrenamiento.")
         self.panels[1].layout().itemAt(1).widget().setText("Referencia · pesos iniciales")
@@ -461,9 +659,10 @@ class MainWindow(QMainWindow):
         try:
             seed = self._validate_seed()
             # Vuelve a leer el archivo: evita mostrar una configuración desactualizada.
-            if self.checkpoint_path is None:
-                self.config = ModelConfig.from_json(self.config_path)
+            self._set_config(ModelConfig.from_json(self.config_path) if self.checkpoint_path is None else self.config)
             self._parameters_changed()
+            if not self.run_button.isEnabled():
+                return
             self.output_root.mkdir(parents=True, exist_ok=True)
         except (OSError, ValueError, TypeError) as exc:
             QMessageBox.warning(self, "Revisa los parámetros", str(exc))
@@ -474,6 +673,7 @@ class MainWindow(QMainWindow):
             python = python.with_name("python.exe")  # Salida capturable aunque la GUI use pythonw.exe.
         arguments = [str(ROOT / "demo.py"),
                      "--tasa-perdida", str(self.loss_spin.value() / 100), "--semilla", str(seed),
+                     "--escenario", self.scenario_combo.currentData(),
                      "--salida", str(self.run_output)]
         if self.checkpoint_path is not None:
             arguments += ["--checkpoint", str(self.checkpoint_path)]
@@ -481,6 +681,8 @@ class MainWindow(QMainWindow):
             arguments += ["--config", str(self.config_path)]
         if self.source is not None:
             arguments += ["--imagen", str(self.source)]
+        if self.custom_mask is not None:
+            arguments += ["--mascara", str(self.custom_mask)]
         self.log.clear()
         status = "modelo entrenado" if self.checkpoint_path else "pesos iniciales sin entrenar"
         self.log.appendPlainText(f"Iniciando el sistema CNN-JSCC con {status}.\n")
@@ -569,12 +771,25 @@ class MainWindow(QMainWindow):
             received = packet["recibido"] == "1"
             values = [packet[k] for k in ("packet_id", "fila", "columna", "y_inicio", "x_inicio", "payload_bytes")]
             values.append("Recibido" if received else "Perdido")
+            values.append((packet.get("region") or "—").capitalize())
             for column, value in enumerate(values):
                 item = QTableWidgetItem(str(value))
                 item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 if column == 6:
                     item.setForeground(QColor("#087e80" if received else "#b34536"))
                 self.packet_table.setItem(row_index, column, item)
+        if report.get("regiones"):
+            self.seg_panel.set_image(directory / "segmentacion.png")
+            self.grid_panel.set_image(directory / "mapa_regiones.png")
+            self.grid_panel.layout().itemAt(1).widget().setText(
+                f"Escenario {report['escenario']} · cruces en los borrados")
+        if report.get("comparacion"):
+            self.comparison_title.setText(
+                f"{report['paquetes_borrados']} de {report['total_paquetes']} por escenario · semilla {report['semilla_canal']}")
+            for scenario, (view, locations) in self.compare_panels.items():
+                view.set_image(directory / "comparacion" / f"{scenario}.png")
+                locations.set_image(directory / "comparacion" / f"mapa_{scenario}.png")
+            self.tabs.setTabEnabled(self.compare_tab, True)
         self.report = report
         self.last_output = directory
         self.saved_label.setText(f"Guardado en: {directory.name}")
@@ -584,7 +799,8 @@ class MainWindow(QMainWindow):
         self.progress.setValue(1)
         checks = len(report["verificaciones"])
         status = "modelo entrenado" if report.get("entrenamiento_realizado") else "pesos iniciales sin entrenar"
-        self.status.setText(f"Simulación completada · {checks}/{checks} verificaciones correctas · {status}.")
+        hint = " · Abre Comparar para ver los tres escenarios" if report.get("comparacion") else ""
+        self.status.setText(f"Escenario {report['escenario']} · {checks}/{checks} verificaciones correctas · {status}{hint}.")
         self.tabs.setCurrentIndex(0)
 
     def cancel_simulation(self):
@@ -602,6 +818,10 @@ class MainWindow(QMainWindow):
         if self.last_output is not None:
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.last_output / "trazabilidad_paquetes.csv")))
 
+    def open_figure(self):
+        if self.last_output is not None and self.report.get("comparacion"):
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.last_output / "comparacion" / "vista.png")))
+
     def closeEvent(self, event):
         if self.busy:
             answer = QMessageBox.question(self, "Simulación en curso", "¿Detener la simulación y cerrar la ventana?")
@@ -614,7 +834,7 @@ class MainWindow(QMainWindow):
         event.accept()
 
 
-def main():
+def main(*, checking=False):
     app = QApplication(sys.argv)
     app.setApplicationName("Laboratorio CNN-JSCC")
     app.setFont(QFont("Segoe UI", 10))
@@ -622,4 +842,12 @@ def main():
     available = app.primaryScreen().availableGeometry()
     window.resize(min(window.width(), available.width() - 40), min(window.height(), available.height() - 60))
     window.show()
+    if checking:
+        app.processEvents()
+        expected = available_models()
+        ready = window.isVisible() and window.run_button.isEnabled() and expected and window.checkpoint_path == expected[0]
+        window.close()
+        if not ready:
+            raise RuntimeError("No se pudo iniciar con el modelo recomendado. " + window.log.toPlainText())
+        return 0
     return app.exec()

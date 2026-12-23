@@ -1,0 +1,100 @@
+GUION DE EXPOSICIÓN
+Presentación didáctica del programa CNN-JSCC
+
+1. Portada
+Presentar la pregunta sobre ubicación de pérdidas y explicar que se recorrerán los entregables originales y la evolución actual.
+
+2. Qué se hizo y para qué sirve
+Bloque: Propósito
+Qué explicar: Abrir explicando que el proyecto tiene dos planos: que el sistema funcione y qué calidad consigue. El prototipo resolvió el primero y el entrenamiento permitió mejorar el segundo. Los resultados originales de 1.2 siguen identificados como Piloto 1.2. La pregunta es si igual cantidad de información perdida tiene efectos distintos en objeto, fondo y toda la imagen. La comparación por regiones sigue pendiente.
+Fuente: Informes 1.1, 1.2 y 1.3; MODELO_DETALLE.md.
+
+3. Una simulación recorre ocho etapas
+Bloque: Prototipo 1.1
+Qué explicar: Recorrer el esquema en el sentido de las flechas. Todo ocurre en software. No hay transmisión por antenas ni interfaz de red. La referencia sin pérdidas usa el mismo modelo que la condición con pérdidas.
+Fuente: demo.py; cnn_jscc/pipeline.py.
+
+4. La imagen se prepara y se divide en 256 parches
+Bloque: Prototipo 1.1
+Qué explicar: La cuadrícula del dibujo representa la imagen, no una máscara semántica. Redimensionar una foto rectangular a cuadrado puede cambiar su proporción. Las comparaciones usan siempre la entrada procesada de 256 por 256.
+Fuente: Informe 1.1, sección 3.1; model.py.
+
+5. El codificador del piloto genera 64 valores por parche
+Bloque: Arquitectura
+Qué explicar: Los canales son mapas de características, no categorías de objetos. ReLU introduce una transformación no lineal. El vector de 64 números es una representación aprendida y no tiene etiquetas interpretables por componente. En model.py se programan las capas. Instanciar la clase crea parámetros iniciales; entrenar aprende sus valores. Son 124 963 parámetros entre codificador y decodificador.
+Fuente: cnn_jscc/model.py, PatchEncoder.
+
+6. El decodificador del piloto recupera la resolución RGB
+Bloque: Arquitectura
+Qué explicar: Las convoluciones transpuestas aumentan la resolución mediante filtros aprendidos. La salida Sigmoid limita valores a [0,1]. La región de origen de un paquete es local, pero su influencia en la salida no queda confinada a ese parche.
+Fuente: cnn_jscc/model.py, SpatialDecoder.
+
+7. El canal borra K paquetes y el receptor los localiza
+Bloque: Canal y recepción
+Qué explicar: PEC significa canal de borrado de paquetes. A diferencia de ruido sobre valores, un paquete está completo o ausente. No se simulan radio, AWGN o Rayleigh. El 10 por ciento se redondea a 26 paquetes. El ID permite reconstruir el orden espacial; la máscara evita confundir un dato cero con un paquete ausente. Es simulación de borrado, sin enlace físico. El decodificador mezcla contexto entre posiciones.
+Fuente: channel.py; packets.py; Informe 1.1; máscara de validación.
+
+8. Los pesos iniciales verifican el flujo del prototipo
+Bloque: Resultados 1.1
+Qué explicar: Explicar que sin pérdidas no significa copia perfecta. Con pesos iniciales llegan todos los datos latentes, pero su codificación y decodificación todavía no son útiles. Esta opción sirve de control para mostrar el efecto del aprendizaje.
+Fuente: Informe 1.1, secciones 4 y 7; demo original.
+
+9. Los datos se separan antes de ajustar el modelo
+Bloque: Entrenamiento 1.2
+Qué explicar: Las particiones internas no representan las particiones oficiales completas. Entrenamiento y validación provienen de muestras diferentes de train2017. La validación ayuda a elegir pesos, por eso no es una prueba final independiente.
+Fuente: Informe 1.2, sección 2; datos/coco_piloto/manifiesto.json.
+
+10. Un lote recorre codificación, error y actualización
+Bloque: Entrenamiento 1.2
+Qué explicar: La imagen original también llega al cálculo de error como referencia. La serialización de paquetes a disco queda fuera del grafo de gradientes. Durante el aprendizaje el borrado se representa por una máscara multiplicada por los latentes.
+Fuente: cnn_jscc/training.py, bucle de entrenamiento.
+
+11. El piloto aprende en dos etapas
+Bloque: Entrenamiento 1.2
+Qué explicar: No confundir las dos etapas con dos modelos finales independientes: se realiza un aprendizaje progresivo, conservando estados intermedios. Las máscaras varían durante entrenamiento. La semilla permite reproducibilidad de la ejecución. Adam actualiza ambas redes por retropropagación. La función MSE es la suma de diferencias cuadráticas dividida entre el número de valores comparados. No es un porcentaje de similitud.
+Fuente: Informe 1.2, sección 3; resumen_entrenamiento.json.
+
+12. La validación seleccionó los pesos de la época 29
+Bloque: Entrenamiento 1.2
+Qué explicar: La última época no es necesariamente la mejor. Las máscaras fijas evitan que una época gane solo por un borrado de validación más favorable. El archivo seleccionado puede diferir de ultimo_estado.pt.
+Fuente: Informe 1.2, sección 4; training.py.
+
+13. Las curvas muestran aprendizaje y adaptación al borrado
+Bloque: Resultados 1.2
+Qué explicar: Al inicio se aprende rápidamente. En la segunda fase aumenta la dificultad por los borrados. Entrenamiento y validación tienen condiciones distintas, así que no debe deducirse sobreajuste solo por su separación. Las curvas disminuyen, pero no son porcentajes de similitud.
+Fuente: Historial del piloto; curva_entrenamiento.png.
+
+14. El piloto redujo el MSE promedio un 84,52 %
+Bloque: Resultados 1.2
+Qué explicar: Estos valores pertenecen al entrenamiento original del 7 de diciembre y permanecen como resultado histórico del entregable 1.2. El modelo recupera estructura, aunque produce borrosidad y pierde detalles finos.
+Fuente: modelos/entregable_1_2/resumen_entrenamiento.json.
+
+15. El piloto permite separar dos fuentes de deterioro
+Bloque: Resultados 1.2
+Qué explicar: Ejemplo COCO 377583, primera imagen de validación interna. El redimensionamiento ya ocurrió en la primera imagen. En ambas reconstrucciones se usa el mismo modelo; sin pérdidas se refiere a paquetes recibidos y no garantiza igualdad con la original.
+Fuente: Demo original de validación 1.2. COCO 377583, CC BY-NC 2.0 según manifiesto.
+
+16. Detalle cambia la representación, con 256 bytes por paquete
+Bloque: Versión actual
+Qué explicar: Más coeficientes no significa más bytes: Detalle asigna menos bits por índice y empaqueta realmente los valores en 2048 bits. La comparación conserva el presupuesto de carga útil. No se pueden intercambiar los paquetes de una variante con el decodificador de otra.
+Fuente: MODELO_DETALLE.md; detail.py; bitstream.py.
+
+17. Detalle cambia la arquitectura y el entrenamiento
+Bloque: Versión actual
+Qué explicar: No atribuir a Detalle las 30 épocas ni el criterio promedio del piloto. Se entrenaron 18 épocas. Frente a su propia inicialización, Detalle redujo el MSE sin pérdidas un 11,15 por ciento. La mejora frente al piloto combina arquitectura, representación y entrenamiento. La mejora frente al piloto combina arquitectura, representación e inicialización con entrenamiento. El cambio propio por aprendizaje es 11,15 por ciento; no atribuir toda la diferencia entre sistemas al entrenamiento. La red actual tiene registros distintos del piloto original.
+Fuente: modelos/detalle_coco_v1/resumen_entrenamiento.json.
+
+18. La comparación usa las mismas imágenes y borrados
+Bloque: Versión actual
+Qué explicar: Mantener los mismos IDs borrados en los dos modelos controla la dificultad del canal. Las tasas de 50 y 100 por ciento superan el máximo de entrenamiento. La comparación al 25 por ciento utiliza máscaras distintas de las fijas de selección del entrenamiento, de ahí pequeñas diferencias de MSE con el informe 1.2.
+Fuente: resultados/detalle_v1/comparacion/resumen.json; MODELO_DETALLE.md.
+
+19. Cómo cargar el modelo y comparar en la aplicación
+Bloque: Uso del programa
+Qué explicar: Captura real guardada con Detalle, imagen COCO 377583, pérdida 25 por ciento y semilla 2026. Señalar entrada y parámetros a la izquierda, contadores arriba y pestañas Reconstrucción, Paquetes y Registro. La máscara es recepción. Usar la captura para guiar la demostración en vivo. La carga valida el formato, crea la arquitectura, asigna el state_dict y activa evaluación. Cargar no reentrena. El panel Entrenar modelo inicia un proceso distinto. Cada ejecución guarda PNG, NPZ de paquetes, CSV de trazabilidad y JSON de parámetros. La GUI muestra controles e imágenes; las métricas de la diapositiva anterior proceden del comparador guardado, no de una tabla automática para cualquier foto.
+Fuente: gui.py; checkpoints.py; captura real Detalle. COCO 377583, CC BY-NC 2.0.
+
+20. Qué está comprobado y qué falta evaluar
+Bloque: Continuidad
+Qué explicar: No confundir el mapa blanco y negro del canal con una segmentación de objetos. El sistema actual aprende reconstrucción RGB sin etiquetas de clase. El estudio por regiones requiere correspondencia por ID entre imágenes, máscaras y anotaciones, manteniendo test reservado. Las 37 pruebas son una suite ampliada, no se suman a las 32 de la etapa anterior. Las métricas PSNR y SSIM ya existen para comparar los modelos, pero el estudio espacial y semántico completo sigue pendiente. Fuentes canónicas: informes 1.1, 1.2, 1.3 y MODELO_DETALLE.md.
+Fuente: Informes 1.1--1.3; MODELO_DETALLE.md; registros de pruebas y comparación.
